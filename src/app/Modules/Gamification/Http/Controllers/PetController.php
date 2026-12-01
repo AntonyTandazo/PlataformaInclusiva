@@ -13,6 +13,15 @@ class PetController extends Controller
     public function index()
     {
         $user = auth()->user();
+
+        if (! $user) {
+            return view('gamification.pet', [
+                'pet' => null,
+                'userStat' => null,
+                'requiresAuth' => true,
+            ]);
+        }
+
         $pet = UserPet::with('species')->where('user_id', $user->id)->first();
 
         if (! $pet) {
@@ -31,12 +40,22 @@ class PetController extends Controller
 
         $userStat = UserStat::where('user_id', $user->id)->first();
 
-        return view('gamification.pet', compact('pet', 'userStat'));
+        return view('gamification.pet', [
+            'pet' => $pet,
+            'userStat' => $userStat,
+            'requiresAuth' => false,
+        ]);
     }
 
     public function feed(FeedPetAction $feedPetAction)
     {
-        $feedPetAction->execute(auth()->user());
+        $user = auth()->user();
+
+        if (! $user) {
+            return redirect()->route('pet.index')->with('error', 'Debes iniciar sesión para alimentar a tu mascota.');
+        }
+
+        $feedPetAction->execute($user);
 
         return redirect()->route('pet.index')->with('success', '¡Has alimentado a tu mascota con éxito!');
     }

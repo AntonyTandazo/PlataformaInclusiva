@@ -36,6 +36,12 @@
             </div>
         @endif
 
+        @if(session('error'))
+            <div class="alert alert-warning" role="alert">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <div class="row justify-content-center">
             <div class="col-md-8">
                 <div class="card shadow-sm text-center p-4">
@@ -53,7 +59,7 @@
                             @endphp
 
                             <h2 id="pet-heading" class="card-title h3 mb-3">{{ $pet->name }}</h2>
-                            
+
                             <div class="display-1 my-4 pet-avatar" aria-label="Avatar de mascota en etapa {{ $stageName }}">
                                 @if($pet->stage == 1) 🥚
                                 @elseif($pet->stage == 2) 🐣
@@ -78,8 +84,12 @@
                                     🍽️ Alimentar mascota (+15% Felicidad)
                                 </button>
                             </form>
+                        @elseif(!empty($requiresAuth))
+                            <h2 id="pet-heading" class="h4 mb-3">Mascota Virtual</h2>
+                            <p class="text-muted mb-0">Inicia sesión para ver, alimentar y hacer evolucionar a tu mascota.</p>
                         @else
-                            <p class="text-muted">No tienes ninguna mascota asignada todavía.</p>
+                            <h2 id="pet-heading" class="h4 mb-3">Mascota Virtual</h2>
+                            <p class="text-muted mb-0">No tienes ninguna mascota asignada todavía.</p>
                         @endif
                     </div>
                 </div>
