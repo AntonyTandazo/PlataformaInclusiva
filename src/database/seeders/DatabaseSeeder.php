@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             BadgeSeeder::class,
+            PetSpeciesSeeder::class,
         ]);
 
         User::factory()->create([
