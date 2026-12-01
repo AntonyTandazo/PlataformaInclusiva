@@ -19,6 +19,8 @@ class UserStat extends Model
         'best_streak',
         'last_activity_date',
         'coins',
+        'display_name',
+        'show_in_ranking',
     ];
 
     protected $casts = [
