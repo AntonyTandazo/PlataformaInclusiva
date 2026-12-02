@@ -8,7 +8,7 @@
 | **Autor** | Richard Gabriel Ayala Navarrete — integrante 7 |
 | **Versión** | 1.0 |
 | **Fecha** | 2026-12-01 |
-| **Documento padre** | [`../detailed_design.md`](../detailed_design.md) |
+| **Documento padre** | [`detailed_design.md`](detailed_design.md) |
 
 ---
 
