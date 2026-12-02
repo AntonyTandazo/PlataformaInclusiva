@@ -514,6 +514,8 @@ flowchart LR
 
 Los cuatro listeners implementan `ShouldQueue`: se ejecutan en el servicio `queue`, por lo que la respuesta al estudiante no espera a la gamificación.
 
+> El flujo completo, paso a paso y con sus flujos alternativos, está en el [diagrama de secuencia "Completar una lección"](sequence_complete_lesson.md).
+
 ### 9.1 Reglas implementadas (verificadas en el código)
 
 | Elemento | Regla real en el código | Ubicación |
@@ -677,10 +679,10 @@ Recomendación para la entrega del parcial: exportar cada diagrama a **SVG** (ve
 
 ## Anexo B — Diagramas pendientes
 
-| # | Diagrama | Estado | Sección prevista |
+| # | Diagrama | Estado | Ubicación |
 |---|---|---|---|
-| 1 | Clases del dominio | ✅ En este documento (sección 8) | 8 |
-| 2 | Secuencia — completar una lección | ⬜ Pendiente (D2) | — |
+| 1 | Clases del dominio | ✅ Terminado | Sección 8 de este documento |
+| 2 | Secuencia — completar una lección | ✅ Terminado | [`sequence_complete_lesson.md`](sequence_complete_lesson.md) |
 | 3 | Casos de uso | ⬜ Pendiente (D3) | — |
 | 4 | Entidad-relación ampliado | ⬜ Opcional | — |
 | 5 | Despliegue (Docker) | ⬜ Opcional | — |
