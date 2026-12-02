@@ -56,6 +56,8 @@ Aprender Braille o lengua de señas requiere habitualmente cursos presenciales c
 
 > **Estado real:** el rol (`learner`, `editor`, `admin`) y su autorización por Policies pertenecen al módulo **Identity**, que **aún no está implementado** en este repositorio (ver sección 5).
 
+El detalle de cada caso de uso, con su estado de implementación y los hallazgos verificados, está en [`use_cases.md`](use_cases.md).
+
 ### 3.3 Alcance del primer parcial
 
 Se entrega un **avance funcional**: entorno Docker operativo, base de datos migrada, y los módulos principales en construcción. El segundo parcial completa el resto del MVP.
@@ -627,6 +629,9 @@ Validación ejecutada el 2026-12-01 con salidas reales:
 | **O-03** | `users` no tiene columna `role`; sin ella no se pueden implementar las Policies | Maik Bermeo |
 | **O-04** | `docker/php/entrypoint.sh` aparece modificado en Git solo por fin de línea (LF → CRLF) | Antony Tandazo |
 | **O-05** | El título de la página principal es "Conecta" pero la vista sigue siendo la de bienvenida de Laravel | Gredy Pionce |
+| **O-06** | No existe ruta `login`; entrar a `/mascota` sin sesión lanza `RouteNotFoundException: Route [login] not defined` (ver `use_cases.md`, F-01) | Maik Bermeo |
+| **O-07** | El healthcheck de `app` comprueba `/tmp/ready` antes de que PHP-FPM escuche; tras `up -d` hay ~10 s con HTTP 502 (ver `use_cases.md`, F-02) | Antony Tandazo |
+| **O-08** | `/logros` tarda 6,58 s; probable falta de precarga de relaciones (ver `use_cases.md`, F-03) | Peter Pinela |
 
 ---
 
@@ -683,6 +688,6 @@ Recomendación para la entrega del parcial: exportar cada diagrama a **SVG** (ve
 |---|---|---|---|
 | 1 | Clases del dominio | ✅ Terminado | Sección 8 de este documento |
 | 2 | Secuencia — completar una lección | ✅ Terminado | [`sequence_complete_lesson.md`](sequence_complete_lesson.md) |
-| 3 | Casos de uso | ⬜ Pendiente (D3) | — |
+| 3 | Casos de uso | ✅ Terminado | [`use_cases.md`](use_cases.md) |
 | 4 | Entidad-relación ampliado | ⬜ Opcional | — |
 | 5 | Despliegue (Docker) | ⬜ Opcional | — |
