@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Conecta — Secuencia 3/3: cuatro jobs de gamificación",
+    "subtitle": "Procesamiento asíncrono. Los 4 listeners son independientes y cada uno escribe su propia tabla; solo XP y racha comparten user_stats.",
+    "locale": "es",
+    "output": "D2c-sequence-gamification-jobs.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "column_fit": "spread",
+    "viewBox": [1640, 720],
+    "legend": {
+      "entries": {
+        "default": { "label": "Mensaje" },
+        "return": { "label": "Respuesta" },
+        "dashed": { "label": "Reserva de job" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "worker", "type": "messagebus", "label": "Queue worker", "explanation": "Servicio queue: php artisan queue:work --tries=3 --timeout=90." },
+    { "id": "queue", "type": "database", "label": "Cola (database)", "explanation": "Infraestructura: tabla jobs." },
+    { "id": "award", "type": "backend", "label": "AwardXpAction", "explanation": "Implementado: inserta xp_events y actualiza total_xp, coins y level." },
+    { "id": "streak", "type": "backend", "label": "UpdateStreakAction", "explanation": "Implementado: actualiza current_streak, best_streak y last_activity_date." },
+    { "id": "badges", "type": "backend", "label": "EvaluateAndAwardBadgesAction", "explanation": "Implementado: otorga first_lesson, streak_7 y level_5 sin duplicados." },
+    { "id": "pet", "type": "backend", "label": "FeedPetAction", "explanation": "Implementado: sube happiness +15 y evoluciona la mascota según su XP." },
+    { "id": "mysql", "type": "database", "label": "MySQL", "explanation": "Persistencia: xp_events, user_stats, user_badges y user_pets." }
+  ],
+  "segments": [
+    { "from": 160, "to": 420, "label": "6 · par · 4 jobs independientes" },
+    { "from": 420, "to": 590, "label": "6b · escritura por listener" }
+  ],
+  "messages": [
+    { "id": "m29", "from": "worker", "to": "queue", "y": 175, "label": "Reserva el siguiente job", "variant": "dashed" },
+    { "id": "m30", "from": "queue", "to": "worker", "y": 208, "label": "CallQueuedListener", "variant": "return" },
+    { "id": "m31", "from": "worker", "to": "award", "y": 241, "label": "execute(user, amount, 'lesson', lessonId)", "variant": "default" },
+    { "id": "m32", "from": "award", "to": "mysql", "y": 274, "label": "INSERT xp_events", "variant": "default" },
+    { "id": "m33", "from": "award", "to": "mysql", "y": 307, "label": "UPDATE user_stats (total_xp, coins, level)", "variant": "default" },
+    { "id": "m34", "from": "worker", "to": "streak", "y": 340, "label": "execute(user)", "variant": "default" },
+    { "id": "m35", "from": "streak", "to": "mysql", "y": 373, "label": "UPDATE user_stats (current_streak, best_streak, last_activity_date)", "variant": "default" },
+    { "id": "m36", "from": "worker", "to": "badges", "y": 406, "label": "execute(user)", "variant": "default" },
+    { "id": "m37", "from": "badges", "to": "mysql", "y": 439, "label": "SELECT badges + INSERT user_badges (si cumple y no la tiene)", "variant": "default" },
+    { "id": "m38", "from": "worker", "to": "pet", "y": 472, "label": "execute(user)", "variant": "default" },
+    { "id": "m39", "from": "pet", "to": "mysql", "y": 505, "label": "UPDATE user_pets (happiness, last_fed_at)", "variant": "default" },
+    { "id": "m40", "from": "pet", "to": "mysql", "y": 538, "label": "UPDATE user_pets (stage) si alcanzó el XP de la siguiente etapa", "variant": "default" }
+  ],
+  "activations": [
+    { "participant": "worker", "from": 160, "to": 580, "type": "messagebus" },
+    { "participant": "queue", "from": 175, "to": 220, "type": "database" },
+    { "participant": "award", "from": 241, "to": 320, "type": "backend" },
+    { "participant": "streak", "from": 340, "to": 390, "type": "backend" },
+    { "participant": "badges", "from": 406, "to": 465, "type": "backend" },
+    { "participant": "pet", "from": 472, "to": 580, "type": "backend" },
+    { "participant": "mysql", "from": 274, "to": 292, "type": "database" },
+    { "participant": "mysql", "from": 307, "to": 325, "type": "database" },
+    { "participant": "mysql", "from": 373, "to": 391, "type": "database" },
+    { "participant": "mysql", "from": 439, "to": 457, "type": "database" },
+    { "participant": "mysql", "from": 505, "to": 580, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Riesgo R-02",
+      "items": [
+        "AwardXpAction y UpdateStreakAction escriben user_stats en jobs distintos.",
+        "Si corren en paralelo puede perderse una actualización; conviene una sola Action con lockForUpdate()."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Reintentos",
+      "items": [
+        "Cada job reintenta hasta 3 veces (--tries=3, --timeout=90).",
+        "Si falla queda en failed_jobs y la lección ya está completada: se puede reprocesar."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Conecta — Diagrama de componentes",
+    "subtitle": "Monolito modular Laravel 13 en Docker: 6 servicios, sin Redis ni Node.",
+    "locale": "es",
+    "output": "D1-components.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": { "label": "Cliente o servicio externo" },
+        "backend": { "label": "Aplicación Laravel" },
+        "database": { "label": "Persistencia" },
+        "cloud": { "label": "Infraestructura" },
+        "security": { "label": "Autorización" },
+        "messagebus": { "label": "Mensajería y procesos" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "browser", "type": "external", "label": "Navegador accesible", "sublabel": "teclado y lector de pantalla" },
+    { "id": "nginx", "type": "cloud", "label": "Nginx", "sublabel": "puerto 8080" },
+    { "id": "app", "type": "backend", "label": "Laravel 13 · PHP-FPM 8.5" },
+    { "id": "routes", "type": "backend", "label": "Rutas + Controladores + Form Requests" },
+    { "id": "actions", "type": "backend", "label": "Actions / Services de dominio" },
+    { "id": "models", "type": "backend", "label": "Modelos Eloquent" },
+    { "id": "policies", "type": "security", "label": "Policies por rol" },
+    { "id": "events", "type": "messagebus", "label": "Eventos + Listeners en cola" },
+    { "id": "db", "type": "database", "label": "MySQL 9.7" },
+    { "id": "queue", "type": "database", "label": "Cola en base de datos" },
+    { "id": "worker", "type": "messagebus", "label": "queue worker" },
+    { "id": "scheduler", "type": "messagebus", "label": "scheduler" },
+    { "id": "storage", "type": "database", "label": "storage/app", "sublabel": "medios privados" },
+    { "id": "mailpit", "type": "cloud", "label": "Mailpit :8025" }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Aplicación Laravel — monolito modular",
+      "wraps": ["routes", "actions", "models", "policies", "events"]
+    }
+  ],
+  "connections": [
+    { "id": "browser-nginx", "from": "browser", "to": "nginx", "label": "HTTPS" },
+    { "id": "nginx-app", "from": "nginx", "to": "app", "label": "FastCGI :9000" },
+    { "id": "app-routes", "from": "app", "to": "routes", "label": "enruta" },
+    { "id": "routes-actions", "from": "routes", "to": "actions", "label": "invoca" },
+    { "id": "actions-models", "from": "actions", "to": "models", "label": "persiste" },
+    { "id": "routes-policies", "from": "routes", "to": "policies", "label": "autoriza" },
+    { "id": "actions-events", "from": "actions", "to": "events", "label": "dispara" },
+    { "id": "models-db", "from": "models", "to": "db", "label": "SQL" },
+    { "id": "events-queue", "from": "events", "to": "queue", "label": "jobs" },
+    { "id": "worker-queue", "from": "worker", "to": "queue", "label": "reserva" },
+    { "id": "scheduler-actions", "from": "scheduler", "to": "actions", "label": "ranking semanal" },
+    { "id": "models-storage", "from": "models", "to": "storage", "label": "medios" },
+    { "id": "app-mailpit", "from": "app", "to": "mailpit", "label": "SMTP :1025", "variant": "dashed" }
+  ]
+}
