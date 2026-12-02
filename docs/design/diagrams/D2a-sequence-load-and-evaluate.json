@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Conecta — Secuencia 1/3: cargar y evaluar una lección",
+    "subtitle": "Interacción síncrona. LessonController, EvaluateExerciseAction y CompleteLessonAction pertenecen a Learning y están planificados (ver tarjetas).",
+    "locale": "es",
+    "output": "D2a-sequence-load-and-evaluate.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "column_fit": "spread",
+    "viewBox": [1640, 1000],
+    "legend": {
+      "entries": {
+        "default": { "label": "Mensaje" },
+        "emphasis": { "label": "Petición principal" },
+        "return": { "label": "Respuesta" },
+        "dashed": { "label": "Asíncrono" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "student", "type": "external", "label": "Estudiante", "explanation": "Actor: persona con sesión iniciada." },
+    { "id": "browser", "type": "frontend", "label": "Navegador", "explanation": "Cliente: vistas Blade accesibles." },
+    { "id": "nginx", "type": "cloud", "label": "Nginx", "explanation": "Infraestructura: servidor web en el puerto 8080." },
+    { "id": "controller", "type": "backend", "label": "LessonController", "explanation": "Planificado — módulo Learning (Andrés Dueñas)." },
+    { "id": "evaluate", "type": "backend", "label": "EvaluateExerciseAction", "explanation": "Planificado — patrón Strategy del módulo Learning (Benjamín Espinoza)." },
+    { "id": "complete", "type": "backend", "label": "CompleteLessonAction", "explanation": "Planificado — módulo Learning; debe incluir la guarda de idempotencia." },
+    { "id": "mysql", "type": "database", "label": "MySQL", "explanation": "Persistencia: 16 tablas verificadas." }
+  ],
+  "segments": [
+    { "from": 160, "to": 390, "label": "1 · Carga de la lección" },
+    { "from": 395, "to": 600, "label": "2 · loop · por cada ejercicio" },
+    { "from": 600, "to": 720, "label": "2b · alt · correcta / incorrecta" },
+    { "from": 725, "to": 900, "label": "3 · complete + idempotencia" }
+  ],
+  "messages": [
+    { "id": "m01", "from": "student", "to": "browser", "y": 175, "label": "Abre la lección", "variant": "default" },
+    { "id": "m02", "from": "browser", "to": "nginx", "y": 208, "label": "GET /cursos/{course}/lecciones/{lesson}", "variant": "emphasis" },
+    { "id": "m03", "from": "nginx", "to": "controller", "y": 241, "label": "Petición HTTP", "variant": "default" },
+    { "id": "m04", "from": "controller", "to": "mysql", "y": 274, "label": "SELECT lesson, lesson_contents, exercises, lesson_progress", "variant": "default" },
+    { "id": "m05", "from": "mysql", "to": "controller", "y": 307, "label": "Contenido, ejercicios e intentos previos", "variant": "return" },
+    { "id": "m06", "from": "controller", "to": "browser", "y": 340, "label": "200 HTML accesible (contenido + ejercicios)", "variant": "return" },
+    { "id": "m07", "from": "browser", "to": "student", "y": 373, "label": "Lección renderizada con texto alternativo y teclado", "variant": "return" },
+
+    { "id": "m08", "from": "student", "to": "browser", "y": 406, "label": "Responde el ejercicio y envía", "variant": "default" },
+    { "id": "m09", "from": "browser", "to": "nginx", "y": 439, "label": "POST /lecciones/{lesson}/ejercicios/{exercise}/intentos", "variant": "emphasis" },
+    { "id": "m10", "from": "nginx", "to": "controller", "y": 472, "label": "Petición HTTP", "variant": "default" },
+    { "id": "m11", "from": "controller", "to": "evaluate", "y": 505, "label": "Evaluar (exercise, answer) — patrón Strategy", "variant": "default" },
+    { "id": "m12", "from": "evaluate", "to": "controller", "y": 538, "label": "is_correct + retroalimentación en texto", "variant": "return" },
+    { "id": "m13", "from": "controller", "to": "mysql", "y": 571, "label": "INSERT exercise_attempts (user, exercise, is_correct, answer, time_ms)", "variant": "default" },
+    { "id": "m14", "from": "controller", "to": "browser", "y": 604, "label": "alt · 200 con retroalimentación de acierto", "variant": "return" },
+    { "id": "m15", "from": "browser", "to": "student", "y": 637, "label": "aria-live: «Correcto. <explicación>»", "variant": "return" },
+    { "id": "m16", "from": "controller", "to": "browser", "y": 670, "label": "else · 200 con retroalimentación de error explicada", "variant": "return" },
+    { "id": "m17", "from": "browser", "to": "student", "y": 703, "label": "aria-live: «Incorrecto. <explicación y pista>»", "variant": "return" },
+
+    { "id": "m18", "from": "controller", "to": "complete", "y": 736, "label": "complete(user, lesson) — todos los ejercicios resueltos", "variant": "emphasis" },
+    { "id": "m19", "from": "complete", "to": "mysql", "y": 769, "label": "SELECT lesson_progress (¿ya completada?)", "variant": "default" },
+    { "id": "m20", "from": "mysql", "to": "complete", "y": 802, "label": "Estado previo", "variant": "return" },
+    { "id": "m21", "from": "complete", "to": "controller", "y": 835, "label": "alt · ya completada: no se vuelve a otorgar XP", "variant": "return" },
+    { "id": "m22", "from": "complete", "to": "mysql", "y": 868, "label": "else · UPDATE lesson_progress (status, score, attempts, completed_at)", "variant": "default" }
+  ],
+  "activations": [
+    { "participant": "browser", "from": 175, "to": 900, "type": "frontend" },
+    { "participant": "nginx", "from": 208, "to": 900, "type": "cloud" },
+    { "participant": "controller", "from": 241, "to": 900, "type": "backend" },
+    { "participant": "evaluate", "from": 505, "to": 545, "type": "backend" },
+    { "participant": "mysql", "from": 274, "to": 312, "type": "database" },
+    { "participant": "mysql", "from": 571, "to": 585, "type": "database" },
+    { "participant": "mysql", "from": 769, "to": 810, "type": "database" },
+    { "participant": "complete", "from": 736, "to": 900, "type": "backend" }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Planificado (Learning)",
+      "items": [
+        "LessonController, EvaluateExerciseAction y CompleteLessonAction todavía no existen en el repositorio.",
+        "Este diagrama es el contrato de la interfaz que debe implementar Learning."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Riesgo R-01",
+      "items": [
+        "Sin la guarda de idempotencia del alt, repetir el envío otorgaría XP dos veces.",
+        "La verificación va sobre lesson_progress antes de disparar LessonCompleted."
+      ]
+    }
+  ]
+}
