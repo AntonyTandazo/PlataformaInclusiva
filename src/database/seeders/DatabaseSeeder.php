@@ -20,9 +20,13 @@ class DatabaseSeeder extends Seeder
             PetSpeciesSeeder::class,
         ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Idempotent: the entrypoint runs `db:seed --force` on every container start.
+        User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Test User',
+                'password' => 'password',
+            ]
+        );
     }
 }
