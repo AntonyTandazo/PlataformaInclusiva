@@ -5,7 +5,7 @@
 | **Proyecto** | Conecta (provisional) — plataforma web de cursos interactivos de comunicación inclusiva |
 | **Materia** | Construcción de Software |
 | **Equipo** | 8 integrantes |
-| **Alcance de este documento** | Primer parcial (50% del proyecto) |
+| **Alcance de este documAento** | Primer parcial (50% del proyecto) |
 | **Autor / coordinación** | Richard Gabriel Ayala Navarrete — integrante 7 (documentación, diagramas y plan de pruebas) |
 | **Versión** | 1.0 |
 | **Fecha** | 2026-12-01 |
