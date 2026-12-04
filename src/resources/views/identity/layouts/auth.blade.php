@@ -119,6 +119,23 @@
             padding-left: 1.25rem;
         }
 
+        .status {
+            margin: 0 0 1.5rem;
+            padding: 0.75rem 1rem;
+            color: #14532d;
+            background: #ecfdf3;
+            border: 1px solid #14532d;
+            border-radius: 0.25rem;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
         button {
             min-height: 44px;
             padding: 0.6rem 1.1rem;
@@ -133,6 +150,16 @@
 
         button:hover {
             background: var(--accent-dark);
+        }
+
+        .button-secondary {
+            color: var(--text);
+            background: #ffffff;
+            border: 1px solid var(--border);
+        }
+
+        .button-secondary:hover {
+            background: #f2f2ef;
         }
 
         input:focus-visible,

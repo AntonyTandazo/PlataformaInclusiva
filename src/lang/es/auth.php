@@ -32,6 +32,18 @@ return [
         'success' => 'Tu cuenta se creó correctamente.',
     ],
 
+    'verification' => [
+        'title' => 'Verifica tu correo electrónico',
+        'heading' => 'Verifica tu correo electrónico',
+        'intro' => 'Te enviamos un enlace de verificación a :email. Ábrelo para activar tu cuenta.',
+        'resend' => 'Reenviar correo de verificación',
+        'sent' => 'Te enviamos un nuevo enlace de verificación.',
+        'verified' => 'Tu correo electrónico se verificó correctamente.',
+        'already_verified' => 'Tu correo electrónico ya está verificado.',
+        'logout' => 'Cerrar sesión',
+        'back_home' => 'Volver al inicio',
+    ],
+
     'validation' => [
         'name_required' => 'El nombre es obligatorio.',
         'name_max' => 'El nombre no puede tener más de 255 caracteres.',
