@@ -15,6 +15,7 @@ return [
         'submit' => 'Iniciar sesión',
         'no_account' => '¿Todavía no tienes cuenta?',
         'register_link' => 'Crear una cuenta',
+        'forgot_password' => '¿Olvidaste tu contraseña?',
     ],
 
     'register' => [
@@ -42,6 +43,28 @@ return [
         'already_verified' => 'Tu correo electrónico ya está verificado.',
         'logout' => 'Cerrar sesión',
         'back_home' => 'Volver al inicio',
+    ],
+
+    'forgot' => [
+        'title' => 'Recuperar contraseña',
+        'heading' => 'Recuperar contraseña',
+        'intro' => 'Escribe el correo de tu cuenta y te enviaremos un enlace para restablecerla.',
+        'email' => 'Correo electrónico',
+        'email_help' => 'Usaremos este correo para enviarte el enlace de recuperación.',
+        'submit' => 'Enviar enlace de recuperación',
+        'back_to_login' => 'Volver a iniciar sesión',
+    ],
+
+    'reset' => [
+        'title' => 'Restablecer contraseña',
+        'heading' => 'Restablecer contraseña',
+        'intro' => 'Elige una contraseña nueva para tu cuenta.',
+        'email' => 'Correo electrónico',
+        'password' => 'Nueva contraseña',
+        'password_help' => 'Debe tener al menos 8 caracteres.',
+        'password_confirmation' => 'Confirmar nueva contraseña',
+        'submit' => 'Restablecer contraseña',
+        'back_to_login' => 'Volver a iniciar sesión',
     ],
 
     'validation' => [

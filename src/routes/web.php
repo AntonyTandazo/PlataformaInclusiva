@@ -5,6 +5,8 @@ use App\Modules\Gamification\Http\Controllers\LeaderboardController;
 use App\Modules\Gamification\Http\Controllers\PetController;
 use App\Modules\Identity\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Modules\Identity\Http\Controllers\Auth\EmailVerificationController;
+use App\Modules\Identity\Http\Controllers\Auth\NewPasswordController;
+use App\Modules\Identity\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Modules\Identity\Http\Controllers\Auth\RegisteredUserController;
 use App\Modules\Identity\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -18,6 +20,16 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
     Route::get('/registro', [RegisteredUserController::class, 'create'])->name('register');
     Route::post('/registro', [RegisteredUserController::class, 'store'])->name('register.store');
+
+    Route::get('/recuperar-contrasena', [PasswordResetLinkController::class, 'create'])
+        ->name('password.request');
+    Route::post('/recuperar-contrasena', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('password.email');
+    Route::get('/restablecer-contrasena/{token}', [NewPasswordController::class, 'create'])
+        ->name('password.reset');
+    Route::post('/restablecer-contrasena', [NewPasswordController::class, 'store'])
+        ->name('password.store');
 });
 
 Route::middleware('auth')->group(function () {

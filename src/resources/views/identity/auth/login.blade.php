@@ -6,6 +6,10 @@
     <h1>{{ __('auth.login.heading') }}</h1>
     <p class="intro">{{ __('auth.login.intro') }}</p>
 
+    @if (session('status'))
+        <div class="status" role="status">{{ session('status') }}</div>
+    @endif
+
     @if ($errors->any())
         <div class="error-summary" role="alert">
             <p>Revisa los campos marcados:</p>
@@ -51,6 +55,10 @@
                 <p class="error" role="alert">{{ $message }}</p>
             @enderror
         </div>
+
+        <p class="help">
+            <a href="{{ route('password.request') }}">{{ __('auth.login.forgot_password') }}</a>
+        </p>
 
         <button type="submit">{{ __('auth.login.submit') }}</button>
     </form>
