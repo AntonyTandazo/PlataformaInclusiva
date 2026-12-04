@@ -3,6 +3,20 @@
 return [
     'skip_to_content' => 'Saltar al contenido principal',
 
+    'failed' => 'El correo o la contraseña no son correctos.',
+    'throttle' => 'Demasiados intentos. Inténtalo de nuevo en :seconds segundos.',
+
+    'login' => [
+        'title' => 'Iniciar sesión',
+        'heading' => 'Iniciar sesión',
+        'intro' => 'Ingresa con tu correo y contraseña para continuar.',
+        'email' => 'Correo electrónico',
+        'password' => 'Contraseña',
+        'submit' => 'Iniciar sesión',
+        'no_account' => '¿Todavía no tienes cuenta?',
+        'register_link' => 'Crear una cuenta',
+    ],
+
     'register' => [
         'title' => 'Crear cuenta',
         'heading' => 'Crear cuenta',

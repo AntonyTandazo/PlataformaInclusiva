@@ -3,6 +3,7 @@
 use App\Modules\Gamification\Http\Controllers\AchievementController;
 use App\Modules\Gamification\Http\Controllers\LeaderboardController;
 use App\Modules\Gamification\Http\Controllers\PetController;
+use App\Modules\Identity\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Modules\Identity\Http\Controllers\Auth\RegisteredUserController;
 use App\Modules\Identity\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -12,11 +13,14 @@ Route::get('/', function () {
 });
 
 Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
     Route::get('/registro', [RegisteredUserController::class, 'create'])->name('register');
     Route::post('/registro', [RegisteredUserController::class, 'store'])->name('register.store');
 });
 
 Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/perfil', [ProfileController::class, 'update'])->name('profile.update');
 });
