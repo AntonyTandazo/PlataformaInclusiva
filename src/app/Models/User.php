@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Modules\Identity\Enums\Role;
 use App\Modules\Identity\Models\Profile;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -29,7 +30,25 @@ class User extends Authenticatable implements MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => Role::class,
         ];
+    }
+
+    public function hasRole(Role|string $role): bool
+    {
+        $role = $role instanceof Role ? $role : Role::tryFrom($role);
+
+        return $role !== null && $this->role === $role;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(Role::Admin);
+    }
+
+    public function canManageContent(): bool
+    {
+        return $this->hasRole(Role::Editor) || $this->hasRole(Role::Admin);
     }
 
     public function profile(): HasOne
