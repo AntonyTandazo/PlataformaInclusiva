@@ -3,10 +3,16 @@
 use App\Modules\Gamification\Http\Controllers\AchievementController;
 use App\Modules\Gamification\Http\Controllers\LeaderboardController;
 use App\Modules\Gamification\Http\Controllers\PetController;
+use App\Modules\Identity\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/perfil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
 Route::get('/ranking', [LeaderboardController::class, 'index'])->name('leaderboard.index');
