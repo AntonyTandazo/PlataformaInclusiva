@@ -6,16 +6,7 @@
     <h1>{{ __('auth.reset.heading') }}</h1>
     <p class="intro">{{ __('auth.reset.intro') }}</p>
 
-    @if ($errors->any())
-        <div class="error-summary" role="alert">
-            <p>Revisa los campos marcados:</p>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+    @include('identity.partials.error-summary')
 
     <form action="{{ route('password.store') }}" method="POST">
         @csrf
@@ -31,10 +22,10 @@
                 maxlength="255"
                 autocomplete="email"
                 required
-                @error('email') aria-invalid="true" @enderror
+                @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
             >
             @error('email')
-                <p class="error" role="alert">{{ $message }}</p>
+                <p id="email-error" class="error">{{ $message }}</p>
             @enderror
         </div>
 
@@ -46,12 +37,12 @@
                 name="password"
                 autocomplete="new-password"
                 required
-                aria-describedby="password-help"
+                @error('password') aria-describedby="password-help password-error" @else aria-describedby="password-help" @enderror
                 @error('password') aria-invalid="true" @enderror
             >
             <p id="password-help" class="help">{{ __('auth.reset.password_help') }}</p>
             @error('password')
-                <p class="error" role="alert">{{ $message }}</p>
+                <p id="password-error" class="error">{{ $message }}</p>
             @enderror
         </div>
 

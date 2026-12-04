@@ -2,6 +2,7 @@
 
 return [
     'skip_to_content' => 'Saltar al contenido principal',
+    'error_summary' => 'Revisa los campos marcados:',
 
     'failed' => 'El correo o la contraseña no son correctos.',
     'throttle' => 'Demasiados intentos. Inténtalo de nuevo en :seconds segundos.',

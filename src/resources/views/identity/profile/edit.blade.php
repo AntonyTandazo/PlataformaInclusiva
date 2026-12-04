@@ -166,7 +166,7 @@
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+    <a class="skip-link" href="#main-content">{{ __('auth.skip_to_content') }}</a>
 
     <main id="main-content">
         <h1>{{ __('profile.heading') }}</h1>
@@ -193,21 +193,21 @@
                         name="display_name"
                         value="{{ old('display_name', $profile->display_name) }}"
                         maxlength="50"
-                        aria-describedby="display_name-help"
+                        @error('display_name') aria-describedby="display_name-help display_name-error" @else aria-describedby="display_name-help" @enderror
                         @error('display_name') aria-invalid="true" @enderror
                     >
                     <p id="display_name-help" class="help">{{ __('profile.fields.display_name_help') }}</p>
                     @error('display_name')
-                        <p class="error" role="alert">{{ $message }}</p>
+                        <p id="display_name-error" class="error" role="alert">{{ $message }}</p>
                     @enderror
                 </div>
             </fieldset>
 
-            <fieldset>
+            <fieldset @error('accessibility_preferences') aria-describedby="accessibility_preferences-error" @enderror>
                 <legend>{{ __('profile.sections.accessibility') }}</legend>
 
                 @error('accessibility_preferences')
-                    <p class="error" role="alert">{{ $message }}</p>
+                    <p id="accessibility_preferences-error" class="error" role="alert">{{ $message }}</p>
                 @enderror
 
                 <div class="checkbox-row">
@@ -217,14 +217,15 @@
                         id="high_contrast"
                         name="accessibility_preferences[high_contrast]"
                         value="1"
-                        aria-describedby="high_contrast-help"
+                        @error('accessibility_preferences.high_contrast') aria-describedby="high_contrast-help high_contrast-error" @else aria-describedby="high_contrast-help" @enderror
+                        @error('accessibility_preferences.high_contrast') aria-invalid="true" @enderror
                         @checked(old('accessibility_preferences.high_contrast', $preferences['high_contrast']))
                     >
                     <div>
                         <label for="high_contrast">{{ __('profile.fields.high_contrast') }}</label>
                         <p id="high_contrast-help" class="help">{{ __('profile.fields.high_contrast_help') }}</p>
                         @error('accessibility_preferences.high_contrast')
-                            <p class="error" role="alert">{{ $message }}</p>
+                            <p id="high_contrast-error" class="error" role="alert">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
@@ -235,7 +236,7 @@
                     <select
                         id="font_size"
                         name="accessibility_preferences[font_size]"
-                        aria-describedby="font_size-help"
+                        @error('accessibility_preferences.font_size') aria-describedby="font_size-help font_size-error" @else aria-describedby="font_size-help" @enderror
                         @error('accessibility_preferences.font_size') aria-invalid="true" @enderror
                     >
                         @foreach (__('profile.font_size_options') as $value => $label)
@@ -244,7 +245,7 @@
                     </select>
                     <p id="font_size-help" class="help">{{ __('profile.fields.font_size_help') }}</p>
                     @error('accessibility_preferences.font_size')
-                        <p class="error" role="alert">{{ $message }}</p>
+                        <p id="font_size-error" class="error" role="alert">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -255,14 +256,15 @@
                         id="reduce_motion"
                         name="accessibility_preferences[reduce_motion]"
                         value="1"
-                        aria-describedby="reduce_motion-help"
+                        @error('accessibility_preferences.reduce_motion') aria-describedby="reduce_motion-help reduce_motion-error" @else aria-describedby="reduce_motion-help" @enderror
+                        @error('accessibility_preferences.reduce_motion') aria-invalid="true" @enderror
                         @checked(old('accessibility_preferences.reduce_motion', $preferences['reduce_motion']))
                     >
                     <div>
                         <label for="reduce_motion">{{ __('profile.fields.reduce_motion') }}</label>
                         <p id="reduce_motion-help" class="help">{{ __('profile.fields.reduce_motion_help') }}</p>
                         @error('accessibility_preferences.reduce_motion')
-                            <p class="error" role="alert">{{ $message }}</p>
+                            <p id="reduce_motion-error" class="error" role="alert">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>

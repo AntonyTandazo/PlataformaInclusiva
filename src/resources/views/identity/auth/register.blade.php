@@ -6,16 +6,7 @@
     <h1>{{ __('auth.register.heading') }}</h1>
     <p class="intro">{{ __('auth.register.intro') }}</p>
 
-    @if ($errors->any())
-        <div class="error-summary" role="alert">
-            <p>Revisa los campos marcados:</p>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+    @include('identity.partials.error-summary')
 
     <form action="{{ route('register.store') }}" method="POST">
         @csrf
@@ -30,12 +21,12 @@
                 maxlength="255"
                 autocomplete="name"
                 required
-                aria-describedby="name-help"
+                @error('name') aria-describedby="name-help name-error" @else aria-describedby="name-help" @enderror
                 @error('name') aria-invalid="true" @enderror
             >
             <p id="name-help" class="help">{{ __('auth.register.name_help') }}</p>
             @error('name')
-                <p class="error" role="alert">{{ $message }}</p>
+                <p id="name-error" class="error">{{ $message }}</p>
             @enderror
         </div>
 
@@ -49,12 +40,12 @@
                 maxlength="255"
                 autocomplete="email"
                 required
-                aria-describedby="email-help"
+                @error('email') aria-describedby="email-help email-error" @else aria-describedby="email-help" @enderror
                 @error('email') aria-invalid="true" @enderror
             >
             <p id="email-help" class="help">{{ __('auth.register.email_help') }}</p>
             @error('email')
-                <p class="error" role="alert">{{ $message }}</p>
+                <p id="email-error" class="error">{{ $message }}</p>
             @enderror
         </div>
 
@@ -66,12 +57,12 @@
                 name="password"
                 autocomplete="new-password"
                 required
-                aria-describedby="password-help"
+                @error('password') aria-describedby="password-help password-error" @else aria-describedby="password-help" @enderror
                 @error('password') aria-invalid="true" @enderror
             >
             <p id="password-help" class="help">{{ __('auth.register.password_help') }}</p>
             @error('password')
-                <p class="error" role="alert">{{ $message }}</p>
+                <p id="password-error" class="error">{{ $message }}</p>
             @enderror
         </div>
 

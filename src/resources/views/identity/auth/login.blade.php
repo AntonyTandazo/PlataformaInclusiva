@@ -10,16 +10,7 @@
         <div class="status" role="status">{{ session('status') }}</div>
     @endif
 
-    @if ($errors->any())
-        <div class="error-summary" role="alert">
-            <p>Revisa los campos marcados:</p>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+    @include('identity.partials.error-summary')
 
     <form action="{{ route('login.store') }}" method="POST">
         @csrf
@@ -34,10 +25,10 @@
                 maxlength="255"
                 autocomplete="email"
                 required
-                @error('email') aria-invalid="true" @enderror
+                @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
             >
             @error('email')
-                <p class="error" role="alert">{{ $message }}</p>
+                <p id="email-error" class="error">{{ $message }}</p>
             @enderror
         </div>
 
@@ -49,10 +40,10 @@
                 name="password"
                 autocomplete="current-password"
                 required
-                @error('password') aria-invalid="true" @enderror
+                @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
             >
             @error('password')
-                <p class="error" role="alert">{{ $message }}</p>
+                <p id="password-error" class="error">{{ $message }}</p>
             @enderror
         </div>
 
