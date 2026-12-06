@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             BadgeSeeder::class,
             PetSpeciesSeeder::class,
+            CourseSeeder::class,
         ]);
 
         // Idempotent: the entrypoint runs `db:seed --force` on every container start.
