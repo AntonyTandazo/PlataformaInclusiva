@@ -22,11 +22,11 @@ class MediaAssetController extends Controller
 
         $file = $request->file('file');
         $originalExtension = $file->getClientOriginalExtension();
-        $safeFileName = Str::uuid() . '.' . $originalExtension;
-        
+        $safeFileName = Str::uuid().'.'.$originalExtension;
+
         // Determine storage path based on disk type
         $disk = $validated['disk'];
-        $path = 'media/' . $safeFileName;
+        $path = 'media/'.$safeFileName;
 
         // Store the file
         $file->storeAs(

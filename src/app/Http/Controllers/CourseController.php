@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Course;
-use Illuminate\Http\Request;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
+use App\Models\Course;
+use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
@@ -39,6 +39,7 @@ class CourseController extends Controller
     public function adminIndex()
     {
         $courses = Course::all()->load('units.lessons');
+
         return view('admin.courses.index', ['courses' => $courses]);
     }
 

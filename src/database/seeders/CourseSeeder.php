@@ -3,11 +3,11 @@
 namespace Database\Seeders;
 
 use App\Models\Course;
-use App\Models\Unit;
+use App\Models\Exercise;
 use App\Models\Lesson;
 use App\Models\LessonContent;
-use App\Models\Exercise;
 use App\Models\MediaAsset;
+use App\Models\Unit;
 use Illuminate\Database\Seeder;
 
 class CourseSeeder extends Seeder
