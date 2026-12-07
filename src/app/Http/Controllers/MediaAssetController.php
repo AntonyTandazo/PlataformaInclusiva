@@ -16,7 +16,7 @@ class MediaAssetController extends Controller
     {
         $validated = $request->validate([
             'file' => 'required|file|mimes:webm,mp4,ogg,aac,jpeg,png,jpg,svg|max:20480',
-            'alt_text' => 'required|string|max=255',
+            'alt_text' => 'required|string|max:255',
             'disk' => ['required', Rule::in(['local', 's3'])],
         ]);
 
