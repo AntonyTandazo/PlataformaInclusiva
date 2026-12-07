@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\MediaAssetController;
-use App\Models\Course;
 use App\Modules\Gamification\Http\Controllers\AchievementController;
 use App\Modules\Gamification\Http\Controllers\LeaderboardController;
 use App\Modules\Gamification\Http\Controllers\PetController;
@@ -61,27 +60,8 @@ Route::get('/ranking', [LeaderboardController::class, 'index'])->name('leaderboa
 Route::get('/logros', [AchievementController::class, 'index'])->name('achievements.index');
 
 // Public courses routes
-Route::get('/courses', function () {
-    $courses = Course::where('is_published', true)
-        ->with(['units.lessons' => function ($query) {
-            $query->orderBy('position');
-        }])
-        ->get('id', 'slug', 'title', 'description', 'language_type', 'level');
-
-    return view('courses.index', ['courses' => $courses]);
-})->name('courses.index');
-
-Route::get('/courses/{course}', function (string $course) {
-    $course = Course::where('slug', $course)->first();
-    if (! $course) {
-        abort(404);
-    }
-    $course->load(['units.lessons.lessonContents' => function ($query) {
-        $query->orderBy('position');
-    }, 'units.lessons.exercises']);
-
-    return view('courses.show', ['course' => $course]);
-})->name('courses.show');
+Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+Route::get('/courses/{course:slug}', [CourseController::class, 'show'])->name('courses.show');
 
 // Media assets routes (authenticated)
 Route::middleware('auth')->group(function () {

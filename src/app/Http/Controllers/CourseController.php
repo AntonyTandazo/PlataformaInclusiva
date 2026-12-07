@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
+use App\Models\Lesson;
+use App\Models\Unit;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
@@ -15,7 +18,9 @@ class CourseController extends Controller
     public function index()
     {
         $courses = Course::where('is_published', true)
-            ->select('id', 'slug', 'title', 'description')
+            ->select('id', 'slug', 'title', 'description', 'language_type', 'level')
+            ->withCount('units')
+            ->orderBy('title')
             ->get();
 
         return view('courses.index', [
@@ -28,6 +33,11 @@ class CourseController extends Controller
      */
     public function show(Course $course)
     {
+        $course->load([
+            'units' => fn ($query) => $query->orderBy('position'),
+            'units.lessons' => fn ($query) => $query->orderBy('position'),
+        ]);
+
         return view('courses.show', [
             'course' => $course,
         ]);
@@ -111,17 +121,20 @@ class CourseController extends Controller
     public function adminLessonStore(Request $request, Course $course)
     {
         $validated = $request->validate([
-            'unit_id' => 'exists:units,id',
-            'title' => 'required|string|max=255',
+            'unit_id' => ['required', Rule::exists('units', 'id')->where('course_id', $course->id)],
+            'title' => 'required|string|max:255',
             'summary' => 'nullable|string',
-            'est_minutes' => 'required|integer|min=1',
-            'xp_reward' => 'required|integer|min=1',
+            'est_minutes' => 'required|integer|min:1',
+            'xp_reward' => 'required|integer|min:1',
         ]);
 
-        $lesson = Lesson::create([
+        $nextPosition = (int) Lesson::where('unit_id', $validated['unit_id'])->max('position') + 1;
+
+        Lesson::create([
             'unit_id' => $validated['unit_id'],
+            'position' => $nextPosition,
             'title' => $validated['title'],
-            'summary' => $validated['summary'],
+            'summary' => $validated['summary'] ?? null,
             'est_minutes' => $validated['est_minutes'],
             'xp_reward' => $validated['xp_reward'],
         ]);

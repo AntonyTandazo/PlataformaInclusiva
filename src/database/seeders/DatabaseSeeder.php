@@ -22,12 +22,17 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Idempotent: the entrypoint runs `db:seed --force` on every container start.
-        User::firstOrCreate(
+        $testUser = User::firstOrCreate(
             ['email' => 'test@example.com'],
             [
                 'name' => 'Test User',
                 'password' => 'password',
+                'email_verified_at' => now(),
             ]
         );
+
+        if (! $testUser->hasVerifiedEmail()) {
+            $testUser->forceFill(['email_verified_at' => now()])->save();
+        }
     }
 }

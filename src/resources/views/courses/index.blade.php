@@ -3,44 +3,82 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Catálogo de Cursos - Conecta</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl3j1Q4v9v4q6M3A0K2z1v7k6J8l9m5n3p2q1r0s9t8u7v6w5x4y3z2A1B0C9D" crossorigin="anonymous">
-    <title>Catálogo de Cursos - Conecta</title>
+    <title>Catálogo de cursos - Conecta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 <body class="bg-light text-dark">
 
-<header class="bg-primary text-white py-4 shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
-        <h1 class="h3 mb-0">Catálogo de Cursos</h1>
-        <p>Explora nuestros cursos de comunicación inclusiva</p>
+        <a class="navbar-brand" href="{{ route('courses.index') }}">Conecta</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white" href="{{ route('leaderboard.index') }}">Ranking</a>
+            <a class="nav-link text-white" href="{{ route('achievements.index') }}">Logros</a>
+        </div>
+    </div>
+</nav>
+
+<header class="bg-primary text-white py-5">
+    <div class="container">
+        <h1 class="display-6 mb-2">Catálogo de cursos</h1>
+        <p class="lead mb-0">Explora nuestros cursos de comunicación inclusiva.</p>
     </div>
 </header>
 
 <main class="container my-5">
-    <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+    <h2 class="visually-hidden">Cursos disponibles</h2>
 
-        @foreach ($courses as $course)
+    @if ($courses->isEmpty())
+        <div class="alert alert-info" role="status">
+            Todavía no hay cursos publicados.
+        </div>
+    @else
+        <div class="row g-4">
+            @foreach ($courses as $course)
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="card h-100 shadow-sm">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="h5 card-title">{{ $course->title }}</h3>
 
-        <article class="group border rounded-lg p-6 hover:shadow-lg transition-shadow">
+                            <p class="mb-2">
+                                @if ($course->language_type === 'braille')
+                                    <span class="badge text-bg-primary">Braille</span>
+                                @elseif ($course->language_type === 'sign_language')
+                                    <span class="badge text-bg-primary">Lengua de señas</span>
+                                @elseif ($course->language_type === 'inclusive_communication')
+                                    <span class="badge text-bg-primary">Comunicación inclusiva</span>
+                                @endif
 
-            <h2 class="text-xl font-semibold mb-2">{{ $course->title }}</h2>
+                                @if ($course->level === 'beginner')
+                                    <span class="badge text-bg-secondary">Principiante</span>
+                                @elseif ($course->level === 'intermediate')
+                                    <span class="badge text-bg-secondary">Intermedio</span>
+                                @elseif ($course->level === 'advanced')
+                                    <span class="badge text-bg-secondary">Avanzado</span>
+                                @endif
+                            </p>
 
-            <p class="text-gray-600 mb-4 line-clamp-3">{{ substr($course->description, 0, 150) }}...</p>
+                            <p class="card-text text-body-secondary">
+                                {{ \Illuminate\Support\Str::limit($course->description, 140) }}
+                            </p>
 
-            <a href="{{ $course->slug ? route('courses.show', $course->slug) : '#' }}"
-               class="text-blue-600 font-medium underline group-hover:underline">
-                Ver curso
-            </a>
+                            <p class="small text-body-secondary mb-3">
+                                {{ $course->units_count }} {{ $course->units_count === 1 ? 'unidad' : 'unidades' }}
+                            </p>
 
-        </article>
-
-        @endforeach
-
-    </div>
+                            <a href="{{ route('courses.show', $course->slug) }}" class="btn btn-outline-primary mt-auto">
+                                Ver curso<span class="visually-hidden">: {{ $course->title }}</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            @endforeach
+        </div>
+    @endif
 </main>
 
-<footer class="text-center py-4 text-muted">
-    <p>&copy; 2026 Conecta - Comunicación Inclusiva</p>
+<footer class="text-center py-4 text-body-secondary">
+    <p class="mb-0">&copy; 2026 Conecta — Comunicación inclusiva</p>
 </footer>
 
 </body>
