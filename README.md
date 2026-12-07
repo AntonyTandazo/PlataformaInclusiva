@@ -40,8 +40,8 @@ Abrí `.env` con cualquier editor de texto y cambiá al menos las contraseñas:
 ```env
 DB_DATABASE=DBConstLeng
 DB_USERNAME=conecta
-DB_PASSWORD=Construccion7u7
-DB_ROOT_PASSWORD=Construccion7u7
+DB_PASSWORD=cambia_esto
+DB_ROOT_PASSWORD=cambia_esto_tambien
 ```
 
 > ⚠️ **`.env` nunca se sube a Git.** Está en `.gitignore`. Cada integrante usa su propia copia con sus contraseñas.
