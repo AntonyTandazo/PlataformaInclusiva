@@ -8,6 +8,7 @@ use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\Unit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
@@ -67,6 +68,10 @@ class CourseController extends Controller
     public function adminStore(StoreCourseRequest $request)
     {
         $validated = $request->validated();
+        $validated['slug'] = $this->uniqueSlug($validated['title']);
+        $validated['description'] = $validated['description'] ?? '';
+        $validated['is_published'] = $request->boolean('is_published');
+
         $course = Course::create($validated);
 
         // Create default units and lessons based on course type
@@ -90,6 +95,9 @@ class CourseController extends Controller
     public function adminUpdate(UpdateCourseRequest $request, Course $course)
     {
         $validated = $request->validated();
+        $validated['description'] = $validated['description'] ?? '';
+        $validated['is_published'] = $request->boolean('is_published');
+
         $course->update($validated);
 
         return redirect()->route('admin.courses.index')
@@ -142,6 +150,23 @@ class CourseController extends Controller
         return redirect()
             ->route('admin.courses.index')
             ->with('success', 'Lección creada exitosamente.');
+    }
+
+    /**
+     * Build a unique slug from the course title.
+     */
+    protected function uniqueSlug(string $title): string
+    {
+        $base = Str::slug($title) ?: 'curso';
+        $slug = $base;
+        $suffix = 2;
+
+        while (Course::where('slug', $slug)->exists()) {
+            $slug = $base.'-'.$suffix;
+            $suffix++;
+        }
+
+        return $slug;
     }
 
     /**

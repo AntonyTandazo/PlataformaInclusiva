@@ -60,8 +60,8 @@
         <div class="mb-3">
             <label for="is_published" class="form-label">Publicado <span class="text-danger">*</span></label>
             <select name="is_published" id="is_published" class="form-control" required>
-                <option value="true" {{ $course->is_published ? 'selected' : '' }}>Sí</option>
-                <option value="false" {{ !$course->is_published ? 'selected' : '' }}>No</option>
+                <option value="1" {{ $course->is_published ? 'selected' : '' }}>Sí</option>
+                <option value="0" {{ !$course->is_published ? 'selected' : '' }}>No</option>
             </select>
         </div>
 

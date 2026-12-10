@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreCourseRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class StoreCourseRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user() !== null;
     }
 
     /**
@@ -23,7 +24,12 @@ class StoreCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'language_type' => ['required', Rule::in(['braille', 'sign_language', 'inclusive_communication'])],
+            'variant' => ['nullable', 'string', 'max:255'],
+            'level' => ['required', Rule::in(['beginner', 'intermediate', 'advanced'])],
+            'is_published' => ['required', 'boolean'],
         ];
     }
 }

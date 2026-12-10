@@ -110,4 +110,48 @@ class CourseCatalogTest extends TestCase
         $this->assertNull($lesson->summary);
         $this->assertSame(2, $lesson->position);
     }
+
+    public function test_admin_can_create_a_course_with_a_generated_slug(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->post(route('admin.courses.store'), [
+                'title' => 'Curso de prueba',
+                'description' => 'Descripción del curso',
+                'language_type' => 'braille',
+                'level' => 'beginner',
+                'is_published' => '1',
+            ])
+            ->assertRedirect(route('admin.courses.index'));
+
+        $course = Course::where('slug', 'curso-de-prueba')->first();
+
+        $this->assertNotNull($course);
+        $this->assertSame('Curso de prueba', $course->title);
+        $this->assertTrue($course->is_published);
+        $this->assertSame(2, $course->units()->count());
+    }
+
+    public function test_admin_can_update_a_course_and_unpublish_it(): void
+    {
+        $user = User::factory()->create();
+        $course = Course::factory()->create(['title' => 'Título anterior']);
+
+        $this->actingAs($user)
+            ->put(route('admin.courses.update', $course), [
+                'title' => 'Título actualizado',
+                'description' => 'Nueva descripción',
+                'language_type' => 'sign_language',
+                'level' => 'intermediate',
+                'is_published' => '0',
+            ])
+            ->assertRedirect(route('admin.courses.index'));
+
+        $course->refresh();
+
+        $this->assertSame('Título actualizado', $course->title);
+        $this->assertSame('sign_language', $course->language_type);
+        $this->assertFalse($course->is_published);
+    }
 }
