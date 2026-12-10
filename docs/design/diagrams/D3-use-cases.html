@@ -6211,7 +6211,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="pulse-dot"></div>
         <h1>Conecta — Diagrama de casos de uso</h1>
       </div>
-      <p class="subtitle">5 actores y 20 casos de uso. 3 implementados, 2 bloqueados por F-01 (falta la ruta login) y 15 planificados. UC-10, UC-11 y UC-12 se detallan en D3b.</p>
+      <p class="subtitle">5 actores y 20 casos de uso. 14 implementados, 1 parcial y 5 planificados.</p>
     </div>
 
 
@@ -6223,7 +6223,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
          data-preset-badge-editorial-plate="ARCHIFY / LÁMINA 04">
       <svg viewBox="0 0 1330 1236" role="img" lang="es" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
         <title id="archify-diagram-title">Conecta — Diagrama de casos de uso</title>
-        <desc id="archify-diagram-description">5 actores y 20 casos de uso. 3 implementados, 2 bloqueados por F-01 (falta la ruta login) y 15 planificados. UC-10, UC-11 y UC-12 se detallan en D3b.</desc>
+        <desc id="archify-diagram-description">5 actores y 20 casos de uso. 14 implementados, 1 parcial y 5 planificados.</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -6356,8 +6356,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path data-edge-from="administrador" data-edge-to="uc22" data-edge-key="20" data-edge-id="admin-uc22" data-composition-points="190,996;935,996;935,798" data-composition-crossover="halo" data-composition-independent="true" d="M 190 996 L 927 996 Q 935 996 935 988 L 935 798" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:21">
-          <path data-graph-role="automatic-crossover-underlay" d="M 179 1138 L 432 1138 Q 440 1138 440 1130 L 440 930" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="scheduler" data-edge-to="uc23" data-edge-key="21" data-edge-id="scheduler-uc23" data-composition-points="179,1138;440,1138;440,930" data-composition-crossover="halo" data-composition-independent="true" d="M 179 1138 L 432 1138 Q 440 1138 440 1130 L 440 930" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 186.5 1138 L 432 1138 Q 440 1138 440 1130 L 440 930" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="scheduler" data-edge-to="uc23" data-edge-key="21" data-edge-id="scheduler-uc23" data-composition-points="186.5,1138;440,1138;440,930" data-composition-crossover="halo" data-composition-independent="true" d="M 186.5 1138 L 432 1138 Q 440 1138 440 1130 L 440 930" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
@@ -6405,104 +6405,83 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-node-label="" x="119" y="986" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Administrador</text>
         </g>
 
-        <g id="node-scheduler" data-node-id="scheduler" data-node-label="Scheduler" tabindex="0" role="button" aria-label="Enfocar Scheduler, Componente de arquitectura" aria-pressed="false" data-node-kind="external" data-node-context="Componente de arquitectura">
-          <title>Scheduler · Componente de arquitectura</title>
-          <rect x="59" y="1108" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="59" y="1108" width="120" height="60" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(65 1114) scale(0.6875)">
+        <g id="node-scheduler" data-node-id="scheduler" data-node-label="Planificador" tabindex="0" role="button" aria-label="Enfocar Planificador, Componente de arquitectura" aria-pressed="false" data-node-kind="external" data-node-context="Componente de arquitectura">
+          <title>Planificador · Componente de arquitectura</title>
+          <rect x="51.5" y="1108" width="135" height="60" rx="8" class="c-mask"/>
+          <rect x="51.5" y="1108" width="135" height="60" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(57.5 1114) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" x="119" y="1142" class="t-primary" font-size="13.3" font-weight="600" text-anchor="middle">Scheduler</text>
+          <text data-node-label="" x="119" y="1142" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Planificador</text>
         </g>
 
-        <g id="node-uc01" data-node-id="uc01" data-node-label="UC-01 Registrarse" tabindex="0" role="button" aria-label="Enfocar UC-01 Registrarse, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc01" data-node-id="uc01" data-node-label="UC-01 Registrarse" tabindex="0" role="button" aria-label="Enfocar UC-01 Registrarse, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-01 Registrarse · Sistema Conecta</title>
           <rect x="312" y="78" width="171" height="60" rx="8" class="c-mask"/>
-          <rect x="312" y="78" width="171" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(318 84) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="312" y="78" width="171" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(318 84) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="397.5" y="112" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-01 Registrarse</text>
         </g>
 
-        <g id="node-uc02" data-node-id="uc02" data-node-label="UC-02 Iniciar sesión" tabindex="0" role="button" aria-label="Enfocar UC-02 Iniciar sesión, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc02" data-node-id="uc02" data-node-label="UC-02 Iniciar sesión" tabindex="0" role="button" aria-label="Enfocar UC-02 Iniciar sesión, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-02 Iniciar sesión · Sistema Conecta</title>
           <rect x="555" y="78" width="180" height="60" rx="8" class="c-mask"/>
-          <rect x="555" y="78" width="180" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(561 84) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="555" y="78" width="180" height="60" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(561 84) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="645" y="112" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">UC-02 Iniciar sesión</text>
         </g>
 
-        <g id="node-uc03" data-node-id="uc03" data-node-label="UC-03 Verificar correo" tabindex="0" role="button" aria-label="Enfocar UC-03 Verificar correo, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc03" data-node-id="uc03" data-node-label="UC-03 Verificar correo" tabindex="0" role="button" aria-label="Enfocar UC-03 Verificar correo, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-03 Verificar correo · Sistema Conecta</title>
           <rect x="807" y="78" width="207" height="60" rx="8" class="c-mask"/>
-          <rect x="807" y="78" width="207" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(813 84) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="807" y="78" width="207" height="60" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(813 84) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="910.5" y="112" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-03 Verificar correo</text>
         </g>
 
-        <g id="node-uc04" data-node-id="uc04" data-node-label="UC-04 Cerrar sesión" tabindex="0" role="button" aria-label="Enfocar UC-04 Cerrar sesión, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc04" data-node-id="uc04" data-node-label="UC-04 Cerrar sesión" tabindex="0" role="button" aria-label="Enfocar UC-04 Cerrar sesión, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-04 Cerrar sesión · Sistema Conecta</title>
           <rect x="1086" y="78" width="174" height="60" rx="8" class="c-mask"/>
-          <rect x="1086" y="78" width="174" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:6" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1092 84) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="1086" y="78" width="174" height="60" rx="8" class="c-backend" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1092 84) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="1173" y="112" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">UC-04 Cerrar sesión</text>
         </g>
 
-        <g id="node-uc05" data-node-id="uc05" data-node-label="UC-05 Editar perfil y preferencias" tabindex="0" role="button" aria-label="Enfocar UC-05 Editar perfil y preferencias, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc05" data-node-id="uc05" data-node-label="UC-05 Editar perfil y preferencias" tabindex="0" role="button" aria-label="Enfocar UC-05 Editar perfil y preferencias, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-05 Editar perfil y preferencias · Sistema Conecta</title>
           <rect x="312" y="210" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="312" y="210" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:7" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(318 216) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="312" y="210" width="256" height="60" rx="8" class="c-backend" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(318 216) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="440" y="244" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">UC-05 Editar perfil y preferencias</text>
         </g>
 
-        <g id="node-uc06" data-node-id="uc06" data-node-label="UC-06 Ver catálogo de cursos" tabindex="0" role="button" aria-label="Enfocar UC-06 Ver catálogo de cursos, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc06" data-node-id="uc06" data-node-label="UC-06 Ver catálogo de cursos" tabindex="0" role="button" aria-label="Enfocar UC-06 Ver catálogo de cursos, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-06 Ver catálogo de cursos · Sistema Conecta</title>
           <rect x="640" y="210" width="233" height="60" rx="8" class="c-mask"/>
-          <rect x="640" y="210" width="233" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(646 216) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="640" y="210" width="233" height="60" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(646 216) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="756.5" y="244" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">UC-06 Ver catálogo de cursos</text>
         </g>
 
-        <g id="node-uc07" data-node-id="uc07" data-node-label="UC-07 Ver curso y unidades" tabindex="0" role="button" aria-label="Enfocar UC-07 Ver curso y unidades, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc07" data-node-id="uc07" data-node-label="UC-07 Ver curso y unidades" tabindex="0" role="button" aria-label="Enfocar UC-07 Ver curso y unidades, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-07 Ver curso y unidades · Sistema Conecta</title>
           <rect x="945" y="210" width="236" height="60" rx="8" class="c-mask"/>
-          <rect x="945" y="210" width="236" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(951 216) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="945" y="210" width="236" height="60" rx="8" class="c-backend" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(951 216) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="1063" y="244" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-07 Ver curso y unidades</text>
         </g>
@@ -6543,13 +6522,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-node-label="" x="980" y="376" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-13 Ver ranking semanal</text>
         </g>
 
-        <g id="node-uc14" data-node-id="uc14" data-node-label="UC-14 Configurar ranking" tabindex="0" role="button" aria-label="Enfocar UC-14 Configurar ranking, Sistema Conecta" aria-pressed="false" data-node-kind="security" data-node-context="Sistema Conecta">
+        <g id="node-uc14" data-node-id="uc14" data-node-label="UC-14 Configurar ranking" tabindex="0" role="button" aria-label="Enfocar UC-14 Configurar ranking, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-14 Configurar ranking · Sistema Conecta</title>
           <rect x="312" y="474" width="221" height="60" rx="8" class="c-mask"/>
-          <rect x="312" y="474" width="221" height="60" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(318 480) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
+          <rect x="312" y="474" width="221" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(318 480) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="422.5" y="508" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-14 Configurar ranking</text>
         </g>
@@ -6564,13 +6542,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-node-label="" x="697.5" y="508" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-15 Ver insignias</text>
         </g>
 
-        <g id="node-uc16" data-node-id="uc16" data-node-label="UC-16 Cuidar mascota" tabindex="0" role="button" aria-label="Enfocar UC-16 Cuidar mascota, Sistema Conecta" aria-pressed="false" data-node-kind="security" data-node-context="Sistema Conecta">
+        <g id="node-uc16" data-node-id="uc16" data-node-label="UC-16 Cuidar mascota" tabindex="0" role="button" aria-label="Enfocar UC-16 Cuidar mascota, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-16 Cuidar mascota · Sistema Conecta</title>
           <rect x="862" y="474" width="192" height="60" rx="8" class="c-mask"/>
-          <rect x="862" y="474" width="192" height="60" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(868 480) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
+          <rect x="862" y="474" width="192" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(868 480) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="958" y="508" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-16 Cuidar mascota</text>
         </g>
@@ -6588,28 +6565,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-node-label="" x="419" y="640" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-17 Practicar Braille</text>
         </g>
 
-        <g id="node-uc18" data-node-id="uc18" data-node-label="UC-18 Administrar contenido" tabindex="0" role="button" aria-label="Enfocar UC-18 Administrar contenido, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc18" data-node-id="uc18" data-node-label="UC-18 Administrar contenido" tabindex="0" role="button" aria-label="Enfocar UC-18 Administrar contenido, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-18 Administrar contenido · Sistema Conecta</title>
           <rect x="598" y="606" width="243" height="60" rx="8" class="c-mask"/>
-          <rect x="598" y="606" width="243" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(604 612) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="598" y="606" width="243" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(604 612) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="719.5" y="640" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-18 Administrar contenido</text>
         </g>
 
-        <g id="node-uc19" data-node-id="uc19" data-node-label="UC-19 Subir medios" tabindex="0" role="button" aria-label="Enfocar UC-19 Subir medios, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc19" data-node-id="uc19" data-node-label="UC-19 Subir medios" tabindex="0" role="button" aria-label="Enfocar UC-19 Subir medios, Sistema Conecta" aria-pressed="false" data-node-kind="backend" data-node-context="Sistema Conecta">
           <title>UC-19 Subir medios · Sistema Conecta</title>
           <rect x="913" y="606" width="178" height="60" rx="8" class="c-mask"/>
-          <rect x="913" y="606" width="178" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(919 612) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="913" y="606" width="178" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(919 612) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="1002" y="640" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-19 Subir medios</text>
         </g>
@@ -6640,15 +6611,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-node-label="" x="743.5" y="772" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">UC-21 Revisar reportes</text>
         </g>
 
-        <g id="node-uc22" data-node-id="uc22" data-node-label="UC-22 Gestionar usuarios y roles" tabindex="0" role="button" aria-label="Enfocar UC-22 Gestionar usuarios y roles, Sistema Conecta" aria-pressed="false" data-node-kind="frontend" data-node-context="Sistema Conecta">
+        <g id="node-uc22" data-node-id="uc22" data-node-label="UC-22 Gestionar usuarios y roles" tabindex="0" role="button" aria-label="Enfocar UC-22 Gestionar usuarios y roles, Sistema Conecta" aria-pressed="false" data-node-kind="cloud" data-node-context="Sistema Conecta">
           <title>UC-22 Gestionar usuarios y roles · Sistema Conecta</title>
           <rect x="919" y="738" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="919" y="738" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(925 744) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          <rect x="919" y="738" width="256" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(925 744) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
           <text data-node-label="" x="1047" y="772" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">UC-22 Gestionar usuarios y roles</text>
         </g>
@@ -6704,13 +6672,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <rect x="248" y="1211" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
             <text x="270" y="1220" class="t-muted" font-size="10" font-weight="500">Caso de uso implementado</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="Caso de uso bloqueado" data-legend-x="462" data-legend-baseline="1220" data-legend-width="174">
-            <rect x="462" y="1211" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
-            <text x="484" y="1220" class="t-muted" font-size="10" font-weight="500">Caso de uso bloqueado</text>
+          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="Caso de uso parcial" data-legend-x="462" data-legend-baseline="1220" data-legend-width="161">
+            <rect x="462" y="1211" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
+            <text x="484" y="1220" class="t-muted" font-size="10" font-weight="500">Caso de uso parcial</text>
           </g>
-          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="Actor" data-legend-x="658" data-legend-baseline="1220" data-legend-width="74">
-            <rect x="658" y="1211" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
-            <text x="680" y="1220" class="t-muted" font-size="10" font-weight="500">Actor</text>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="Actor" data-legend-x="645" data-legend-baseline="1220" data-legend-width="74">
+            <rect x="645" y="1211" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="667" y="1220" class="t-muted" font-size="10" font-weight="500">Actor</text>
           </g>
         </g>
       </svg>
@@ -6918,20 +6886,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3>Implementado y verificado</h3>
         </div>
         <ul>
-          <li>UC-13 y UC-15: HTTP 200 en /ranking y /logros</li>
-          <li>UC-23: comando semanal + Schedule::weekly()</li>
-          <li>UC-12 se detalla en D3b: 4 listeners + 6 Actions probadas</li>
+          <li>Identidad: UC-01 a UC-05 con rutas /login, registro y perfil.</li>
+          <li>Contenido: UC-06, UC-07, UC-18 y UC-19 con catálogo, cursos y medios.</li>
+          <li>Gamificación: UC-13 a UC-16 y UC-23 con ranking, insignias y mascota.</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot amber"></div>
-          <h3>Bloqueado (F-01)</h3>
+          <h3>Parcial</h3>
         </div>
         <ul>
-          <li>UC-14 y UC-16 tienen ruta, pero el middleware auth falla.</li>
-          <li>No existe la ruta login: RouteNotFoundException.</li>
+          <li>UC-22: los roles learner/editor/admin y UserPolicy ya existen.</li>
+          <li>Falta la pantalla de administración de usuarios.</li>
         </ul>
       </div>
     </div>

@@ -3,7 +3,7 @@
   "diagram_type": "class",
   "meta": {
     "title": "Conecta — Diagrama de clases del dominio",
-    "subtitle": "19 clases: 8 implementadas y 11 planificadas. Las multiplicidades UML van dentro de la etiqueta de cada relación.",
+    "subtitle": "19 clases: 15 implementadas y 4 planificadas. Las multiplicidades UML van dentro de la etiqueta de cada relación.",
     "locale": "es",
     "output": "D1-class-domain.html",
     "quality_profile": "standard",
@@ -28,6 +28,7 @@
         { "name": "email", "type": "string", "visibility": "public" },
         { "name": "email_verified_at", "type": "datetime", "visibility": "public" },
         { "name": "password", "type": "string", "visibility": "public" },
+        { "name": "role", "type": "string", "visibility": "public" },
         { "name": "created_at", "type": "datetime", "visibility": "public" },
         { "name": "updated_at", "type": "datetime", "visibility": "public" }
       ]
@@ -147,24 +148,21 @@
       "id": "profile",
       "label": "Profile",
       "kind": "class",
-      "sublabel": "«planned»",
+      "sublabel": "«implemented»",
       "row": 0,
       "col": 3,
       "attributes": [
         { "name": "id", "type": "int", "visibility": "public" },
         { "name": "user_id", "type": "int", "visibility": "public" },
         { "name": "display_name", "type": "string", "visibility": "public" },
-        { "name": "bio", "type": "string", "visibility": "public" },
-        { "name": "avatar_key", "type": "string", "visibility": "public" },
-        { "name": "show_in_ranking", "type": "bool", "visibility": "public" },
-        { "name": "accessibility_prefs", "type": "array", "visibility": "public" }
+        { "name": "accessibility_preferences", "type": "array", "visibility": "public" }
       ]
     },
     {
       "id": "course",
       "label": "Course",
       "kind": "class",
-      "sublabel": "«planned»",
+      "sublabel": "«implemented»",
       "row": 3,
       "col": 2,
       "attributes": [
@@ -182,7 +180,7 @@
       "id": "unit",
       "label": "Unit",
       "kind": "class",
-      "sublabel": "«planned»",
+      "sublabel": "«implemented»",
       "row": 3,
       "col": 3,
       "attributes": [
@@ -196,7 +194,7 @@
       "id": "lesson",
       "label": "Lesson",
       "kind": "class",
-      "sublabel": "«planned»",
+      "sublabel": "«implemented»",
       "row": 4,
       "col": 3,
       "attributes": [
@@ -213,7 +211,7 @@
       "id": "lesson_content",
       "label": "LessonContent",
       "kind": "class",
-      "sublabel": "«planned»",
+      "sublabel": "«implemented»",
       "row": 5,
       "col": 2,
       "attributes": [
@@ -231,7 +229,7 @@
       "id": "exercise",
       "label": "Exercise",
       "kind": "class",
-      "sublabel": "«planned»",
+      "sublabel": "«implemented»",
       "row": 4,
       "col": 2,
       "attributes": [
@@ -249,7 +247,7 @@
       "id": "media_asset",
       "label": "MediaAsset",
       "kind": "class",
-      "sublabel": "«planned»",
+      "sublabel": "«implemented»",
       "row": 4,
       "col": 0,
       "attributes": [
@@ -354,9 +352,9 @@
   ],
   "cards": [
     {
-      "dot": "amber",
+      "dot": "emerald",
       "title": "User — rol",
-      "items": ["El rol learner/editor/admin se agrega en el módulo Identity (planificado)."]
+      "items": ["El rol learner/editor/admin vive en Identity y UserPolicy controla el acceso."]
     },
     {
       "dot": "emerald",

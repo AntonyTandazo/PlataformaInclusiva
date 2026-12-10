@@ -3,7 +3,7 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "Conecta — Diagrama de casos de uso",
-    "subtitle": "5 actores y 20 casos de uso. 3 implementados, 2 bloqueados por F-01 (falta la ruta login) y 15 planificados. UC-10, UC-11 y UC-12 se detallan en D3b.",
+    "subtitle": "5 actores y 20 casos de uso. 14 implementados, 1 parcial y 5 planificados.",
     "locale": "es",
     "output": "D3-use-cases.html",
     "quality_profile": "showcase",
@@ -12,7 +12,7 @@
       "entries": {
         "external": { "label": "Actor" },
         "backend": { "label": "Caso de uso implementado" },
-        "security": { "label": "Caso de uso bloqueado" },
+        "cloud": { "label": "Caso de uso parcial" },
         "frontend": { "label": "Caso de uso planificado" }
       }
     }
@@ -23,27 +23,27 @@
     { "id": "estudiante", "type": "external", "label": "Estudiante" },
     { "id": "editor", "type": "external", "label": "Editor" },
     { "id": "administrador", "type": "external", "label": "Administrador" },
-    { "id": "scheduler", "type": "external", "label": "Scheduler" },
+    { "id": "scheduler", "type": "external", "label": "Planificador" },
 
-    { "id": "uc01", "type": "frontend", "label": "UC-01 Registrarse" },
-    { "id": "uc02", "type": "frontend", "label": "UC-02 Iniciar sesión" },
-    { "id": "uc03", "type": "frontend", "label": "UC-03 Verificar correo" },
-    { "id": "uc04", "type": "frontend", "label": "UC-04 Cerrar sesión" },
-    { "id": "uc05", "type": "frontend", "label": "UC-05 Editar perfil y preferencias" },
-    { "id": "uc06", "type": "frontend", "label": "UC-06 Ver catálogo de cursos" },
-    { "id": "uc07", "type": "frontend", "label": "UC-07 Ver curso y unidades" },
+    { "id": "uc01", "type": "backend", "label": "UC-01 Registrarse" },
+    { "id": "uc02", "type": "backend", "label": "UC-02 Iniciar sesión" },
+    { "id": "uc03", "type": "backend", "label": "UC-03 Verificar correo" },
+    { "id": "uc04", "type": "backend", "label": "UC-04 Cerrar sesión" },
+    { "id": "uc05", "type": "backend", "label": "UC-05 Editar perfil y preferencias" },
+    { "id": "uc06", "type": "backend", "label": "UC-06 Ver catálogo de cursos" },
+    { "id": "uc07", "type": "backend", "label": "UC-07 Ver curso y unidades" },
     { "id": "uc08", "type": "frontend", "label": "UC-08 Inscribirse en curso" },
     { "id": "uc09", "type": "frontend", "label": "UC-09 Hacer lección" },
     { "id": "uc13", "type": "backend", "label": "UC-13 Ver ranking semanal" },
-    { "id": "uc14", "type": "security", "label": "UC-14 Configurar ranking" },
+    { "id": "uc14", "type": "backend", "label": "UC-14 Configurar ranking" },
     { "id": "uc15", "type": "backend", "label": "UC-15 Ver insignias" },
-    { "id": "uc16", "type": "security", "label": "UC-16 Cuidar mascota" },
+    { "id": "uc16", "type": "backend", "label": "UC-16 Cuidar mascota" },
     { "id": "uc17", "type": "frontend", "label": "UC-17 Practicar Braille" },
-    { "id": "uc18", "type": "frontend", "label": "UC-18 Administrar contenido" },
-    { "id": "uc19", "type": "frontend", "label": "UC-19 Subir medios" },
+    { "id": "uc18", "type": "backend", "label": "UC-18 Administrar contenido" },
+    { "id": "uc19", "type": "backend", "label": "UC-19 Subir medios" },
     { "id": "uc20", "type": "frontend", "label": "UC-20 Reportar error de contenido" },
     { "id": "uc21", "type": "frontend", "label": "UC-21 Revisar reportes" },
-    { "id": "uc22", "type": "frontend", "label": "UC-22 Gestionar usuarios y roles" },
+    { "id": "uc22", "type": "cloud", "label": "UC-22 Gestionar usuarios y roles" },
     { "id": "uc23", "type": "backend", "label": "UC-23 Calcular ranking semanal" }
   ],
   "boundaries": [
@@ -89,17 +89,17 @@
       "dot": "emerald",
       "title": "Implementado y verificado",
       "items": [
-        "UC-13 y UC-15: HTTP 200 en /ranking y /logros",
-        "UC-23: comando semanal + Schedule::weekly()",
-        "UC-12 se detalla en D3b: 4 listeners + 6 Actions probadas"
+        "Identidad: UC-01 a UC-05 con rutas /login, registro y perfil.",
+        "Contenido: UC-06, UC-07, UC-18 y UC-19 con catálogo, cursos y medios.",
+        "Gamificación: UC-13 a UC-16 y UC-23 con ranking, insignias y mascota."
       ]
     },
     {
       "dot": "amber",
-      "title": "Bloqueado (F-01)",
+      "title": "Parcial",
       "items": [
-        "UC-14 y UC-16 tienen ruta, pero el middleware auth falla.",
-        "No existe la ruta login: RouteNotFoundException."
+        "UC-22: los roles learner/editor/admin y UserPolicy ya existen.",
+        "Falta la pantalla de administración de usuarios."
       ]
     }
   ]
