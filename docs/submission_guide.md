@@ -27,7 +27,7 @@
 ### 0.2 Reglas
 
 1. Se completa una sección a la vez, en el orden de la sección 8.
-2. Lo que ya está en `docs/design` y `docs/quality` **no se reescribe**: se integra y se referencia.
+2. Lo que ya está en `docs/design` **no se reescribe**: se integra y se referencia.
 3. Nada de datos inventados: cada cifra debe salir del repositorio o de una salida de comando.
 4. Los huecos se dejan como `[POR COMPLETAR]` y se listan en la sección 7.
 5. El documento se escribe para que lo entienda alguien que no vio el código.
@@ -70,7 +70,7 @@ Ordenada por lo que realmente se evalúa. `P1` es obligatorio; `P2` suma si hay 
 | 6 | Gamificación por eventos | P1 | 3 | `detailed_design.md` §9 + diagramas |
 | 7 | Seguridad | P2 | 2 | `detailed_design.md` §10 |
 | 8 | Accesibilidad WCAG 2.2 AA | P1 | 3 | `detailed_design.md` §11 |
-| 9 | Pruebas | P1 | 4 | `test_plan.md` |
+| 9 | Pruebas | P1 | 4 | `detailed_design.md` §12 + `src/tests/` |
 | 10 | Conclusiones y experiencias aprendidas | P1 | 2 | Nueva |
 | 11 | Anexos | P1 | Variable | Diagramas, dump, evidencias |
 
@@ -116,7 +116,7 @@ Ordenada por lo que realmente se evalúa. `P1` es obligatorio; `P2` suma si hay 
 - [ ] ✍️ Tabla `RF-xx`: identificador, descripción, prioridad y caso de uso asociado.
 - [ ] ✍️ Tabla `RNF-xx` con al menos: accesibilidad WCAG 2.2 AA, rendimiento (< 1 s por pantalla), seguridad (auth, CSRF, escape de salida), idioma (español), compatibilidad (navegadores actuales) y despliegue (Docker).
 
-Base: los 23 casos de uso de [`use_cases.md`](design/use_cases.md) §5. Los implementados son UC-13, UC-15 y UC-23; UC-14 y UC-16 están bloqueados; el resto, planificado.
+Base: los 23 casos de uso de [`use_cases.md`](design/use_cases.md) §5. Hay 14 implementados, 2 parciales (UC-12 y UC-22) y 7 planificados.
 
 **Criterio:** cada requisito tiene identificador y aparece después en la matriz de trazabilidad.
 
@@ -132,8 +132,8 @@ Base: los 23 casos de uso de [`use_cases.md`](design/use_cases.md) §5. Los impl
 
 ### 4.5 Modelo de datos
 
-- [ ] ✅ Integrar el modelo de 16 tablas (`detailed_design.md` §7).
-- [ ] ✍️ Diccionario completo de las 6 tablas del núcleo: `users`, `user_stats`, `xp_events`, `user_badges`, `user_pets`, `leaderboard_snapshots`.
+- [ ] ✅ Integrar el modelo de 23 tablas (`detailed_design.md` §7).
+- [ ] ✍️ Diccionario completo de las tablas del núcleo: `users`, `profiles`, `courses`, `lessons`, `user_stats`, `xp_events`, `user_badges`, `user_pets`, `leaderboard_snapshots`.
 - [ ] ✍️ Para el resto, una línea por tabla con su propósito.
 - [ ] ✍️ Explicar la decisión de `xp_events` como libro de solo inserción.
 
@@ -151,7 +151,7 @@ Base: los 23 casos de uso de [`use_cases.md`](design/use_cases.md) §5. Los impl
 ### 4.7 Seguridad
 
 - [ ] ✅ Integrar `detailed_design.md` §10.
-- [ ] ✍️ Mencionar los defectos abiertos que afectan la seguridad (F-01, falta de rutas de autenticación) y cómo se mitigan en el parcial.
+- [ ] ✍️ Mencionar los frentes abiertos que afectan la seguridad (autorización por rol en `/admin` y `/media`, CSP y validación del contenido de archivos) y cómo se mitigan en el parcial.
 
 **Criterio:** no se afirma que el sistema es seguro; se describe qué está protegido y qué no.
 
@@ -165,7 +165,7 @@ Base: los 23 casos de uso de [`use_cases.md`](design/use_cases.md) §5. Los impl
 
 ### 4.9 Pruebas
 
-- [ ] ✅ Integrar el plan completo de [`test_plan.md`](quality/test_plan.md).
+- [ ] ✅ Integrar la estrategia de pruebas de [`detailed_design.md`](design/detailed_design.md) §12 y los resultados de `php artisan test`.
 - [ ] ⬜ Tabla de resultados: caso, fecha, ejecutor, resultado y evidencia.
 - [ ] ✍️ Resumen ejecutivo: cuántos casos P1 pasan, cuáles fallan y por qué.
 - [ ] ✍️ Defectos aceptados para el parcial, con responsable.
@@ -235,11 +235,9 @@ Base: los 23 casos de uso de [`use_cases.md`](design/use_cases.md) §5. Los impl
 
 | Pendiente | Por qué bloquea | De quién depende |
 |---|---|---|
-| Ejecutar los 44 casos del plan | Sin resultados no hay sección 9 | Richard + equipo |
-| Ruta `login` (F-01) | Impide probar y documentar ranking con sesión y mascota | Maik Bermeo (T-10) |
-| Bootstrap local con SRI válido (F-06) | Las pantallas se ven sin estilos; invalida capturas | Equipo (T-05) |
-| Causa raíz del worker caído (F-05) | Afecta la evidencia de gamificación asíncrona | Equipo |
-| README raíz con contraseña real y URL de ejemplo | Expone credenciales y rompe el manual de soporte ajeno | Equipo |
+| Ejecutar la suite completa (85 pruebas) | Sin resultados no hay sección 9 | Richard + equipo |
+| Aplicar autorización por rol a `/admin` y `/media` | Hoy cualquier usuario autenticado entra al panel | Maik Bermeo (T-11) |
+| Bootstrap local con SRI válido (F-06) | Las pantallas dependen del CDN; invalida capturas sin red | Equipo (T-05) |
 | Sesión con lector de pantalla | Requisito de accesibilidad del planning | Richard / persona usuaria |
 | Script `.sql` versionado | Requisito explícito de la clase | Richard |
 | Responsable del manual de usuario | No está asignado | Equipo |
@@ -267,6 +265,6 @@ Base: los 23 casos de uso de [`use_cases.md`](design/use_cases.md) §5. Los impl
 | Diseño detallado | [`design/detailed_design.md`](design/detailed_design.md) |
 | Secuencia de completar lección | [`design/sequence_complete_lesson.md`](design/sequence_complete_lesson.md) |
 | Casos de uso | [`design/use_cases.md`](design/use_cases.md) |
-| Plan de pruebas | [`quality/test_plan.md`](quality/test_plan.md) |
+| Plan de pruebas | [`design/detailed_design.md`](design/detailed_design.md) §12 |
 | Diagramas | [`design/diagrams/`](design/diagrams/) |
 | Planning del proyecto | [`planning_plataforma_lenguaje_inclusivo.md`](planning_plataforma_lenguaje_inclusivo.md) |
