@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Modules\Gamification\Models\UserStat;
 use App\Modules\Identity\Enums\Role;
 use App\Modules\Identity\Models\Profile;
 use Database\Factories\UserFactory;
@@ -54,5 +55,10 @@ class User extends Authenticatable implements MustVerifyEmail
     public function profile(): HasOne
     {
         return $this->hasOne(Profile::class);
+    }
+
+    public function stats(): HasOne
+    {
+        return $this->hasOne(UserStat::class);
     }
 }

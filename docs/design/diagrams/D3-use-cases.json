@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Conecta — Diagrama de casos de uso",
+    "subtitle": "5 actores y 20 casos de uso. 14 implementados, 1 parcial y 5 planificados.",
+    "locale": "es",
+    "output": "D3-use-cases.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": { "label": "Actor" },
+        "backend": { "label": "Caso de uso implementado" },
+        "cloud": { "label": "Caso de uso parcial" },
+        "frontend": { "label": "Caso de uso planificado" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "visitante", "type": "external", "label": "Visitante" },
+    { "id": "estudiante", "type": "external", "label": "Estudiante" },
+    { "id": "editor", "type": "external", "label": "Editor" },
+    { "id": "administrador", "type": "external", "label": "Administrador" },
+    { "id": "scheduler", "type": "external", "label": "Planificador" },
+
+    { "id": "uc01", "type": "backend", "label": "UC-01 Registrarse" },
+    { "id": "uc02", "type": "backend", "label": "UC-02 Iniciar sesión" },
+    { "id": "uc03", "type": "backend", "label": "UC-03 Verificar correo" },
+    { "id": "uc04", "type": "backend", "label": "UC-04 Cerrar sesión" },
+    { "id": "uc05", "type": "backend", "label": "UC-05 Editar perfil y preferencias" },
+    { "id": "uc06", "type": "backend", "label": "UC-06 Ver catálogo de cursos" },
+    { "id": "uc07", "type": "backend", "label": "UC-07 Ver curso y unidades" },
+    { "id": "uc08", "type": "frontend", "label": "UC-08 Inscribirse en curso" },
+    { "id": "uc09", "type": "frontend", "label": "UC-09 Hacer lección" },
+    { "id": "uc13", "type": "backend", "label": "UC-13 Ver ranking semanal" },
+    { "id": "uc14", "type": "backend", "label": "UC-14 Configurar ranking" },
+    { "id": "uc15", "type": "backend", "label": "UC-15 Ver insignias" },
+    { "id": "uc16", "type": "backend", "label": "UC-16 Cuidar mascota" },
+    { "id": "uc17", "type": "frontend", "label": "UC-17 Practicar Braille" },
+    { "id": "uc18", "type": "backend", "label": "UC-18 Administrar contenido" },
+    { "id": "uc19", "type": "backend", "label": "UC-19 Subir medios" },
+    { "id": "uc20", "type": "frontend", "label": "UC-20 Reportar error de contenido" },
+    { "id": "uc21", "type": "frontend", "label": "UC-21 Revisar reportes" },
+    { "id": "uc22", "type": "cloud", "label": "UC-22 Gestionar usuarios y roles" },
+    { "id": "uc23", "type": "backend", "label": "UC-23 Calcular ranking semanal" }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Sistema Conecta",
+      "wraps": [
+        "uc01", "uc02", "uc03", "uc04", "uc05", "uc06", "uc07", "uc08", "uc09",
+        "uc13", "uc14", "uc15", "uc16", "uc17", "uc18", "uc19", "uc20", "uc21", "uc22", "uc23"
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "visitante-uc01", "from": "visitante", "to": "uc01" },
+    { "id": "visitante-uc02", "from": "visitante", "to": "uc02" },
+    { "id": "visitante-uc06", "from": "visitante", "to": "uc06" },
+
+    { "id": "estudiante-uc02", "from": "estudiante", "to": "uc02" },
+    { "id": "estudiante-uc03", "from": "estudiante", "to": "uc03" },
+    { "id": "estudiante-uc04", "from": "estudiante", "to": "uc04" },
+    { "id": "estudiante-uc05", "from": "estudiante", "to": "uc05" },
+    { "id": "estudiante-uc07", "from": "estudiante", "to": "uc07" },
+    { "id": "estudiante-uc08", "from": "estudiante", "to": "uc08" },
+    { "id": "estudiante-uc09", "from": "estudiante", "to": "uc09" },
+    { "id": "estudiante-uc13", "from": "estudiante", "to": "uc13" },
+    { "id": "estudiante-uc14", "from": "estudiante", "to": "uc14" },
+    { "id": "estudiante-uc15", "from": "estudiante", "to": "uc15" },
+    { "id": "estudiante-uc16", "from": "estudiante", "to": "uc16" },
+    { "id": "estudiante-uc17", "from": "estudiante", "to": "uc17" },
+    { "id": "estudiante-uc20", "from": "estudiante", "to": "uc20" },
+
+    { "id": "editor-uc18", "from": "editor", "to": "uc18" },
+    { "id": "editor-uc19", "from": "editor", "to": "uc19" },
+
+    { "id": "admin-uc18", "from": "administrador", "to": "uc18" },
+    { "id": "admin-uc21", "from": "administrador", "to": "uc21" },
+    { "id": "admin-uc22", "from": "administrador", "to": "uc22" },
+
+    { "id": "scheduler-uc23", "from": "scheduler", "to": "uc23" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Implementado y verificado",
+      "items": [
+        "Identidad: UC-01 a UC-05 con rutas /login, registro y perfil.",
+        "Contenido: UC-06, UC-07, UC-18 y UC-19 con catálogo, cursos y medios.",
+        "Gamificación: UC-13 a UC-16 y UC-23 con ranking, insignias y mascota."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Parcial",
+      "items": [
+        "UC-22: los roles learner/editor/admin y UserPolicy ya existen.",
+        "Falta la pantalla de administración de usuarios."
+      ]
+    }
+  ]
+}

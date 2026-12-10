@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\MediaAssetController;
 use App\Modules\Gamification\Http\Controllers\AchievementController;
 use App\Modules\Gamification\Http\Controllers\LeaderboardController;
 use App\Modules\Gamification\Http\Controllers\PetController;
@@ -56,3 +58,26 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 Route::get('/ranking', [LeaderboardController::class, 'index'])->name('leaderboard.index');
 Route::get('/logros', [AchievementController::class, 'index'])->name('achievements.index');
+
+// Public courses routes
+Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+Route::get('/courses/{course:slug}', [CourseController::class, 'show'])->name('courses.show');
+
+// Media assets routes (authenticated)
+Route::middleware('auth')->group(function () {
+    Route::get('/media/upload', [MediaAssetController::class, 'create'])->name('media.upload');
+    Route::post('/media', [MediaAssetController::class, 'store'])->name('media.store');
+});
+
+// Admin routes for course management
+Route::middleware('auth')->prefix('admin')->group(function () {
+    Route::get('/courses', [CourseController::class, 'adminIndex'])->name('admin.courses.index');
+    Route::get('/courses/create', [CourseController::class, 'adminCreate'])->name('admin.courses.create');
+    Route::post('/courses', [CourseController::class, 'adminStore'])->name('admin.courses.store');
+    Route::get('/courses/{course}/edit', [CourseController::class, 'adminEdit'])->name('admin.courses.edit');
+    Route::put('/courses/{course}', [CourseController::class, 'adminUpdate'])->name('admin.courses.update');
+    Route::delete('/courses/{course}', [CourseController::class, 'adminDestroy'])->name('admin.courses.destroy');
+
+    Route::get('/courses/{course}/lessons/create', [CourseController::class, 'adminLessonCreate'])->name('admin.lessons.create');
+    Route::post('/courses/{course}/lessons', [CourseController::class, 'adminLessonStore'])->name('admin.lessons.store');
+});

@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Conecta — Diagrama de clases del dominio",
+    "subtitle": "19 clases: 15 implementadas y 4 planificadas. Las multiplicidades UML van dentro de la etiqueta de cada relación.",
+    "locale": "es",
+    "output": "D1-class-domain.html",
+    "quality_profile": "standard",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 150,
+    "gapY": 80
+  },
+  "types": [
+    {
+      "id": "user",
+      "label": "User",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "name", "type": "string", "visibility": "public" },
+        { "name": "email", "type": "string", "visibility": "public" },
+        { "name": "email_verified_at", "type": "datetime", "visibility": "public" },
+        { "name": "password", "type": "string", "visibility": "public" },
+        { "name": "role", "type": "string", "visibility": "public" },
+        { "name": "created_at", "type": "datetime", "visibility": "public" },
+        { "name": "updated_at", "type": "datetime", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "user_stat",
+      "label": "UserStat",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "total_xp", "type": "int", "visibility": "public" },
+        { "name": "level", "type": "int", "visibility": "public" },
+        { "name": "current_streak", "type": "int", "visibility": "public" },
+        { "name": "best_streak", "type": "int", "visibility": "public" },
+        { "name": "last_activity_date", "type": "date", "visibility": "public" },
+        { "name": "coins", "type": "int", "visibility": "public" },
+        { "name": "display_name", "type": "string", "visibility": "public" },
+        { "name": "show_in_ranking", "type": "bool", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "xp_event",
+      "label": "XpEvent",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "source_type", "type": "string", "visibility": "public" },
+        { "name": "source_id", "type": "int", "visibility": "public" },
+        { "name": "amount", "type": "int", "visibility": "public" },
+        { "name": "created_at", "type": "datetime", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "badge",
+      "label": "Badge",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "key", "type": "string", "visibility": "public" },
+        { "name": "name", "type": "string", "visibility": "public" },
+        { "name": "description", "type": "string", "visibility": "public" },
+        { "name": "icon", "type": "string", "visibility": "public" },
+        { "name": "criteria", "type": "array", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "user_badge",
+      "label": "UserBadge",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 2,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "badge_id", "type": "int", "visibility": "public" },
+        { "name": "awarded_at", "type": "datetime", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "pet_species",
+      "label": "PetSpecies",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "name", "type": "string", "visibility": "public" },
+        { "name": "stages", "type": "array", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "user_pet",
+      "label": "UserPet",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "pet_species_id", "type": "int", "visibility": "public" },
+        { "name": "name", "type": "string", "visibility": "public" },
+        { "name": "stage", "type": "int", "visibility": "public" },
+        { "name": "happiness", "type": "int", "visibility": "public" },
+        { "name": "last_fed_at", "type": "datetime", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "leaderboard_snapshot",
+      "label": "LeaderboardSnapshot",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "week_start", "type": "date", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "xp", "type": "int", "visibility": "public" },
+        { "name": "rank", "type": "int", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "display_name", "type": "string", "visibility": "public" },
+        { "name": "accessibility_preferences", "type": "array", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "course",
+      "label": "Course",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 3,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "slug", "type": "string", "visibility": "public" },
+        { "name": "title", "type": "string", "visibility": "public" },
+        { "name": "description", "type": "string", "visibility": "public" },
+        { "name": "language_type", "type": "string", "visibility": "public" },
+        { "name": "variant", "type": "string", "visibility": "public" },
+        { "name": "level", "type": "string", "visibility": "public" },
+        { "name": "is_published", "type": "bool", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "unit",
+      "label": "Unit",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 3,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "course_id", "type": "int", "visibility": "public" },
+        { "name": "position", "type": "int", "visibility": "public" },
+        { "name": "title", "type": "string", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "lesson",
+      "label": "Lesson",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 4,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "unit_id", "type": "int", "visibility": "public" },
+        { "name": "position", "type": "int", "visibility": "public" },
+        { "name": "title", "type": "string", "visibility": "public" },
+        { "name": "summary", "type": "string", "visibility": "public" },
+        { "name": "est_minutes", "type": "int", "visibility": "public" },
+        { "name": "xp_reward", "type": "int", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "lesson_content",
+      "label": "LessonContent",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 5,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "lesson_id", "type": "int", "visibility": "public" },
+        { "name": "position", "type": "int", "visibility": "public" },
+        { "name": "type", "type": "string", "visibility": "public" },
+        { "name": "body", "type": "text", "visibility": "public" },
+        { "name": "media_asset_id", "type": "int", "visibility": "public" },
+        { "name": "alt_text", "type": "string", "visibility": "public" },
+        { "name": "transcript", "type": "string", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "exercise",
+      "label": "Exercise",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 4,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "lesson_id", "type": "int", "visibility": "public" },
+        { "name": "position", "type": "int", "visibility": "public" },
+        { "name": "type", "type": "string", "visibility": "public" },
+        { "name": "prompt", "type": "string", "visibility": "public" },
+        { "name": "payload", "type": "array", "visibility": "public" },
+        { "name": "xp_reward", "type": "int", "visibility": "public" },
+        { "name": "hint", "type": "string", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "media_asset",
+      "label": "MediaAsset",
+      "kind": "class",
+      "sublabel": "«implemented»",
+      "row": 4,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "disk", "type": "string", "visibility": "public" },
+        { "name": "path", "type": "string", "visibility": "public" },
+        { "name": "mime", "type": "string", "visibility": "public" },
+        { "name": "duration", "type": "int", "visibility": "public" },
+        { "name": "alt_text", "type": "string", "visibility": "public" },
+        { "name": "transcript", "type": "string", "visibility": "public" },
+        { "name": "credit", "type": "string", "visibility": "public" },
+        { "name": "license", "type": "string", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "enrollment",
+      "label": "Enrollment",
+      "kind": "class",
+      "sublabel": "«planned»",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "course_id", "type": "int", "visibility": "public" },
+        { "name": "status", "type": "string", "visibility": "public" },
+        { "name": "started_at", "type": "datetime", "visibility": "public" },
+        { "name": "completed_at", "type": "datetime", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "lesson_progress",
+      "label": "LessonProgress",
+      "kind": "class",
+      "sublabel": "«planned»",
+      "row": 5,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "lesson_id", "type": "int", "visibility": "public" },
+        { "name": "status", "type": "string", "visibility": "public" },
+        { "name": "score", "type": "int", "visibility": "public" },
+        { "name": "attempts", "type": "int", "visibility": "public" },
+        { "name": "completed_at", "type": "datetime", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "exercise_attempt",
+      "label": "ExerciseAttempt",
+      "kind": "class",
+      "sublabel": "«planned»",
+      "row": 4,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "exercise_id", "type": "int", "visibility": "public" },
+        { "name": "is_correct", "type": "bool", "visibility": "public" },
+        { "name": "answer", "type": "array", "visibility": "public" },
+        { "name": "time_ms", "type": "int", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "content_report",
+      "label": "ContentReport",
+      "kind": "class",
+      "sublabel": "«planned»",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "public" },
+        { "name": "user_id", "type": "int", "visibility": "public" },
+        { "name": "target_type", "type": "string", "visibility": "public" },
+        { "name": "target_id", "type": "int", "visibility": "public" },
+        { "name": "message", "type": "string", "visibility": "public" },
+        { "name": "status", "type": "string", "visibility": "public" }
+      ]
+    }
+  ],
+  "relationships": [
+    { "id": "u_stat", "from": "user", "to": "user_stat", "kind": "association", "label": "1 → 0..1 · acumula" },
+    { "id": "u_profile", "from": "user", "to": "profile", "kind": "association", "label": "1 → 0..1 · tiene" },
+    { "id": "u_xp", "from": "user", "to": "xp_event", "kind": "association", "label": "1 → 0..* · gana" },
+    { "id": "u_badge", "from": "user", "to": "user_badge", "kind": "association", "label": "1 → 0..* · obtiene" },
+    { "id": "badge_ubadge", "from": "badge", "to": "user_badge", "kind": "association", "label": "1 → 0..* · otorga" },
+    { "id": "u_pet", "from": "user", "to": "user_pet", "kind": "association", "label": "1 → 0..1 · cuida" },
+    { "id": "species_pet", "from": "pet_species", "to": "user_pet", "kind": "association", "label": "1 → 0..* · define" },
+    { "id": "u_leaderboard", "from": "user", "to": "leaderboard_snapshot", "kind": "association", "label": "1 → 0..* · posiciona" },
+    { "id": "u_enrollment", "from": "user", "to": "enrollment", "kind": "association", "label": "1 → 0..* · se_inscribe" },
+    { "id": "course_enrollment", "from": "course", "to": "enrollment", "kind": "association", "label": "1 → 0..* · recibe" },
+    { "id": "course_unit", "from": "course", "to": "unit", "kind": "association", "label": "1 → 0..* · contiene" },
+    { "id": "unit_lesson", "from": "unit", "to": "lesson", "kind": "association", "label": "1 → 0..* · contiene" },
+    { "id": "lesson_content", "from": "lesson", "to": "lesson_content", "kind": "association", "label": "1 → 0..* · muestra" },
+    { "id": "lesson_exercise", "from": "lesson", "to": "exercise", "kind": "association", "label": "1 → 0..* · practica" },
+    { "id": "lesson_progress", "from": "lesson", "to": "lesson_progress", "kind": "association", "label": "1 → 0..* · registra" },
+    { "id": "u_progress", "from": "user", "to": "lesson_progress", "kind": "association", "label": "1 → 0..* · avanza" },
+    { "id": "exercise_attempt", "from": "exercise", "to": "exercise_attempt", "kind": "association", "label": "1 → 0..* · recibe" },
+    { "id": "u_attempt", "from": "user", "to": "exercise_attempt", "kind": "association", "label": "1 → 0..* · intenta" },
+    { "id": "media_content", "from": "media_asset", "to": "lesson_content", "kind": "association", "label": "1 → 0..* · usa" },
+    { "id": "u_report", "from": "user", "to": "content_report", "kind": "association", "label": "1 → 0..* · reporta" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "User — rol",
+      "items": ["El rol learner/editor/admin vive en Identity y UserPolicy controla el acceso."]
+    },
+    {
+      "dot": "emerald",
+      "title": "UserStat",
+      "items": ["Una fila por usuario. total_xp se recalcula desde xp_events."]
+    },
+    {
+      "dot": "violet",
+      "title": "XpEvent",
+      "items": ["Libro de solo inserción: nunca se actualiza ni se borra."]
+    },
+    {
+      "dot": "cyan",
+      "title": "LeaderboardSnapshot",
+      "items": ["Se regenera por semana desde xp_events de quienes optaron por el ranking."]
+    }
+  ]
+}

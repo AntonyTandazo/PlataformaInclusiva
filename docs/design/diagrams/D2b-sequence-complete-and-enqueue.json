@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Conecta — Secuencia 2/3: completar y encolar la gamificación",
+    "subtitle": "La respuesta al estudiante no espera a los listeners: el evento se encola y el control vuelve al navegador.",
+    "locale": "es",
+    "output": "D2b-sequence-complete-and-enqueue.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "column_fit": "spread",
+    "viewBox": [1640, 480],
+    "legend": {
+      "entries": {
+        "default": { "label": "Mensaje" },
+        "emphasis": { "label": "Petición principal" },
+        "return": { "label": "Respuesta" },
+        "dashed": { "label": "Asíncrono" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "student", "type": "external", "label": "Estudiante", "explanation": "Actor: recibe el anuncio de lección completada." },
+    { "id": "browser", "type": "frontend", "label": "Navegador", "explanation": "Cliente: anuncia el resultado con aria-live." },
+    { "id": "controller", "type": "backend", "label": "LessonController", "explanation": "Planificado — módulo Learning (Andrés Dueñas)." },
+    { "id": "complete", "type": "backend", "label": "CompleteLessonAction", "explanation": "Planificado — módulo Learning; dispara LessonCompleted." },
+    { "id": "mysql", "type": "database", "label": "MySQL", "explanation": "Persistencia: job_batches, jobs y failed_jobs." },
+    { "id": "dispatcher", "type": "messagebus", "label": "Event dispatcher", "explanation": "Laravel: registra los 4 listeners en AppServiceProvider::boot()." },
+    { "id": "queue", "type": "database", "label": "Cola (database)", "explanation": "Infraestructura: QUEUE_CONNECTION=database." }
+  ],
+  "segments": [
+    { "from": 160, "to": 260, "label": "4 · dispatch LessonCompleted" },
+    { "from": 260, "to": 360, "label": "5 · respuesta al estudiante" }
+  ],
+  "messages": [
+    { "id": "m23", "from": "complete", "to": "dispatcher", "y": 175, "label": "dispatch LessonCompleted(user, lessonId, xpReward)", "variant": "emphasis" },
+    { "id": "m24", "from": "dispatcher", "to": "queue", "y": 208, "label": "Encola 4 listeners (ShouldQueue → CallQueuedListener)", "variant": "dashed" },
+    { "id": "m25", "from": "dispatcher", "to": "complete", "y": 241, "label": "Retorna sin esperar a la gamificación", "variant": "return" },
+    { "id": "m26", "from": "complete", "to": "controller", "y": 274, "label": "Lección completada", "variant": "return" },
+    { "id": "m27", "from": "controller", "to": "browser", "y": 307, "label": "Redirección a «lección completada»", "variant": "return" },
+    { "id": "m28", "from": "browser", "to": "student", "y": 340, "label": "aria-live: «Lección completada»", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "complete", "from": 160, "to": 290, "type": "backend" },
+    { "participant": "dispatcher", "from": 175, "to": 250, "type": "messagebus" },
+    { "participant": "queue", "from": 190, "to": 235, "type": "database" },
+    { "participant": "controller", "from": 260, "to": 380, "type": "backend" },
+    { "participant": "browser", "from": 300, "to": 380, "type": "frontend" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Desacoplamiento",
+      "items": [
+        "El dispatcher solo encola: no ejecuta XP, racha, insignias ni mascota.",
+        "El servicio queue procesa los 4 jobs por separado."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Riesgo R-04",
+      "items": [
+        "El estudiante ve «Lección completada» antes de que el worker escriba el XP.",
+        "Conviene mostrar el XP como pendiente de confirmar hasta que se procese."
+      ]
+    }
+  ]
+}
