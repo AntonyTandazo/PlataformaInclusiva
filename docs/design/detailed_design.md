@@ -34,7 +34,7 @@ No reemplaza al planning: lo **detalla**. Las diferencias entre lo planificado y
 | [`docs/planning_plataforma_lenguaje_inclusivo.md`](../planning_plataforma_lenguaje_inclusivo.md) | Fuente de verdad funcional y técnica |
 | [`AGENTS.md`](../../AGENTS.md) y [`AGENT_GUIDE.md`](../../AGENT_GUIDE.md) | Reglas de trabajo, stack y validación previa |
 | [`INTEGRANTES_RESPONSABILIDADES.md`](../../INTEGRANTES_RESPONSABILIDADES.md) | Reparto de responsabilidades del primer parcial |
-| [`docs/deliverable/conecta_document.md`](../deliverable/conecta_document.md) | Documento consolidado de entrega |
+| [`docs/deliverable/Conecta_Documentacion_PrimerParcial.pdf`](../deliverable/Conecta_Documentacion_PrimerParcial.pdf) | Documento consolidado de entrega (también disponible en `.docx`) |
 | `docker-compose.yml`, `docker/php/entrypoint.sh`, `docker/nginx/default.conf` | Entorno de ejecución real |
 | `src/database/migrations/` | Esquema real de la base de datos |
 | `src/tests/` | Suite automatizada de pruebas |

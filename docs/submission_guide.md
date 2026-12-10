@@ -49,7 +49,7 @@
 | Tablas | `Tabla N. Título` encima, con fuente |
 | Código | Bloque monoespaciado; el código completo va al repositorio, no al PDF |
 | Anexos | Diagramas a página completa y script SQL referenciado |
-| Nombre del archivo | `Conecta_Documentacion_PrimerParcial_v1.pdf` |
+| Nombre del archivo | `Conecta_Documentacion_PrimerParcial.pdf` |
 | Entrega | Campus virtual + etiqueta del repositorio (`v0.1-parcial1`) |
 
 **Extensión razonable:** 25 a 40 páginas sin anexos. Si se pasa de 50, hay contenido que pertenece al repositorio, no al documento.
@@ -261,7 +261,7 @@ Base: los 23 casos de uso de [`use_cases.md`](design/use_cases.md) §5. Hay 14 i
 
 | Recurso | Ruta |
 |---|---|
-| Documento consolidado | [`deliverable/conecta_document.md`](deliverable/conecta_document.md) |
+| Documento consolidado | [`deliverable/Conecta_Documentacion_PrimerParcial.pdf`](deliverable/Conecta_Documentacion_PrimerParcial.pdf) |
 | Diseño detallado | [`design/detailed_design.md`](design/detailed_design.md) |
 | Secuencia de completar lección | [`design/sequence_complete_lesson.md`](design/sequence_complete_lesson.md) |
 | Casos de uso | [`design/use_cases.md`](design/use_cases.md) |
