@@ -5,44 +5,44 @@
 | **Proyecto** | Conecta — plataforma de cursos de comunicación inclusiva |
 | **Diagrama** | #3 del documento de diseño detallado |
 | **Autor** | Richard Gabriel Ayala Navarrete — integrante 7 |
-| **Versión** | 1.0 |
-| **Fecha** | 2026-12-01 |
+| **Versión** | 2.0 |
+| **Fecha** | 2026-12-09 |
 | **Documento padre** | [`detailed_design.md`](detailed_design.md) |
 
 ---
 
 ## 1. Objetivo
 
-Identificar los **actores** del sistema y los **casos de uso** que cada uno puede ejecutar, distinguiendo lo que ya está implementado de lo planificado, para que el equipo sepa qué falta y qué se puede demostrar en la defensa del primer parcial.
+Identificar los **actores** del sistema y los **casos de uso** que cada uno puede ejecutar, distinguiendo lo que ya está implementado de lo que está parcial o planificado, para que el equipo sepa qué puede demostrar en la defensa del primer parcial.
 
-## 2. Nota sobre la notación
+## 2. Notación
 
-Mermaid **no tiene un tipo de diagrama de casos de uso UML nativo**. Se usa un diagrama de flujo con estas convenciones:
+El diagrama principal está dibujado con **Archify** y se versiona en [`diagrams/D3-use-cases.html`](diagrams/D3-use-cases.html) (navegable) y [`diagrams/D3-use-cases.svg`](diagrams/D3-use-cases.svg) (vectorial para el documento).
 
-| Elemento UML | Representación en Mermaid |
+| Elemento UML | Representación |
 |---|---|
-| Actor | Nodo rectangular azul con `classDef actor` |
-| Caso de uso | Nodo tipo estadio `([ ... ])` |
-| Límite del sistema | `subgraph SYS["Sistema Conecta"]` |
-| `<<include>>` / `<<extend>>` | Flecha punteada con etiqueta |
+| Actor | Tarjeta lateral con icono de persona |
+| Caso de uso | Tarjeta dentro del límite «Sistema Conecta» |
+| Límite del sistema | Región «Sistema Conecta» |
+| `<<include>>` / `<<extend>>` | Relación etiquetada (ver sección 7) |
 
 **Colores de estado:**
 
-- 🟩 verde continuo → **implementado y verificado**
-- 🟨 amarillo → **existe la ruta, pero bloqueado** por una dependencia faltante
-- ⬜ gris punteado → **planificado** (sin código todavía)
+- 🟩 verde → **implementado y verificado**
+- 🟨 ámbar → **parcial**: una parte funciona y otra depende de trabajo pendiente
+- ⬜ azul → **planificado** (sin código todavía)
 
-Si el docente exige UML estricto, este mismo contenido se puede redibujar en Draw.io o archify.si; la estructura de actores y relaciones no cambia.
+El diagrama Archify representa los **20 casos de uso con interacción humana**. Los casos UC-10, UC-11 y UC-12 son disparados por el sistema y se detallan en el [diagrama de secuencia](sequence_complete_lesson.md); por eso el catálogo de la sección 5 tiene 23 filas.
 
 ## 3. Actores
 
 | Actor | Descripción | Estado |
 |---|---|---|
-| **Visitante** | Sin sesión iniciada | — |
-| **Estudiante** (`learner`) | Usuario registrado y autenticado | Rol no implementado (Identity pendiente) |
-| **Editor** (`editor`) | Crea y edita contenido | Rol no implementado |
-| **Administrador** (`admin`) | Gestiona usuarios, roles y reportes | Rol no implementado |
-| **Scheduler** | Proceso automático del sistema | ✅ Implementado (servicio `scheduler`) |
+| **Visitante** | Sin sesión iniciada | ✅ Puede ver el catálogo público |
+| **Estudiante** (`learner`) | Usuario registrado y autenticado | ✅ Rol y sesión implementados |
+| **Editor** (`editor`) | Crea y edita contenido | ✅ Rol implementado; autorización por aplicar en rutas |
+| **Administrador** (`admin`) | Gestiona usuarios, roles y reportes | ✅ Rol y `UserPolicy` implementados; falta la pantalla de administración |
+| **Planificador** | Proceso automático del sistema | ✅ Servicio `scheduler` y comando semanal |
 
 ## 4. Diagrama general
 
@@ -57,29 +57,32 @@ flowchart LR
     E[Estudiante]:::actor
     ED[Editor]:::actor
     AD[Administrador]:::actor
-    SCH[Scheduler]:::actor
+    SCH[Planificador]:::actor
 
     subgraph SYS["Sistema Conecta"]
         direction TB
-        UC01([UC-01 Registrarse]):::todo
-        UC02([UC-02 Iniciar sesion]):::todo
-        UC03([UC-03 Verificar correo]):::todo
-        UC04([UC-04 Cerrar sesion]):::todo
-        UC05([UC-05 Editar perfil y preferencias]):::todo
-        UC06([UC-06 Ver catalogo de cursos]):::todo
-        UC07([UC-07 Ver curso y unidades]):::todo
+        UC01([UC-01 Registrarse]):::done
+        UC02([UC-02 Iniciar sesión]):::done
+        UC03([UC-03 Verificar correo]):::done
+        UC04([UC-04 Cerrar sesión]):::done
+        UC05([UC-05 Editar perfil y preferencias]):::done
+        UC06([UC-06 Ver catálogo de cursos]):::done
+        UC07([UC-07 Ver curso y unidades]):::done
         UC08([UC-08 Inscribirse en curso]):::todo
-        UC09([UC-09 Hacer leccion]):::todo
+        UC09([UC-09 Hacer lección]):::todo
+        UC10([UC-10 Evaluar ejercicio]):::todo
+        UC11([UC-11 Registrar progreso e intentos]):::todo
+        UC12([UC-12 Recibir XP, racha, insignias y mascota]):::part
         UC13([UC-13 Ver ranking semanal]):::done
-        UC14([UC-14 Configurar ranking]):::part
+        UC14([UC-14 Configurar ranking]):::done
         UC15([UC-15 Ver insignias]):::done
-        UC16([UC-16 Cuidar mascota]):::part
+        UC16([UC-16 Cuidar mascota]):::done
         UC17([UC-17 Practicar Braille]):::todo
-        UC18([UC-18 Administrar contenido]):::todo
-        UC19([UC-19 Subir medios]):::todo
+        UC18([UC-18 Administrar contenido]):::done
+        UC19([UC-19 Subir medios]):::done
         UC20([UC-20 Reportar error de contenido]):::todo
         UC21([UC-21 Revisar reportes]):::todo
-        UC22([UC-22 Gestionar usuarios y roles]):::todo
+        UC22([UC-22 Gestionar usuarios y roles]):::part
         UC23([UC-23 Calcular ranking semanal]):::done
     end
 
@@ -111,47 +114,48 @@ flowchart LR
 
 | ID | Caso de uso | Actor | Estado | Evidencia en el repositorio |
 |---|---|---|---|---|
-| UC-01 | Registrarse | Visitante | ⬜ Planificado | Sin rutas de registro |
-| UC-02 | Iniciar sesión | Visitante, Estudiante | ⬜ Planificado | **No existe ruta `login`** (ver hallazgo F-01) |
-| UC-03 | Verificar correo | Estudiante | ⬜ Planificado | Mailpit disponible en `:8025` |
-| UC-04 | Cerrar sesión | Estudiante | ⬜ Planificado | — |
-| UC-05 | Editar perfil y preferencias de accesibilidad | Estudiante | ⬜ Planificado | Tabla `profiles` no existe |
-| UC-06 | Ver catálogo de cursos | Visitante | ⬜ Planificado | Tablas de cursos no existen |
-| UC-07 | Ver curso y sus unidades | Visitante | ⬜ Planificado | — |
+| UC-01 | Registrarse | Visitante | ✅ Implementado | `GET/POST /registro`, `RegisteredUserController`, `RegisterUserAction` |
+| UC-02 | Iniciar sesión | Visitante, Estudiante | ✅ Implementado | `GET/POST /login`, `AuthenticatedSessionController`; el middleware `auth` redirige correctamente |
+| UC-03 | Verificar correo | Estudiante | ✅ Implementado | Rutas `verification.*`, `EmailVerificationController`; correo visible en Mailpit |
+| UC-04 | Cerrar sesión | Estudiante | ✅ Implementado | `POST /logout` |
+| UC-05 | Editar perfil y preferencias de accesibilidad | Estudiante | ✅ Implementado | `GET/PUT /perfil`, `ProfileController`, tabla `profiles` |
+| UC-06 | Ver catálogo de cursos | Visitante | ✅ Implementado | `GET /courses`, solo cursos publicados |
+| UC-07 | Ver curso y sus unidades | Visitante | ✅ Implementado | `GET /courses/{slug}` con unidades y lecciones ordenadas |
 | UC-08 | Inscribirse en curso | Estudiante | ⬜ Planificado | Tabla `enrollments` no existe |
-| UC-09 | Hacer lección | Estudiante | ⬜ Planificado | Ver detalle en la sección 6 |
-| UC-10 | Evaluar ejercicio | Sistema (auto) | ⬜ Planificado | Tarea T-30 |
-| UC-11 | Registrar progreso e intentos | Sistema (auto) | ⬜ Planificado | Tarea T-32 |
-| UC-12 | Recibir XP, racha, insignias y mascota | Sistema (auto) | ✅ Implementado | 4 listeners + 6 Actions probadas |
-| UC-13 | Ver ranking semanal | Visitante, Estudiante | ✅ Implementado | `GET /ranking` → **HTTP 200** |
-| UC-14 | Configurar participación en el ranking | Estudiante | 🟨 Bloqueado | Ruta existe, `auth` falla (F-01) |
-| UC-15 | Ver insignias y logros | Visitante, Estudiante | ✅ Implementado | `GET /logros` → **HTTP 200** |
-| UC-16 | Cuidar mascota | Estudiante | 🟨 Bloqueado | Ruta existe, `auth` falla (F-01) |
+| UC-09 | Hacer lección | Estudiante | ⬜ Planificado | Contenidos y ejercicios existen en la base; falta la pantalla (ver sección 6) |
+| UC-10 | Evaluar ejercicio | Sistema (auto) | ⬜ Planificado | Falta el motor de evaluación con Strategy (T-30) |
+| UC-11 | Registrar progreso e intentos | Sistema (auto) | ⬜ Planificado | Falta `lesson_progress` y `exercise_attempts` (T-32) |
+| UC-12 | Recibir XP, racha, insignias y mascota | Sistema (auto) | 🟨 Parcial | 4 listeners y 6 Actions probadas; falta la pantalla que dispara `LessonCompleted` |
+| UC-13 | Ver ranking semanal | Visitante, Estudiante | ✅ Implementado | `GET /ranking` → HTTP 200 |
+| UC-14 | Configurar participación en el ranking | Estudiante | ✅ Implementado | `POST /ranking/preferences`, requiere sesión verificada |
+| UC-15 | Ver insignias y logros | Visitante, Estudiante | ✅ Implementado | `GET /logros` → HTTP 200 |
+| UC-16 | Cuidar mascota | Estudiante | ✅ Implementado | `GET /mascota`, `POST /mascota/alimentar` |
 | UC-17 | Practicar con celda Braille y traductor | Estudiante | ⬜ Planificado | Tarea T-33 |
-| UC-18 | Administrar cursos, lecciones y ejercicios | Editor, Administrador | ⬜ Planificado | Tarea T-22 |
-| UC-19 | Subir medios de contenido | Editor | ⬜ Planificado | Tarea T-23 |
+| UC-18 | Administrar cursos, unidades y lecciones | Editor, Administrador | ✅ Implementado | Panel `/admin/courses` con alta, edición, borrado y alta de lecciones |
+| UC-19 | Subir medios de contenido | Editor | ✅ Implementado | `GET /media/upload`, `POST /media` con `alt_text` obligatorio |
 | UC-20 | Reportar error de contenido | Estudiante | ⬜ Planificado | Tabla `content_reports` no existe |
-| UC-21 | Revisar reportes de contenido | Administrador | ⬜ Planificado | — |
-| UC-22 | Gestionar usuarios y roles | Administrador | ⬜ Planificado | `users` sin columna `role` |
-| UC-23 | Calcular ranking semanal | Scheduler | ✅ Implementado | `gamification:generate-leaderboard` + `Schedule::weekly()` |
+| UC-21 | Revisar reportes de contenido | Administrador | ⬜ Planificado | Depende de UC-20 |
+| UC-22 | Gestionar usuarios y roles | Administrador | 🟨 Parcial | Rol, `UserPolicy` y gate `manage-content`; falta la pantalla y aplicar la autorización a las rutas |
+| UC-23 | Calcular ranking semanal | Planificador | ✅ Implementado | `gamification:generate-leaderboard` + `Schedule::weekly()` |
 
-**Resumen:** 4 casos implementados, 2 bloqueados, 17 planificados.
+**Resumen:** 14 casos implementados, 2 parciales y 7 planificados.
 
 ## 6. Detalle del caso de uso UC-09 — Hacer una lección
 
-Este es el caso de uso central del sistema; los demás lo alimentan.
+Es el caso de uso central del recorrido de aprendizaje; los demás lo alimentan.
 
 ```mermaid
 flowchart LR
     classDef actor fill:#cfe2ff,stroke:#0d6efd,stroke-width:2px
     classDef done fill:#d1e7dd,stroke:#198754,stroke-width:2px
+    classDef part fill:#fff3cd,stroke:#ffc107,stroke-width:2px
     classDef todo fill:#f8f9fa,stroke:#adb5bd,stroke-width:1px,stroke-dasharray: 5 5
 
-    E[Estudiante]:::actor --> UC09([UC-09 Hacer leccion]):::todo
+    E[Estudiante]:::actor --> UC09([UC-09 Hacer lección]):::todo
     UC09 -.->|include| UC10([UC-10 Evaluar ejercicio]):::todo
     UC09 -.->|include| UC11([UC-11 Registrar progreso e intentos]):::todo
     UC09 -.->|extend| UC20([UC-20 Reportar error de contenido]):::todo
-    UC11 -.->|include| UC12([UC-12 Recibir XP, racha, insignias y mascota]):::done
+    UC11 -.->|include| UC12([UC-12 Recibir XP, racha, insignias y mascota]):::part
     UC17([UC-17 Practicar Braille]):::todo --> UC09
 ```
 
@@ -164,6 +168,7 @@ flowchart LR
 | **Flujo alternativo** | Respuesta incorrecta → retroalimentación explicada, se registra el intento, no se otorga XP del ejercicio |
 | **Postcondición** | `lesson_progress` completada, `exercise_attempts` registrados, `xp_events` y `user_stats` actualizados |
 | **Detalle paso a paso** | Ver [`sequence_complete_lesson.md`](sequence_complete_lesson.md) |
+| **Estado real** | Las tablas de contenido y ejercicios ya existen; faltan las tablas de progreso y la pantalla |
 
 ## 7. Relaciones entre casos de uso
 
@@ -175,52 +180,14 @@ flowchart LR
 | `<<extend>>` | UC-09 Hacer lección | UC-20 Reportar error | El estudiante puede reportar contenido defectuoso en cualquier momento |
 | Generalización | UC-17 Practicar Braille | UC-09 Hacer lección | Es un tipo de lección especializada |
 
-## 8. Hallazgos verificados durante la elaboración de este diagrama
+## 8. Estado de los hallazgos anteriores
 
-### F-01 — `/mascota` sin sesión lanza excepción (bloqueante)
-
-**Cómo se detectó:** `GET http://localhost:8080/mascota` sin sesión.
-
-**Evidencia exacta** (`src/storage/logs/laravel.log`, 2026-12-02 04:21:36 y 04:22:04):
-
-```
-[2026-12-02 04:21:36] local.ERROR: Route [login] not defined. {"exception":"[object]
-(Symfony\Component\Routing\Exception\RouteNotFoundException(code: 0):
-Route [login] not defined. at .../Illuminate/Routing/UrlGenerator.php:542)
-```
-
-**Causa:** el middleware `auth` intenta redirigir a `route('login')`, pero no existe ninguna ruta de autenticación en `routes/web.php` (solo 6 rutas, todas de gamificación).
-
-**Impacto:** UC-02, UC-14 y UC-16 no se pueden usar. En la demo, entrar a `/mascota` **falla**.
-
-**Responsable:** Maik Bermeo (Identity, T-10).
-
-### F-02 — El healthcheck marca `healthy` antes de que PHP-FPM escuche
-
-**Cómo se detectó:** tras `docker compose up -d`, tres peticiones inmediatas devolvieron **502**; 11 segundos después devolvieron **200**.
-
-**Evidencia** (`docker compose logs nginx`):
-
-```
-2026/12/02 04:20:15 [error] connect() failed (111: Connection refused) while connecting to upstream,
-  upstream: "fastcgi://172.20.0.4:9000", request: "GET /ranking HTTP/1.1"
-```
-
-**Causa:** el `healthcheck` del servicio `app` solo comprueba la existencia de `/tmp/ready`, archivo que se crea **antes** del `exec php-fpm`. Durante esa ventana, nginx ya acepta peticiones.
-
-**Impacto:** la primera visita tras levantar el entorno puede mostrar 502. Es importante para el **manual de soporte** (Adrian) y para la demo.
-
-**Sugerencia:** que el healthcheck compruebe el puerto 9000 (`nc -z 127.0.0.1 9000`) en lugar de `/tmp/ready`.
-
-### F-03 — `/logros` tarda 6,58 s
-
-**Evidencia:** `curl` → `HTTP 200 en 6.583196s`. Probable causa: consultas sin precarga (`with`) en `AchievementController`.
-
-**Impacto:** bajo en local, pero afecta la percepción de rendimiento en la defensa.
-
-### F-04 — No existen rutas de autenticación
-
-**Evidencia:** `docker compose exec -T app php artisan route:list --except-vendor` → **6 rutas**, todas de gamificación y la portada.
+| Hallazgo | Estado actual |
+|---|---|
+| **F-01** — `/mascota` sin sesión lanzaba `RouteNotFoundException: Route [login] not defined` | ✅ **Resuelto**: existen `/login`, `/registro`, recuperación y verificación; el middleware redirige al login |
+| **F-02** — El healthcheck marca `healthy` antes de que PHP-FPM escuche y la primera petición puede devolver 502 | 🟡 **Abierto**: ver O-04 en [`detailed_design.md`](detailed_design.md#142-observaciones-abiertas-no-bloqueantes-para-la-entrega) |
+| **F-03** — `/logros` tardaba 6,58 s | ✅ **No reproducido**: el controlador hace dos consultas; la demora correspondía al arranque en frío del contenedor |
+| **F-04** — No existían rutas de autenticación | ✅ **Resuelto**: 32 rutas registradas, incluidas todas las de identidad |
 
 ## 9. Trazabilidad
 
@@ -240,13 +207,19 @@ Route [login] not defined. at .../Illuminate/Routing/UrlGenerator.php:542)
 ## 10. Cómo verificar este documento
 
 ```powershell
-# Rutas realmente registradas
+# Rutas realmente registradas (32)
 docker compose exec -T app php artisan route:list --except-vendor
 
-# Casos implementados responden 200
-curl.exe -s -o NUL -w "ranking -> HTTP %{http_code}`n" http://localhost:8080/ranking
-curl.exe -s -o NUL -w "logros  -> HTTP %{http_code}`n" http://localhost:8080/logros
+# Casos públicos responden 200
+curl.exe -s -o NUL -w "catalogo -> HTTP %{http_code}`n" http://localhost:8080/courses
+curl.exe -s -o NUL -w "ranking  -> HTTP %{http_code}`n" http://localhost:8080/ranking
+curl.exe -s -o NUL -w "logros   -> HTTP %{http_code}`n" http://localhost:8080/logros
 
-# Caso bloqueado (esperado: error de ruta login)
-curl.exe -s -o NUL -w "mascota -> HTTP %{http_code}`n" --max-time 30 http://localhost:8080/mascota
+# Caso autenticado: sin sesión redirige al login
+curl.exe -s -o NUL -w "mascota  -> HTTP %{http_code}`n" http://localhost:8080/mascota
+
+# Pruebas de identidad, contenido y gamificación
+docker compose exec -T app php artisan test --filter=AuthenticationTest
+docker compose exec -T app php artisan test --filter=CourseCatalogTest
+docker compose exec -T app php artisan test --filter=GamificationTest
 ```

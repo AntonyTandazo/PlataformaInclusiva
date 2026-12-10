@@ -2,21 +2,22 @@
 
 | Campo | Valor |
 |---|---|
-| **Proyecto** | Conecta (provisional) — plataforma web de cursos interactivos de comunicación inclusiva |
+| **Proyecto** | Conecta — plataforma web de cursos interactivos de comunicación inclusiva |
 | **Materia** | Construcción de Software |
 | **Equipo** | 8 integrantes |
 | **Alcance de este documento** | Primer parcial (50% del proyecto) |
 | **Autor / coordinación** | Richard Gabriel Ayala Navarrete — integrante 7 (documentación, diagramas y plan de pruebas) |
-| **Versión** | 1.0 |
-| **Fecha** | 2026-12-01 |
-| **Estado** | Borrador para revisión del equipo |
+| **Versión** | 2.0 |
+| **Fecha** | 2026-12-09 |
+| **Estado** | Actualizado al estado real del repositorio |
 | **Fuente de verdad** | [`docs/planning_plataforma_lenguaje_inclusivo.md`](../planning_plataforma_lenguaje_inclusivo.md) |
 
 ## Control de versiones
 
 | Versión | Fecha | Autor | Cambio |
 |---|---|---|---|
-| 1.0 | 2026-12-01 | Richard Ayala | Versión inicial: arquitectura, modelo de datos, diagrama de clases del dominio y estado real de implementación |
+| 1.0 | 2026-12-01 | Richard Ayala | Versión inicial: arquitectura, modelo de datos y estado de implementación |
+| 2.0 | 2026-12-09 | Richard Ayala | Actualización integral: Identity, catálogo y administración de contenido, roles y Policies, diagramas Archify, estrategia de pruebas y métricas reales |
 
 ---
 
@@ -24,17 +25,19 @@
 
 Este documento describe **cómo está construido Conecta**: su arquitectura, sus módulos, su modelo de datos, los patrones de diseño aplicados, las decisiones de seguridad y accesibilidad, y el estado real de implementación al cierre del primer parcial.
 
-No reemplaza al planning: lo **detalla**. Cuando existe una diferencia entre lo planificado y lo implementado, se indica explícitamente en la sección 5 y en la sección 15.
+No reemplaza al planning: lo **detalla**. Las diferencias entre lo planificado y lo implementado se indican en la sección 5 y en la sección 15.
 
 ## 2. Referencias
 
 | Documento | Uso |
 |---|---|
 | [`docs/planning_plataforma_lenguaje_inclusivo.md`](../planning_plataforma_lenguaje_inclusivo.md) | Fuente de verdad funcional y técnica |
-| [`AGENT_GUIDE.md`](../../AGENT_GUIDE.md) | Reglas de trabajo, stack y validación previa |
+| [`AGENTS.md`](../../AGENTS.md) y [`AGENT_GUIDE.md`](../../AGENT_GUIDE.md) | Reglas de trabajo, stack y validación previa |
 | [`INTEGRANTES_RESPONSABILIDADES.md`](../../INTEGRANTES_RESPONSABILIDADES.md) | Reparto de responsabilidades del primer parcial |
-| `docker-compose.yml`, `docker/php/Dockerfile`, `docker/nginx/default.conf` | Entorno de ejecución real |
+| [`docs/deliverable/conecta_document.md`](../deliverable/conecta_document.md) | Documento consolidado de entrega |
+| `docker-compose.yml`, `docker/php/entrypoint.sh`, `docker/nginx/default.conf` | Entorno de ejecución real |
 | `src/database/migrations/` | Esquema real de la base de datos |
+| `src/tests/` | Suite automatizada de pruebas |
 
 ---
 
@@ -46,21 +49,25 @@ Aprender Braille o lengua de señas requiere habitualmente cursos presenciales c
 
 ### 3.2 Actores
 
-| Actor | Descripción | Permisos esperados |
+| Actor | Rol en el sistema | Permisos actuales |
 |---|---|---|
-| **Visitante** | Persona sin sesión iniciada | Ver catálogo público de cursos y páginas informativas |
-| **Estudiante** (`learner`) | Usuario registrado | Inscribirse, hacer lecciones, ver su progreso, ranking, insignias y mascota |
-| **Editor** (`editor`) | Miembro del equipo de contenido | Crear y editar cursos, lecciones, ejercicios y medios |
-| **Administrador** (`admin`) | Responsable del sistema | Todo lo del editor + gestión de usuarios y roles |
-| **Scheduler / Queue** | Procesos automáticos | Cálculo del ranking semanal, listeners en cola, rachas |
+| **Visitante** | Persona sin sesión iniciada | Ver portada y catálogo público de cursos |
+| **Estudiante** | Usuario registrado (`learner`) | Iniciar sesión, verificar correo, editar perfil y preferencias, ver ranking, insignias y mascota |
+| **Editor** | Miembro del equipo de contenido (`editor`) | Crear y editar cursos, lecciones y medios |
+| **Administrador** | Responsable del sistema (`admin`) | Todo lo del editor + gestión de usuarios y roles |
+| **Planificador / Queue** | Procesos automáticos | Cálculo del ranking semanal, listeners en cola, rachas |
 
-> **Estado real:** el rol (`learner`, `editor`, `admin`) y su autorización por Policies pertenecen al módulo **Identity**, que **aún no está implementado** en este repositorio (ver sección 5).
-
-El detalle de cada caso de uso, con su estado de implementación y los hallazgos verificados, está en [`use_cases.md`](use_cases.md).
+Los roles `learner`, `editor` y `admin` están implementados en el módulo **Identity** (enumeración `Role`, columna `users.role`) y se autorizan con `UserPolicy` y el gate `manage-content`.
 
 ### 3.3 Alcance del primer parcial
 
-Se entrega un **avance funcional**: entorno Docker operativo, base de datos migrada, y los módulos principales en construcción. El segundo parcial completa el resto del MVP.
+Se entrega un **avance funcional** con tres frentes ya operativos:
+
+1. **Identidad**: registro, inicio y cierre de sesión, verificación de correo, recuperación de contraseña y perfil con preferencias de accesibilidad.
+2. **Contenido**: catálogo público de cursos, detalle con unidades y lecciones, panel de administración de cursos y lecciones, y subida de medios con texto alternativo.
+3. **Gamificación**: XP, niveles, rachas, insignias, ranking semanal y mascota, alimentados por eventos.
+
+El segundo parcial completa el recorrido de aprendizaje (inscripción, resolución de ejercicios, progreso e intentos), la práctica Braille interactiva y la administración de usuarios desde la interfaz.
 
 ---
 
@@ -68,14 +75,14 @@ Se entrega un **avance funcional**: entorno Docker operativo, base de datos migr
 
 ### 4.1 Estilo arquitectónico
 
-**Monolito modular en capas**, una sola aplicación Laravel 13 con Blade (sin React ni Vue, sin microservicios). La lógica de negocio se aísla en **Actions/Services** dentro de cada módulo de dominio; los controladores solo orquestan.
+**Monolito modular en capas**, una sola aplicación Laravel 13 con Blade (sin React ni Vue, sin microservicios). La lógica de negocio se aísla en **Actions/Services** dentro de cada módulo de dominio; los controladores solo orquestan y validan con Form Requests.
 
 | Capa | Responsabilidad | Ubicación |
 |---|---|---|
-| Presentación | Rutas, controladores, Form Requests, vistas Blade | `src/routes/`, `src/app/Modules/*/Http/`, `src/resources/views/` |
+| Presentación | Rutas, controladores, Form Requests, vistas Blade | `src/routes/`, `src/app/Http/`, `src/app/Modules/*/Http/`, `src/resources/views/` |
 | Dominio | Reglas de negocio en Actions/Services, eventos y listeners | `src/app/Modules/*/Actions/`, `Events/`, `Listeners/` |
 | Persistencia | Modelos Eloquent y migraciones | `src/app/Modules/*/Models/`, `src/app/Models/`, `src/database/migrations/` |
-| Autorización | Policies por rol | `src/app/Modules/*/Policies/` (planificado) |
+| Autorización | Roles, Policies y gates | `src/app/Modules/Identity/`, `src/app/Policies/`, `AppServiceProvider` |
 | Transversal | Accesibilidad, i18n, seguridad, auditoría | Configuración de Laravel + vistas |
 
 ### 4.2 Diagrama de componentes
@@ -90,7 +97,7 @@ flowchart TB
         R[Rutas + Controladores + Form Requests]
         AC[Actions / Services de dominio]
         MD[Modelos Eloquent]
-        PO[Policies por rol]
+        PO[Policies y gates por rol]
         EV[Eventos + Listeners en cola]
         R --> AC
         AC --> MD
@@ -106,6 +113,8 @@ flowchart TB
     MD --> ST[(storage/app — medios privados)]
     MAIL[Mailpit :8025] --- A
 ```
+
+La versión navegable de este diagrama está en [`diagrams/D1-components.html`](diagrams/D1-components.html).
 
 ### 4.3 Servicios del entorno
 
@@ -125,44 +134,44 @@ No se usa Redis ni Node: sesiones, caché y colas viven en MySQL.
 ```
 src/
 ├── app/
-│   ├── Models/                 User (modelo compartido)
+│   ├── Http/
+│   │   ├── Controllers/        CourseController, MediaAssetController
+│   │   └── Requests/           StoreCourseRequest, UpdateCourseRequest
+│   ├── Models/                 User, Course, Unit, Lesson, LessonContent,
+│   │                           Exercise, MediaAsset
+│   ├── Policies/               CoursePolicy
 │   ├── Modules/
-│   │   └── Gamification/       único módulo implementado hoy
-│   │       ├── Actions/        AwardXp, UpdateStreak, EvaluateAndAwardBadges,
-│   │       │                   FeedPet, EvolvePet, CalculateWeeklyLeaderboard
-│   │       ├── Console/Commands/  gamification:generate-leaderboard
-│   │       ├── Events/         LessonCompleted
-│   │       ├── Http/Controllers/  Achievement, Leaderboard, Pet
-│   │       ├── Listeners/      AwardXp, UpdateStreak, EvaluateBadges, FeedPet
-│   │       └── Models/         Badge, UserBadge, UserStat, XpEvent,
-│   │                           PetSpecies, UserPet, LeaderboardSnapshot
-│   └── Providers/AppServiceProvider.php   registro de listeners
-├── database/migrations/        16 tablas (ver sección 7)
-├── database/seeders/           DatabaseSeeder, BadgeSeeder, PetSpeciesSeeder
-├── resources/views/            welcome + gamification/{achievements,leaderboard,pet}
-├── routes/web.php              rutas web
+│   │   ├── Identity/           Actions, Enums, Http, Models, Policies
+│   │   └── Gamification/       Actions, Console, Events, Http, Listeners, Models
+│   └── Providers/AppServiceProvider.php   Policies, gates y listeners
+├── database/
+│   ├── migrations/             18 migraciones
+│   ├── seeders/                DatabaseSeeder, BadgeSeeder, PetSpeciesSeeder, CourseSeeder
+│   └── factories/              UserFactory, CourseFactory
+├── resources/views/            20 vistas Blade (identidad, cursos, admin, medios, gamificación)
+├── routes/web.php              32 rutas
 └── routes/console.php          schedule del ranking semanal
 ```
 
-> La estructura definitiva del planning (`Identity`, `Learning`, `Braille`, `Sign`, `Content` como carpetas de `app/Modules/`) se irá creando a medida que cada integrante entregue su módulo. Hoy solo existe `Gamification`.
+> El contenido vive hoy en `app/Models` y `app/Http` porque es compartido por varios módulos. Si el equipo decide moverlo a `app/Modules/Content/`, las rutas y los namespaces de los modelos deben actualizarse en el mismo cambio.
 
 ---
 
 ## 5. Módulos y estado real de implementación
 
-| Módulo | Responsable | Estado al cierre de este documento | Evidencia verificada |
+| Módulo | Responsable | Estado | Evidencia verificada |
 |---|---|---|---|
-| **Gamification** | Peter Pinela | ✅ Implementado (XP, niveles, rachas, ranking, insignias, mascota) | 22 archivos PHP, 8 tablas, 5 rutas, 4 tests de feature |
-| **Identity** | Maik Bermeo | ⬜ No implementado | No existe `app/Modules/Identity/`; `users` no tiene columna `role` |
-| **Learning** | Andrés Dueñas | ⬜ No implementado | No existen tablas `courses`, `units`, `lessons`, `exercises` |
-| **Braille** | Benjamín Espinoza | ⬜ No implementado | No existe `app/Modules/Braille/` ni componente de celda |
-| **Sign** | Gredy Pionce | ⬜ No implementado | No existen `media_assets` ni reproductor |
-| **Content (admin)** | Andrés Dueñas | ⬜ No implementado | No hay panel de administración ni Policies |
-| **Infraestructura / CI** | Antony Tandazo | ✅ Entorno operativo | 6 contenedores healthy, PHP 8.5.13, MySQL 9.7.4, Laravel 13.40.0 |
-| **Documentación** | Richard Ayala | 🔄 En curso | Este documento (D1) |
-| **Manuales / entrega** | Adrian Villalba | ⬜ Pendiente | — |
+| **Identity** | Maik Bermeo | ✅ Implementado | 5 Actions, 5 controladores, 5 Form Requests, `Role`, `Profile` y `UserPolicy`; rutas de sesión, registro, verificación y perfil |
+| **Gamification** | Peter Pinela | ✅ Implementado | 6 Actions, 4 listeners, 3 controladores, 7 modelos, comando semanal y 4 archivos de prueba |
+| **Contenido (catálogo y administración)** | Andrés Dueñas | ✅ Implementado | 6 modelos, `CourseController` con catálogo y panel, `MediaAssetController`, `CourseSeeder` con 3 cursos, 6 unidades y 9 lecciones |
+| **Braille interactivo** | Benjamín Espinoza | ⬜ Planificado | Existen tipos de contenido y lecciones de Braille, pero no la celda interactiva ni el traductor |
+| **Lengua de señas** | Gredy Pionce | 🟡 Parcial | Existen `media_assets`, contenido de video con texto alternativo y lecciones de señas; falta el reproductor accesible |
+| **Roles y administración de usuarios** | Maik Bermeo | 🟡 Parcial | Rol, `UserPolicy` y gate `manage-content` existen; falta la pantalla de administración y aplicar la autorización por rol a las rutas |
+| **Infraestructura / CI** | Antony Tandazo | ✅ Entorno operativo | 6 contenedores, PHP 8.5.13, MySQL 9.7.4, Laravel 13.40.0, CI en GitHub Actions |
+| **Documentación** | Richard Ayala | ✅ Actualizada | Este documento, `use_cases.md`, `sequence_complete_lesson.md` y el set de diagramas |
+| **Manuales / entrega** | Adrian Villalba | 🔄 En curso | Guía de entrega y documento consolidado |
 
-**Consecuencia para el diseño:** el diagrama de clases de la sección 8 incluye las entidades **planificadas** del resto de módulos, marcadas con `<<planned>>`, para que el documento sirva de contrato entre integrantes. Solo las marcadas `<<implemented>>` existen hoy en la base de datos.
+**Consecuencia para el diseño:** el diagrama de clases de la sección 8 incluye las entidades **planificadas** del resto del recorrido de aprendizaje, marcadas `<<planned>>`, para que sirva de contrato entre integrantes. Las marcadas `<<implemented>>` existen hoy como migración y modelo Eloquent.
 
 ---
 
@@ -170,23 +179,25 @@ src/
 
 | Patrón | Dónde se aplica | Evidencia en el código |
 |---|---|---|
-| **MVC** | Toda la aplicación | `routes/web.php` → `Http/Controllers` → vistas Blade |
-| **Action / Service** | Reglas de negocio fuera de controladores | `AwardXpAction`, `UpdateStreakAction`, `FeedPetAction`, `EvolvePetAction`, `EvaluateAndAwardBadgesAction`, `CalculateWeeklyLeaderboardAction` |
+| **MVC** | Toda la aplicación | `routes/web.php` → controladores → vistas Blade |
+| **Action / Service** | Reglas de negocio fuera de controladores | `RegisterUserAction`, `AuthenticateUserAction`, `AwardXpAction`, `CalculateWeeklyLeaderboardAction`, entre otras |
+| **Form Request** | Validación y autorización de entrada | `RegisterRequest`, `LoginRequest`, `UpdateProfileRequest`, `StoreCourseRequest` |
 | **Observer / Eventos** | Gamificación desacoplada del aprendizaje | `LessonCompleted` + 4 listeners registrados en `AppServiceProvider::boot()` |
 | **Cola / asincronía** | Listeners que no bloquean la petición | Los 4 listeners implementan `ShouldQueue` |
 | **State** | Etapas de la mascota | `EvolvePetAction` + `pet_species.stages` (JSON con `xp_required`) |
 | **Command / Scheduler** | Ranking semanal | `gamification:generate-leaderboard` + `Schedule::command(...)->weekly()` |
-| **Dependency Injection** | Acciones inyectadas en listeners | Constructores de los listeners reciben la Action por tipo |
-| **Strategy** | Evaluadores de ejercicios (uno por tipo) | ⬜ Planificado en `Learning` (sección 7.3 del planning) |
-| **Policy** | Permisos por rol | ⬜ Planificado en `Identity` |
-| **Factory / Seeder** | Datos de prueba y demostración | `UserFactory`, `DatabaseSeeder`, `BadgeSeeder`, `PetSpeciesSeeder` |
+| **Dependency Injection** | Acciones inyectadas en listeners y controladores | Constructores de listeners y Actions |
+| **Policy / Gate** | Permisos por rol | `UserPolicy`, `CoursePolicy`, gate `manage-content` |
+| **Strategy** | Evaluadores de ejercicios (uno por tipo) | ⬜ Planificado para el recorrido de aprendizaje |
+| **Factory / Seeder** | Datos de prueba y demostración | `UserFactory`, `CourseFactory`, `DatabaseSeeder`, `CourseSeeder` |
 
 ### 6.1 Regla de idempotencia de seeders
 
 El entrypoint del contenedor ejecuta `php artisan db:seed --force` en **cada arranque**, por lo que todos los seeders deben ser idempotentes:
 
-- `BadgeSeeder` y `PetSpeciesSeeder` usan `updateOrCreate` ✅
-- `DatabaseSeeder` usaba `User::factory()->create()` y fallaba en el segundo arranque con `Duplicate entry 'test@example.com'`. **Corregido** con `User::firstOrCreate(['email' => ...])` ✅ (ver sección 14, incidencia I-01)
+- `BadgeSeeder`, `PetSpeciesSeeder` y `CourseSeeder` usan `updateOrCreate` ✅
+- `DatabaseSeeder` usa `User::firstOrCreate` para el usuario de demostración ✅
+- Un segundo `db:seed --force` consecutivo termina con exit 0 ✅
 
 ---
 
@@ -196,50 +207,64 @@ El entrypoint del contenedor ejecuta `php artisan db:seed --force` en **cada arr
 
 - Tablas y código en **inglés**; textos de interfaz en **español** mediante archivos de idioma.
 - Claves primarias autoincrementales (`id`), claves foráneas con `constrained()` y borrado en cascada en datos dependientes del usuario.
-- Fechas con `timestamps()`; estados con `string` o `boolean` explícitos.
-- Datos estructurados variables en columnas **JSON** (`criteria`, `stages`).
+- Fechas con `timestamps()`; estados con `string`, `enum` o `boolean` explícitos.
+- Datos estructurados variables en columnas **JSON** (`criteria`, `stages`, `accessibility_preferences`, `payload`).
 - Motor: MySQL 9.7.4, `utf8mb4` / `utf8mb4_0900_ai_ci`.
 
-### 7.2 Tablas implementadas (verificadas en la base de datos `DBConstLeng`)
+### 7.2 Tablas implementadas (23 en total: 17 de aplicación + 6 de framework)
+
+**Identidad**
 
 | Tabla | Columnas clave | Notas |
 |---|---|---|
-| `users` | `id`, `name`, `email` (unique), `email_verified_at`, `password`, `remember_token` | Modelo compartido. Sin `role` todavía |
+| `users` | `id`, `name`, `email` (unique), `email_verified_at`, `password`, `role`, `remember_token` | `role` es `learner` por defecto |
+| `profiles` | `id`, `user_id` (unique), `display_name`, `accessibility_preferences` (JSON) | Una fila por usuario |
+| `password_reset_tokens`, `sessions` | — | Gestión de sesión y recuperación |
+
+**Contenido**
+
+| Tabla | Columnas clave | Notas |
+|---|---|---|
+| `courses` | `id`, `slug` (unique), `title`, `description`, `language_type`, `variant`, `level`, `is_published` | `language_type`: braille, sign_language, inclusive_communication |
+| `units` | `id`, `course_id` FK, `position`, `title` | Orden por `position` |
+| `lessons` | `id`, `unit_id` FK, `position`, `title`, `summary` (nullable), `est_minutes`, `xp_reward` | `summary` se hizo nullable para lecciones creadas desde el panel |
+| `lesson_contents` | `id`, `lesson_id` FK, `position`, `type`, `body`, `media_asset_id`, `alt_text`, `transcript` | `type`: text, video, image, braille_chart |
+| `exercises` | `id`, `lesson_id` FK, `position`, `type`, `prompt`, `payload` (JSON), `xp_reward`, `hint` | Sin evaluador todavía |
+| `media_assets` | `id`, `disk`, `path`, `mime`, `duration`, `alt_text`, `transcript`, `credit`, `license` | `alt_text` obligatorio en la subida |
+
+**Gamificación**
+
+| Tabla | Columnas clave | Notas |
+|---|---|---|
 | `user_stats` | `id`, `user_id` FK, `total_xp`, `level`, `current_streak`, `best_streak`, `last_activity_date`, `coins`, `display_name`, `show_in_ranking` | Resumen para consultas rápidas |
-| `xp_events` | `id`, `user_id` FK, `source_type`, `source_id`, `amount` | **Libro de movimientos**: el ranking se calcula desde aquí |
+| `xp_events` | `id`, `user_id` FK, `source_type`, `source_id`, `amount`, `created_at` | **Libro de movimientos**: el ranking se calcula desde aquí |
 | `badges` | `id`, `key` (unique), `name`, `description`, `icon`, `criteria` (JSON) | Catálogo de insignias |
 | `user_badges` | `id`, `user_id` FK, `badge_id` FK, `awarded_at`, unique(`user_id`,`badge_id`) | Evita insignias duplicadas |
 | `pet_species` | `id`, `name`, `stages` (JSON) | Etapas con `xp_required` |
 | `user_pets` | `id`, `user_id` FK, `pet_species_id` FK, `name`, `stage`, `happiness`, `last_fed_at` | Mascota por usuario |
 | `leaderboard_snapshots` | `id`, `week_start`, `user_id` FK, `xp`, `rank`, index(`week_start`,`rank`) | Foto semanal del ranking |
 
-Tablas de framework: `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `sessions`, `password_reset_tokens`, `migrations`.
+Tablas de framework: `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `migrations`.
 
 ### 7.3 Tablas planificadas (según el planning, sección 7.2)
 
 | Tabla | Módulo | Campos clave |
 |---|---|---|
-| `profiles` | Identity | `user_id`, `display_name`, `bio`, `avatar_key`, `show_in_ranking`, `accessibility_prefs` (JSON) |
-| `courses` | Learning | `slug`, `title`, `description`, `language_type`, `variant`, `level`, `is_published` |
-| `units` | Learning | `course_id`, `position`, `title` |
-| `lessons` | Learning | `unit_id`, `position`, `title`, `summary`, `est_minutes`, `xp_reward` |
-| `lesson_contents` | Learning | `lesson_id`, `position`, `type`, `body`, `media_asset_id`, `alt_text`, `transcript` |
-| `exercises` | Learning | `lesson_id`, `position`, `type`, `prompt`, `payload` (JSON), `xp_reward`, `hint` |
-| `media_assets` | Content | `disk`, `path`, `mime`, `duration`, `alt_text`, `transcript`, `credit`, `license` |
-| `enrollments` | Learning | `user_id`, `course_id`, `status`, `started_at`, `completed_at` |
-| `lesson_progress` | Learning | `user_id`, `lesson_id`, `status`, `score`, `attempts`, `completed_at` |
-| `exercise_attempts` | Learning | `user_id`, `exercise_id`, `is_correct`, `answer` (JSON), `time_ms` |
-| `pet_items` | Gamification | Accesorios desbloqueables con monedas |
-| `content_reports` | Content | `user_id`, `target_type`, `target_id`, `message`, `status` |
+| `enrollments` | Aprendizaje | `user_id`, `course_id`, `status`, `started_at`, `completed_at` |
+| `lesson_progress` | Aprendizaje | `user_id`, `lesson_id`, `status`, `score`, `attempts`, `completed_at` |
+| `exercise_attempts` | Aprendizaje | `user_id`, `exercise_id`, `is_correct`, `answer` (JSON), `time_ms` |
+| `content_reports` | Contenido | `user_id`, `target_type`, `target_id`, `message`, `status` |
+| `pet_items` | Gamificación | Accesorios desbloqueables con monedas |
 | `audit_log` | Transversal | `user_id`, `action`, `entity`, `old_values`, `new_values` |
 
 ### 7.4 Reglas de integridad
 
-1. Un usuario tiene **como máximo una** fila en `user_stats` y **como máximo una** en `user_pets` (relación 1:1 lógica, garantizada por el código con `firstOrCreate`).
+1. Un usuario tiene **como máximo una** fila en `user_stats`, **una** en `profiles` y **una** en `user_pets` (relación 1:1 lógica, garantizada por el código con `firstOrCreate` y por el índice único).
 2. `user_badges` es única por (`user_id`, `badge_id`).
 3. `xp_events` es un libro **solo de inserción**: nunca se actualiza ni se borra un movimiento; el total se recalcula desde aquí.
-4. Borrar un usuario elimina en cascada sus estadísticas, eventos de XP, insignias, mascota y snapshots.
-5. `leaderboard_snapshots` se regenera por semana: antes de insertar se borran las filas de ese `week_start`.
+4. Borrar un usuario elimina en cascada su perfil, estadísticas, eventos de XP, insignias, mascota y snapshots.
+5. Borrar un curso elimina en cascada sus unidades, lecciones, contenidos y ejercicios.
+6. `leaderboard_snapshots` se regenera por semana: antes de insertar se borran las filas de ese `week_start`.
 
 ---
 
@@ -262,8 +287,17 @@ classDiagram
         +string email
         +datetime email_verified_at
         +string password
+        +string role
         +datetime created_at
         +datetime updated_at
+    }
+
+    class Profile {
+        <<implemented>>
+        +int id
+        +int user_id
+        +string display_name
+        +array accessibility_preferences
     }
 
     class UserStat {
@@ -335,19 +369,8 @@ classDiagram
         +int rank
     }
 
-    class Profile {
-        <<planned>>
-        +int id
-        +int user_id
-        +string display_name
-        +string bio
-        +string avatar_key
-        +bool show_in_ranking
-        +array accessibility_prefs
-    }
-
     class Course {
-        <<planned>>
+        <<implemented>>
         +int id
         +string slug
         +string title
@@ -359,7 +382,7 @@ classDiagram
     }
 
     class Unit {
-        <<planned>>
+        <<implemented>>
         +int id
         +int course_id
         +int position
@@ -367,7 +390,7 @@ classDiagram
     }
 
     class Lesson {
-        <<planned>>
+        <<implemented>>
         +int id
         +int unit_id
         +int position
@@ -378,7 +401,7 @@ classDiagram
     }
 
     class LessonContent {
-        <<planned>>
+        <<implemented>>
         +int id
         +int lesson_id
         +int position
@@ -390,7 +413,7 @@ classDiagram
     }
 
     class Exercise {
-        <<planned>>
+        <<implemented>>
         +int id
         +int lesson_id
         +int position
@@ -402,7 +425,7 @@ classDiagram
     }
 
     class MediaAsset {
-        <<planned>>
+        <<implemented>>
         +int id
         +string disk
         +string path
@@ -455,8 +478,8 @@ classDiagram
         +string status
     }
 
-    User "1" --> "0..1" UserStat : acumula
     User "1" --> "0..1" Profile : tiene
+    User "1" --> "0..1" UserStat : acumula
     User "1" --> "0..*" XpEvent : gana
     User "1" --> "0..*" UserBadge : obtiene
     Badge "1" --> "0..*" UserBadge : otorga
@@ -476,24 +499,33 @@ classDiagram
     MediaAsset "1" --> "0..*" LessonContent : usa
     User "1" --> "0..*" ContentReport : reporta
 
-    note for User "El rol learner/editor/admin se agrega en el modulo Identity (planificado)"
+    note for User "El rol learner/editor/admin vive en Identity y UserPolicy controla el acceso"
     note for UserStat "Una fila por usuario. total_xp se recalcula desde xp_events"
     note for XpEvent "Libro de solo insercion: nunca se actualiza ni se borra"
     note for LeaderboardSnapshot "Se regenera por semana desde xp_events de quienes optaron por el ranking"
 ```
 
+La versión navegable, con el mismo contenido y estado, está en [`diagrams/D1-class-domain.html`](diagrams/D1-class-domain.html).
+
 ### 8.1 Correspondencia con el código
 
 | Clase | Modelo Eloquent | Migración |
 |---|---|---|
-| `User` | `src/app/Models/User.php` | `0001_01_01_000000_create_users_table.php` |
-| `UserStat` | `src/app/Modules/Gamification/Models/UserStat.php` | `2026_12_01_032146_create_user_stats_table.php` + `..._add_ranking_preferences_to_user_stats_table.php` |
-| `XpEvent` | `.../Models/XpEvent.php` | `2026_12_01_032146_create_xp_events_table.php` |
-| `Badge` | `.../Models/Badge.php` | `2026_12_01_032147_create_badges_tables.php` |
-| `UserBadge` | `.../Models/UserBadge.php` | `2026_12_01_032147_create_badges_tables.php` |
-| `PetSpecies` | `.../Models/PetSpecies.php` | `2026_12_01_032150_create_pets_tables.php` |
-| `UserPet` | `.../Models/UserPet.php` | `2026_12_01_032150_create_pets_tables.php` |
-| `LeaderboardSnapshot` | `.../Models/LeaderboardSnapshot.php` | `2026_12_01_035808_create_leaderboard_snapshots_table.php` |
+| `User` | `src/app/Models/User.php` | `0001_01_01_000000_create_users_table.php` + `2026_12_04_000000_add_role_to_users_table.php` |
+| `Profile` | `src/app/Modules/Identity/Models/Profile.php` | `2026_12_03_000000_create_profiles_table.php` |
+| `UserStat` | `.../Gamification/Models/UserStat.php` | `2026_12_01_032146_create_user_stats_table.php` |
+| `XpEvent` | `.../Gamification/Models/XpEvent.php` | `2026_12_01_032146_create_xp_events_table.php` |
+| `Badge` | `.../Gamification/Models/Badge.php` | `2026_12_01_032147_create_badges_tables.php` |
+| `UserBadge` | `.../Gamification/Models/UserBadge.php` | `2026_12_01_032147_create_badges_tables.php` |
+| `PetSpecies` | `.../Gamification/Models/PetSpecies.php` | `2026_12_01_032150_create_pets_tables.php` |
+| `UserPet` | `.../Gamification/Models/UserPet.php` | `2026_12_01_032150_create_pets_tables.php` |
+| `LeaderboardSnapshot` | `.../Gamification/Models/LeaderboardSnapshot.php` | `2026_12_01_035808_create_leaderboard_snapshots_table.php` |
+| `Course` | `src/app/Models/Course.php` | `2026_12_03_011557_create_courses_table.php` |
+| `Unit` | `src/app/Models/Unit.php` | `2026_12_03_011610_create_units_table.php` |
+| `Lesson` | `src/app/Models/Lesson.php` | `2026_12_03_011622_create_lessons_table.php` + `2026_12_07_000000_make_lesson_summary_nullable.php` |
+| `LessonContent` | `src/app/Models/LessonContent.php` | `2026_12_03_011635_create_lesson_contents_table.php` |
+| `Exercise` | `src/app/Models/Exercise.php` | `2026_12_03_011650_create_exercises_table.php` |
+| `MediaAsset` | `src/app/Models/MediaAsset.php` | `2026_12_03_011600_create_media_assets_table.php` |
 
 ---
 
@@ -514,7 +546,7 @@ flowchart LR
     P --> T3[(user_pets)]
 ```
 
-Los cuatro listeners implementan `ShouldQueue`: se ejecutan en el servicio `queue`, por lo que la respuesta al estudiante no espera a la gamificación.
+Los cuatro listeners implementan `ShouldQueue`: se ejecutan en el servicio `queue`, por lo que la respuesta al estudiante no espera a la gamificación. El diagrama navegable está en [`diagrams/D1-gamification-events.html`](diagrams/D1-gamification-events.html).
 
 > El flujo completo, paso a paso y con sus flujos alternativos, está en el [diagrama de secuencia "Completar una lección"](sequence_complete_lesson.md).
 
@@ -531,12 +563,12 @@ Los cuatro listeners implementan `ShouldQueue`: se ejecutan en el servicio `queu
 | **Mascota — felicidad** | `happiness = min(100, happiness + 15)`; crea la mascota si no existe | `Actions/FeedPetAction.php` |
 | **Mascota — evolución** | Etapas Huevo 0 XP · Cría 50 · Joven 150 · Adulta 300 | `Actions/EvolvePetAction.php`, `PetSpeciesSeeder` |
 | **Ranking semanal** | Suma de `xp_events` de la semana, solo usuarios con `show_in_ranking = true`, orden descendente y `rank` 1..n | `Actions/CalculateWeeklyLeaderboardAction.php` |
-| **Programación** | Comando `gamification:generate-leaderboard` semanal | `routes/console.php` |
+| **Programación** | Comando `gamification:generate-leaderboard` registrado y programado semanalmente | `routes/console.php` |
 
-### 9.2 Observaciones para la revisión del equipo
+### 9.2 Observaciones para el segundo parcial
 
-1. `EvaluateAndAwardBadgesAction` otorga `first_lesson` de forma incondicional; funciona porque la consulta de duplicados impide repetirla, pero convendría evaluarla contra el criterio `lessons_completed >= 1` cuando exista `lesson_progress`.
-2. `UserStat.display_name` duplica el propósito de `profiles.display_name` (planificado). Al implementar Identity conviene unificar la fuente del apodo del ranking.
+1. `EvaluateAndAwardBadgesAction` otorga `first_lesson` de forma incondicional; la consulta de duplicados impide repetirla, pero convendría evaluarla contra `lesson_progress` cuando exista.
+2. `UserStat.display_name` duplica el propósito de `Profile.display_name`. Al completar el recorrido de aprendizaje conviene unificar la fuente del apodo del ranking.
 3. La fórmula de nivel es lineal (100 XP por nivel); el planning propone una **curva creciente**. Decisión pendiente para el segundo parcial.
 
 ---
@@ -548,9 +580,10 @@ Los cuatro listeners implementan `ShouldQueue`: se ejecutan en el servicio `queu
 | Inyección SQL | Eloquent y consultas parametrizadas; sin SQL concatenado | ✅ |
 | XSS | Escape automático de Blade (`{{ }}`); CSP pendiente | 🟡 Parcial |
 | CSRF | Token en todos los formularios POST (`@csrf`) | ✅ |
-| Autenticación | Hash `bcrypt`/`argon2id` vía cast `hashed`; login y verificación de correo pendientes | 🟡 Parcial |
-| Control de acceso | `auth` middleware en `/mascota` y preferencias de ranking; Policies pendientes | 🟡 Parcial |
-| Subida de archivos | Validación de tipo real, EXIF y almacenamiento privado pendientes | ⬜ |
+| Autenticación | Hash `bcrypt`/`argon2id` vía cast `hashed`; sesión, verificación de correo y recuperación de contraseña | ✅ |
+| Fuerza bruta | `throttle:6,1` en recuperación de contraseña y reenvío de verificación | ✅ |
+| Control de acceso | `auth` y `verified` en perfil, mascota y preferencias de ranking; `UserPolicy` y gate `manage-content` definidos | 🟡 Parcial: las rutas `/admin` y `/media` solo exigen `auth`; falta aplicar el rol |
+| Subida de archivos | Lista blanca de extensiones, tamaño máximo 20 MB, nombre UUID y disco privado; `alt_text` obligatorio | 🟡 Parcial: falta validar contenido real y limpiar EXIF |
 | Configuración | `APP_DEBUG=true` solo en local; secretos en `.env` fuera de Git; MySQL expuesto solo a `127.0.0.1` | ✅ |
 | Cabeceras | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` en Nginx | ✅ |
 | Registro de acciones | `audit_log` planificado | ⬜ |
@@ -568,6 +601,7 @@ La plataforma enseña comunicación inclusiva, por lo que la accesibilidad es un
 | Estructura | HTML semántico (`header`, `nav`, `main`, `footer`), un solo `h1` por página, jerarquía de encabezados correcta |
 | Teclado | Todo interactivo alcanzable con `Tab`, foco visible, sin trampas de foco |
 | Lector de pantalla | `aria-label` en controles, `aria-live="polite"` para la retroalimentación de ejercicios |
+| Errores de formulario | Resumen de errores en texto (`identity/partials/error-summary`) además del mensaje por campo |
 | Contraste | Mínimo 4.5:1 en texto; modo de alto contraste activable desde preferencias |
 | Texto | Tamaño ajustable; nunca texto dentro de imágenes |
 | Video de señas | Sin audio obligatorio, con descripción textual y transcripción |
@@ -576,27 +610,53 @@ La plataforma enseña comunicación inclusiva, por lo que la accesibilidad es un
 | Formularios | Etiqueta asociada a cada campo; errores explicados en texto, no solo con color |
 | Braille | La celda debe resolverse con teclado (F D S J K L) y anuncios de texto, no solo con clic |
 
-**Pendiente de verificación:** auditoría con axe/Lighthouse en CI y prueba manual con NVDA (responsable: Maik Bermeo, con apoyo de Gredy Pionce).
+La suite `IdentityAccessibilityTest` verifica etiquetas, resumen de errores y estructura de las pantallas de identidad. **Pendiente:** auditoría con axe/Lighthouse en CI y prueba manual con NVDA.
 
 ---
 
-## 12. Entorno de ejecución verificado
+## 12. Estrategia de pruebas y verificación del entorno
 
-Validación ejecutada el 2026-12-01 con salidas reales:
+### 12.1 Organización de la suite
 
-| Verificación | Comando | Resultado |
-|---|---|---|
-| Docker | `docker --version` | `Docker version 29.9.2, build a82e528` |
-| Docker Compose | `docker compose version` | `Docker Compose version v5.6.1` |
-| Build | `docker compose build --pull` | `Image conecta-app:dev Built` (sin errores) |
-| Servicios | `docker compose ps` | 6/6 `running`; `app`, `db`, `mailpit` en `healthy` |
-| PHP | `docker compose exec -T app php -v` | `PHP 8.5.13 (cli)` → cumple ≥ 8.5.12 |
-| Laravel | `docker compose exec -T app php artisan --version` | `Laravel Framework 13.40.0` |
-| MySQL vivo | `mysqladmin ping -uroot -p... --silent` | `mysqld is alive` (exit 0) |
-| Versión MySQL | `SELECT VERSION();` | `9.7.4` → cumple ≥ 9.7.4 |
-| Base de datos | `information_schema.tables` | 16 tablas en `DBConstLeng` |
-| Aplicación | `GET http://localhost:8080` | `HTTP 200 OK`, 70 403 bytes, `<title>Conecta</title>` |
-| Seeders | `php artisan db:seed --force` ×2 | exit 0 en ambas ejecuciones (idempotente) |
+| Archivo | Qué cubre |
+|---|---|
+| `AuthenticationTest` | Login, logout, credenciales inválidas y sesión |
+| `RegistrationTest` | Registro, validación y creación de perfil |
+| `EmailVerificationTest` | Aviso, verificación y reenvío |
+| `PasswordResetTest` | Solicitud y restablecimiento de contraseña |
+| `ProfileTest`, `ProfileSettingsTest` | Perfil y preferencias de accesibilidad |
+| `RoleAuthorizationTest` | Rol, `UserPolicy` y permisos |
+| `IdentityAccessibilityTest` | Etiquetas, resumen de errores y estructura |
+| `CourseCatalogTest` | Catálogo, detalle, medios y administración de cursos y lecciones |
+| `GamificationTest` | XP, racha y encolado de listeners |
+| `AchievementTest`, `LeaderboardTest`, `PetTest` | Insignias, ranking y mascota |
+
+Las pruebas usan **SQLite en memoria** (`phpunit.xml`), por lo que no dependen de la base de datos de desarrollo.
+
+### 12.2 Comandos
+
+```bash
+docker compose exec -T app php artisan test
+docker compose exec -T app ./vendor/bin/pint --test
+docker compose exec -T app php artisan route:list --except-vendor
+docker compose exec -T app php artisan migrate:status
+```
+
+### 12.3 Última verificación registrada
+
+Corrida del **2026-12-09** en el entorno Docker del repositorio:
+
+| Verificación | Resultado |
+|---|---|
+| Pruebas automatizadas | **85 pruebas, 291 aserciones**, todas en verde |
+| Estilo | Pint **PASS**, 113 archivos |
+| Rutas | **32** rutas de aplicación |
+| Esquema | **23** tablas, **18** migraciones |
+| Seeders | Idempotentes: dos ejecuciones consecutivas con exit 0 |
+| Datos de demostración | 3 cursos, 6 unidades, 9 lecciones, 3 medios, insignias y especies de mascota |
+| Portada y catálogo | `GET /` y `GET /courses` responden HTTP 200 |
+
+> Estas cifras corresponden a la última corrida completa del equipo en el entorno Docker. Antes de cerrar una tarea se vuelven a ejecutar `php artisan test` y Pint, según las reglas del repositorio.
 
 ---
 
@@ -612,26 +672,32 @@ Validación ejecutada el 2026-12-01 con salidas reales:
 
 ---
 
-## 14. Incidencias detectadas y resueltas en esta revisión
+## 14. Incidencias resueltas y observaciones abiertas
 
-| ID | Incidencia | Impacto | Acción |
-|---|---|---|---|
-| **I-01** | `DatabaseSeeder` no era idempotente: `User::factory()->create()` con `test@example.com` lanzaba `SQLSTATE[23000] ... Duplicate entry 'test@example.com'` y el contenedor `app` salía con código 1 en el segundo arranque | **Crítico**: `docker compose up -d` dejaba la aplicación caída para todo el equipo | Corregido con `User::firstOrCreate(['email' => ...])`. Verificado con dos `db:seed` consecutivos (exit 0) |
-| **I-02** | Faltaba `.env.example` en la raíz y `.gitignore` lo excluía con `/.env.example` | Bloqueaba la validación previa obligatoria y el arranque de nuevos integrantes | Creado `.env.example` y eliminada la regla del `.gitignore` |
-| **I-03** | `.gitignore` excluía `docs/`, por lo que la documentación y los diagramas no se versionaban | Riesgo de pérdida del entregable de documentación | Eliminada la regla `docs/` del `.gitignore` |
+### 14.1 Incidencias resueltas
 
-### 14.1 Observaciones abiertas (no bloqueantes)
+| ID | Incidencia | Acción |
+|---|---|---|
+| **I-01** | `DatabaseSeeder` no era idempotente y el segundo arranque fallaba con `Duplicate entry 'test@example.com'` | Reemplazado por `User::firstOrCreate`; verificado con dos `db:seed` consecutivos |
+| **I-02** | Faltaba `.env.example` en la raíz y `.gitignore` lo excluía | Plantilla creada y regla eliminada |
+| **I-03** | `.gitignore` excluía `docs/`, por lo que la documentación no se versionaba | Regla eliminada |
+| **I-04** | Las pruebas escribían en la base de datos real | Aisladas a SQLite en memoria con overrides en `phpunit.xml` |
+| **I-05** | La validación de medios no exigía texto alternativo | `alt_text` pasó a `required` |
+| **I-06** | El comando del ranking semanal no estaba registrado | Registrado en `routes/console.php` |
+| **I-07** | `lessons.summary` era obligatorio y rompía el alta de lecciones sin resumen | Migración `make_lesson_summary_nullable` |
+| **I-08** | Los Form Requests de cursos estaban vacíos (`authorize()` falso, sin reglas) y el formulario no enviaba `slug`; crear o editar un curso devolvía 403 | Reglas completas, `slug` generado y único, `is_published` normalizado; dos pruebas nuevas en `CourseCatalogTest` |
+
+### 14.2 Observaciones abiertas (no bloqueantes para la entrega)
 
 | ID | Observación | Responsable sugerido |
 |---|---|---|
-| **O-01** | `src/config/app.php` fija `'timezone' => 'UTC'` y no lee `APP_TIMEZONE` del `.env` (`America/Argentina/Buenos_Aires`) | Antony Tandazo |
-| **O-02** | No existe `src/public/vendor/` con Bootstrap 5.3.8, requerido por el stack | Gredy Pionce |
-| **O-03** | `users` no tiene columna `role`; sin ella no se pueden implementar las Policies | Maik Bermeo |
-| **O-04** | `docker/php/entrypoint.sh` aparece modificado en Git solo por fin de línea (LF → CRLF) | Antony Tandazo |
-| **O-05** | El título de la página principal es "Conecta" pero la vista sigue siendo la de bienvenida de Laravel | Gredy Pionce |
-| **O-06** | No existe ruta `login`; entrar a `/mascota` sin sesión lanza `RouteNotFoundException: Route [login] not defined` (ver `use_cases.md`, F-01) | Maik Bermeo |
-| **O-07** | El healthcheck de `app` comprueba `/tmp/ready` antes de que PHP-FPM escuche; tras `up -d` hay ~10 s con HTTP 502 (ver `use_cases.md`, F-02) | Antony Tandazo |
-| **O-08** | `/logros` tarda 6,58 s; probable falta de precarga de relaciones (ver `use_cases.md`, F-03) | Peter Pinela |
+| **O-01** | `src/config/app.php` fija `'timezone' => 'UTC'` y no lee `APP_TIMEZONE` del `.env` | Antony Tandazo |
+| **O-02** | No existe `src/public/vendor/` con Bootstrap 5.3.8; las vistas usan CDN | Gredy Pionce |
+| **O-03** | La portada sigue siendo la vista de bienvenida de Laravel | Gredy Pionce |
+| **O-04** | El healthcheck de `app` comprueba `/tmp/ready` antes de que PHP-FPM escuche; tras `up -d` puede haber unos segundos de 502 | Antony Tandazo |
+| **O-05** | Las rutas `/admin` y `/media` solo exigen `auth`; falta aplicar `can:manage-content` o la Policy correspondiente | Maik Bermeo |
+| **O-06** | `CoursePolicy` es un esqueleto que devuelve `false` en todos los métodos y no se usa todavía | Andrés Dueñas |
+| **O-07** | Los medios se guardan en disco privado pero no existe una ruta que los sirva; el reproductor accesible queda para el segundo parcial | Gredy Pionce |
 
 ---
 
@@ -642,52 +708,55 @@ Validación ejecutada el 2026-12-01 con salidas reales:
 | T-00 | Estructura del repositorio y Docker Compose | ✅ |
 | T-01 | Laravel 13 en `src/`, idioma `es`, migraciones | ✅ |
 | T-02 | Verificación de versiones (PHP ≥ 8.5.12, MySQL ≥ 9.7.4) | ✅ |
-| T-03 | CI en GitHub Actions | ✅ (`.github/workflows/ci.yml` presente) |
+| T-03 | CI en GitHub Actions | ✅ |
 | T-04 | README con arranque en 3 pasos | ✅ |
 | T-05 | Layout base accesible con Bootstrap 5.3.8 | 🟡 Parcial (falta `public/vendor/`) |
-| T-10 | Registro, login, verificación de correo | ⬜ |
-| T-11 | Roles y Policies | ⬜ |
-| T-12 | Perfil y preferencias de accesibilidad | ⬜ |
-| T-20 | Migraciones y modelos de cursos y lecciones | ⬜ |
-| T-21 | Catálogo público de cursos | ⬜ |
-| T-22 | Panel de administración | ⬜ |
-| T-23 | Subida segura de medios | ⬜ |
-| T-24 | Seeder idempotente con curso de ejemplo | 🟡 (seeders de gamificación sí, curso no) |
+| T-10 | Registro, login, verificación de correo | ✅ |
+| T-11 | Roles y Policies | 🟡 Roles y `UserPolicy` listos; falta aplicar la autorización y la pantalla de administración |
+| T-12 | Perfil y preferencias de accesibilidad | ✅ |
+| T-20 | Migraciones y modelos de cursos y lecciones | ✅ |
+| T-21 | Catálogo público de cursos | ✅ |
+| T-22 | Panel de administración | ✅ Cursos y lecciones, con alta y edición verificadas |
+| T-23 | Subida segura de medios | ✅ |
+| T-24 | Seeder idempotente con curso de ejemplo | ✅ |
 | T-30 | Motor de evaluación con Strategy | ⬜ |
 | T-31 | Pantalla de lección con retroalimentación | ⬜ |
 | T-32 | Progreso e intentos | ⬜ |
 | T-33 | Celda Braille y traductor | ⬜ |
-| T-40 | Evento `LessonCompleted` y listeners | ✅ |
+| T-40 | Evento `LessonCompleted` y listeners | 🟡 Evento y listeners listos; falta el productor en la pantalla de lección |
 | T-41 | `xp_events` + `user_stats`, niveles y rachas | ✅ |
 | T-42 | Ranking semanal con scheduler | ✅ |
 | T-43 | Insignias y pantalla de logros | ✅ |
 | T-44 | Mascota: especies, etapas, evolución | ✅ |
 | T-50 | Perfil público | ⬜ |
 | T-51 | Reporte de errores de contenido | ⬜ |
-| T-52 | Auditoría de accesibilidad | ⬜ |
-| T-53 | Revisión de seguridad OWASP | 🟡 Parcial (ver sección 10) |
-| T-54 | Datos de demostración | 🟡 (gamificación sí, cursos no) |
+| T-52 | Auditoría de accesibilidad | 🟡 Pruebas automatizadas de identidad; falta axe/NVDA |
+| T-53 | Revisión de seguridad OWASP | 🟡 Ver sección 10 |
+| T-54 | Datos de demostración | ✅ |
 
 ---
 
-## Anexo A — Cómo visualizar los diagramas
+## Anexo A — Diagramas del proyecto
 
-Los diagramas están escritos en **Mermaid**, que se renderiza nativamente en GitHub, GitLab y en la vista previa de Markdown de Visual Studio Code (extensión *Markdown Preview Mermaid Support*).
+Los diagramas se generan con **Archify** y se versionan en tres formatos dentro de [`docs/design/diagrams/`](diagrams/):
 
-Alternativas si se necesita exportar a imagen para la entrega:
+| Diagrama | Archivo navegable | Vectorial | Fuente |
+|---|---|---|---|
+| Clases del dominio | `D1-class-domain.html` | `D1-class-domain.svg` | `D1-class-domain.json` |
+| Componentes | `D1-components.html` | `D1-components.svg` | `D1-components.json` |
+| Eventos de gamificación | `D1-gamification-events.html` | `D1-gamification-events.svg` | `D1-gamification-events.json` |
+| Secuencia — cargar y evaluar | `D2a-sequence-load-and-evaluate.html` | `.svg` | `.json` |
+| Secuencia — completar y encolar | `D2b-sequence-complete-and-enqueue.html` | `.svg` | `.json` |
+| Secuencia — jobs de gamificación | `D2c-sequence-gamification-jobs.html` | `.svg` | `.json` |
+| Casos de uso | `D3-use-cases.html` | `D3-use-cases.svg` | `D3-use-cases.json` |
+| Detalle UC-09 | `D3-use-case-uc09.html` | `D3-use-case-uc09.svg` | `D3-use-case-uc09.json` |
 
-1. **archify.si** — pegar el bloque Mermaid y exportar PNG/SVG.
-2. **mermaid.live** — editor oficial, permite exportar PNG/SVG.
-3. **Draw.io / Lucidchart** — importar el archivo `.mmd` o redibujar con la plantilla UML de la asignatura.
-
-Recomendación para la entrega del parcial: exportar cada diagrama a **SVG** (vectorial, no pierde nitidez) y adjuntarlo junto a este documento.
+Cada HTML incluye tema claro/oscuro, leyenda interactiva y exportación. Los SVG en tema claro son los que se insertan en el documento de entrega.
 
 ## Anexo B — Diagramas pendientes
 
-| # | Diagrama | Estado | Ubicación |
-|---|---|---|---|
-| 1 | Clases del dominio | ✅ Terminado | Sección 8 de este documento |
-| 2 | Secuencia — completar una lección | ✅ Terminado | [`sequence_complete_lesson.md`](sequence_complete_lesson.md) |
-| 3 | Casos de uso | ✅ Terminado | [`use_cases.md`](use_cases.md) |
-| 4 | Entidad-relación ampliado | ⬜ Opcional | — |
-| 5 | Despliegue (Docker) | ⬜ Opcional | — |
+| # | Diagrama | Estado |
+|---|---|---|
+| 1 | Entidad-relación ampliado | ⬜ Opcional |
+| 2 | Despliegue (Docker) | ⬜ Opcional |
+| 3 | Estados de la mascota | ⬜ Opcional |

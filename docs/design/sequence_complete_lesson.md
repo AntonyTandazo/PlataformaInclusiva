@@ -6,27 +6,27 @@
 | **Diagrama** | #2 del documento de diseño detallado |
 | **Caso de uso** | Un estudiante completa todos los ejercicios de una lección |
 | **Autor** | Richard Gabriel Ayala Navarrete — integrante 7 |
-| **Versión** | 1.0 |
-| **Fecha** | 2026-12-01 |
+| **Versión** | 2.0 |
+| **Fecha** | 2026-12-09 |
 | **Documento padre** | [`detailed_design.md`](detailed_design.md) |
 
 ---
 
 ## 1. Objetivo del diagrama
 
-Mostrar el flujo completo desde que el estudiante abre una lección hasta que se actualizan su progreso, su XP, su racha, sus insignias y su mascota, evidenciando el **desacoplamiento por eventos** entre el módulo de aprendizaje y el de gamificación.
+Mostrar el flujo completo desde que el estudiante abre una lección hasta que se actualizan su progreso, su XP, su racha, sus insignias y su mascota, evidenciando el **desacoplamiento por eventos** entre el recorrido de aprendizaje y el módulo de gamificación.
 
 ## 2. Participantes
 
 | Participante | Tipo | Estado real | Evidencia |
 |---|---|---|---|
-| **Estudiante** | Actor | — | — |
-| **Navegador** | Cliente | — | Vistas Blade |
+| **Estudiante** | Actor | ✅ Sesión implementada | Identity: login, verificación y perfil |
+| **Navegador** | Cliente | ✅ | Vistas Blade |
 | **Nginx** | Infraestructura | ✅ Implementado | `docker/nginx/default.conf` |
-| **LessonController** | HTTP (Learning) | ⬜ Planificado | No existe `app/Modules/Learning/` |
-| **EvaluateExerciseAction** | Dominio — patrón Strategy (Learning) | ⬜ Planificado | Tarea T-30 |
-| **CompleteLessonAction** | Dominio (Learning) | ⬜ Planificado | Tarea T-32 |
-| **MySQL** | Persistencia | ✅ Implementado | 16 tablas verificadas |
+| **LessonController** | HTTP (aprendizaje) | ⬜ Planificado | No existe la pantalla de lección |
+| **EvaluateExerciseAction** | Dominio — patrón Strategy | ⬜ Planificado | Tarea T-30 |
+| **CompleteLessonAction** | Dominio (aprendizaje) | ⬜ Planificado | Tarea T-32 |
+| **MySQL** | Persistencia | ✅ Implementado | 23 tablas verificadas |
 | **Event dispatcher** | Laravel | ✅ Implementado | `AppServiceProvider::boot()` |
 | **Cola (database)** | Infraestructura | ✅ Implementado | `QUEUE_CONNECTION=database` |
 | **Queue worker** | Servicio `queue` | ✅ Implementado | `php artisan queue:work --tries=3 --timeout=90` |
@@ -35,12 +35,12 @@ Mostrar el flujo completo desde que el estudiante abre una lección hasta que se
 | **EvaluateAndAwardBadgesAction** | Gamification | ✅ Implementado | `Actions/EvaluateAndAwardBadgesAction.php` |
 | **FeedPetAction** | Gamification | ✅ Implementado | `Actions/FeedPetAction.php` |
 
-> **Importante:** hoy la reacción de gamificación está **implementada y probada**, pero el productor del evento (`LessonCompleted`) todavía no existe en la aplicación: solo se dispara en `tests/Feature/GamificationTest.php:53`. Este diagrama es el **contrato** entre el módulo Learning (Andrés Dueñas) y Gamification (Peter Pinela).
+> **Importante:** la reacción de gamificación está **implementada y probada**, pero el productor del evento (`LessonCompleted`) todavía no se dispara desde la aplicación: solo se dispara en `tests/Feature/GamificationTest.php`. Las tablas de contenido (`courses`, `units`, `lessons`, `lesson_contents`, `exercises`) ya existen y están sembradas; lo que falta es la pantalla y las Actions del recorrido. Este diagrama es el **contrato** entre ese recorrido y Gamification.
 
 ## 3. Precondiciones
 
-1. El estudiante tiene sesión iniciada (`auth`).
-2. Está inscrito en el curso de la lección (`enrollments`).
+1. El estudiante tiene sesión iniciada y correo verificado (`auth` + `verified`).
+2. Está inscrito en el curso de la lección (`enrollments`, planificada).
 3. La lección existe, pertenece a una unidad publicada y tiene al menos un ejercicio.
 4. El estudiante tiene fila en `user_stats` (se crea con `firstOrCreate` si no existe).
 
@@ -129,8 +129,8 @@ sequenceDiagram
 | ID | Situación | Comportamiento diseñado |
 |---|---|---|
 | **A1** | El estudiante responde mal un ejercicio | Se registra el intento en `exercise_attempts` con `is_correct = false`; **no** se otorga XP del ejercicio; se muestra la explicación y la pista en texto (nunca solo color) |
-| **A2** | La lección ya estaba completada | `CompleteLessonAction` **no** vuelve a disparar `LessonCompleted` (evita XP duplicado). Hoy **no existe** esta guarda en el código: es un requisito para el módulo Learning |
-| **A3** | El estudiante no tiene sesión | El middleware `auth` redirige al login (patrón ya usado en `/mascota`) |
+| **A2** | La lección ya estaba completada | `CompleteLessonAction` **no** vuelve a disparar `LessonCompleted` (evita XP duplicado). Es un requisito para el recorrido de aprendizaje |
+| **A3** | El estudiante no tiene sesión | El middleware `auth` redirige a `/login`, que ya existe (Identity) |
 | **A4** | El usuario no tiene mascota | `FeedPetAction` la crea con `stage = 1` y `happiness = 50` usando la primera `pet_species` disponible |
 | **A5** | No existe ninguna `pet_species` | `FeedPetAction` retorna `null` sin romper el flujo; el setup depende de `PetSpeciesSeeder` |
 | **A6** | Un listener falla | El job reintenta hasta 3 veces (`--tries=3`, `--timeout=90`); si sigue fallando queda en `failed_jobs`. La lección ya está completada: la gamificación puede reprocesarse sin afectar al estudiante |
@@ -138,14 +138,14 @@ sequenceDiagram
 
 ## 6. Postcondiciones
 
-| Tabla | Cambio esperado |
-|---|---|
-| `lesson_progress` | Una fila con `status = completed`, `score`, `attempts` y `completed_at` |
-| `exercise_attempts` | Una fila por intento, correcto o incorrecto |
-| `xp_events` | **Una** fila nueva por lección completada (`source_type = 'lesson'`, `amount = xp_reward`) |
-| `user_stats` | `total_xp` incrementado, `level` recalculado, `coins` incrementadas, racha actualizada |
-| `user_badges` | Posible fila nueva (`first_lesson`, `streak_7`, `level_5`) |
-| `user_pets` | `happiness` incrementada (+15, máximo 100) y `stage` actualizado si corresponde |
+| Tabla | Cambio esperado | Estado de la tabla |
+|---|---|---|
+| `lesson_progress` | Una fila con `status = completed`, `score`, `attempts` y `completed_at` | ⬜ Planificada |
+| `exercise_attempts` | Una fila por intento, correcto o incorrecto | ⬜ Planificada |
+| `xp_events` | **Una** fila nueva por lección completada (`source_type = 'lesson'`, `amount = xp_reward`) | ✅ Implementada |
+| `user_stats` | `total_xp` incrementado, `level` recalculado, `coins` incrementadas, racha actualizada | ✅ Implementada |
+| `user_badges` | Posible fila nueva (`first_lesson`, `streak_7`, `level_5`) | ✅ Implementada |
+| `user_pets` | `happiness` incrementada (+15, máximo 100) y `stage` actualizado si corresponde | ✅ Implementada |
 
 ## 7. Reglas de negocio visibles en el flujo
 
@@ -176,19 +176,22 @@ sequenceDiagram
 - El mensaje "Lección completada" debe llegar al foco del usuario (o anunciarse), no solo aparecer visualmente.
 - Los ejercicios Braille deben poder resolverse con el modo de teclado **F D S J K L** (planificado en el módulo Braille).
 
-## 10. Cómo reproducir el flujo hoy (sin el módulo Learning)
+## 10. Cómo reproducir la parte implementada hoy
 
-Mientras Learning no exista, la reacción de gamificación se puede verificar de forma aislada:
+Las tablas de contenido y el motor de gamificación ya funcionan; la pantalla de lección todavía no existe.
 
 ```powershell
-# Ejecuta la prueba que dispara el evento y comprueba que se encolan los listeners
+# Verifica que el evento encola los cuatro listeners
 docker compose exec -T app php artisan test --filter=test_lesson_completed_event_pushes_jobs_to_queue
 
 # Procesa la cola y observa los cambios en la base de datos
 docker compose exec -T app php artisan queue:work --once
+
+# Suite completa del proyecto
+docker compose exec -T app php artisan test
 ```
 
-Prueba de referencia: `src/tests/Feature/GamificationTest.php:47-56` (`Queue::assertPushed(CallQueuedListener::class)`).
+Prueba de referencia: `src/tests/Feature/GamificationTest.php` (`Queue::assertPushed(CallQueuedListener::class)`).
 
 ## 11. Trazabilidad
 
