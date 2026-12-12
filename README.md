@@ -40,8 +40,8 @@ Abrí `.env` con cualquier editor de texto y cambiá al menos las contraseñas:
 ```env
 DB_DATABASE=DBConstLeng
 DB_USERNAME=conecta
-DB_PASSWORD=Construccion7u7
-DB_ROOT_PASSWORD=Construccion7u7
+DB_PASSWORD=cambia_esto
+DB_ROOT_PASSWORD=cambia_esto_tambien
 ```
 
 > ⚠️ **`.env` nunca se sube a Git.** Está en `.gitignore`. Cada integrante usa su propia copia con sus contraseñas.
@@ -88,6 +88,12 @@ Todos los comandos de PHP, Composer y Artisan se ejecutan **dentro del contenedo
 | `docker compose exec -T app php -v` | Muestra la versión de PHP (debe ser >= 8.5.12) |
 
 > Si no tenés `make` instalado en Windows, usá los comandos `docker compose` directamente. El `Makefile` está incluido para entornos con `make` (Linux/WSL2).
+
+> **Base de datos de pruebas:** `php artisan test` corre contra **MySQL**, en la base `conecta_test`, separada de `DBConstLeng`. El volumen de MySQL la crea sola la primera vez. Si ya tenías el volumen creado antes de este cambio, ejecutá una vez:
+>
+> ```powershell
+> docker compose exec -T db sh /docker-entrypoint-initdb.d/01-test-database.sh
+> ```
 
 ---
 

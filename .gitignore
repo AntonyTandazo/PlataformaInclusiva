@@ -11,7 +11,6 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 .yarn-integrity
-/.env.example
 .env.*.php
 
 # IDE
@@ -33,3 +32,7 @@ docker-compose.override.yml
 # Bootstrap cache
 bootstrap/cache/*.php
 bootstrap/cache/.gitignore
+
+# Solicitado por el usuario
+.atl
+AGENTS.md

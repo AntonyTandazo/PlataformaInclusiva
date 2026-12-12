@@ -15,11 +15,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            BadgeSeeder::class,
+            PetSpeciesSeeder::class,
+            CourseSeeder::class,
         ]);
+
+        // Idempotent: the entrypoint runs `db:seed --force` on every container start.
+        $testUser = User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Test User',
+                'password' => 'password',
+                'email_verified_at' => now(),
+            ]
+        );
+
+        if (! $testUser->hasVerifiedEmail()) {
+            $testUser->forceFill(['email_verified_at' => now()])->save();
+        }
     }
 }
