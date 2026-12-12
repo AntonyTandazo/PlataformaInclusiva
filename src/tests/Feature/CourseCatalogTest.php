@@ -21,10 +21,12 @@ class CourseCatalogTest extends TestCase
         $this->withoutMiddleware(PreventRequestForgery::class);
     }
 
-    public function test_test_suite_uses_isolated_in_memory_database(): void
+    public function test_test_suite_uses_isolated_mysql_database(): void
     {
-        $this->assertSame('sqlite', config('database.default'), 'default='.config('database.default').' env='.env('DB_CONNECTION'));
-        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
+        $connection = config('database.default');
+
+        $this->assertSame('mysql', $connection);
+        $this->assertSame('conecta_test', config('database.connections.'.$connection.'.database'));
     }
 
     public function test_catalog_lists_only_published_courses(): void

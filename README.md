@@ -89,6 +89,12 @@ Todos los comandos de PHP, Composer y Artisan se ejecutan **dentro del contenedo
 
 > Si no tenés `make` instalado en Windows, usá los comandos `docker compose` directamente. El `Makefile` está incluido para entornos con `make` (Linux/WSL2).
 
+> **Base de datos de pruebas:** `php artisan test` corre contra **MySQL**, en la base `conecta_test`, separada de `DBConstLeng`. El volumen de MySQL la crea sola la primera vez. Si ya tenías el volumen creado antes de este cambio, ejecutá una vez:
+>
+> ```powershell
+> docker compose exec -T db sh /docker-entrypoint-initdb.d/01-test-database.sh
+> ```
+
 ---
 
 ## 4. Organización de carpetas
