@@ -12,8 +12,6 @@ docker compose exec app php artisan test
 
 Abrir http://localhost:8080 y el buzón local http://localhost:8025. Los tres puertos de desarrollo se limitan al propio equipo. El primer arranque descarga dependencias, migra y prepara contenido si no hay cursos. Evitar reinicializar volúmenes. La base de pruebas es exclusiva para PHPUnit.
 
-Consulta la [guía de Brevo](CORREO.md) para activar el envío a Gmail.
-
 ## Demostración pública en un servidor Linux con Docker Compose
 
 Usar el paquete de código en un directorio nuevo. Mantener documentos, .env locales, cuentas de ejemplo, bases y medios de desarrollo fuera del servidor. El archivo compose.demo.yaml define un proyecto separado con MySQL privado, PHP-FPM, cola, planificador y Caddy. Se necesita un dominio o subdominio, acceso a SMTP y un servidor con almacenamiento persistente.

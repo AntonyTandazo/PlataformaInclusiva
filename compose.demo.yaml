@@ -18,8 +18,6 @@ x-runtime: &runtime
     DB_USERNAME: conecta
     DB_PASSWORD: ${DB_PASSWORD:?Missing DB_PASSWORD}
     MAIL_MAILER: smtp
-    MAIL_REQUIRE_TLS: "true"
-    MAIL_URL: "null"
     MAIL_HOST: ${MAIL_HOST:?Missing MAIL_HOST}
     MAIL_PORT: ${MAIL_PORT:-587}
     MAIL_USERNAME: ${MAIL_USERNAME:?Missing MAIL_USERNAME}
