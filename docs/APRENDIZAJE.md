@@ -7,7 +7,7 @@
 3. Responde 3 para ver el mensaje de reintento y después 6 para completar la primera lección. Comprueba la medalla, la barra de avance y los XP. Repite la respuesta correcta y verifica que el repaso conserva el saldo.
 4. Sigue a la primera serie del alfabeto. El botón busca la siguiente lección pendiente por orden de unidad y posición. Si empezaste por el final, retoma la primera pendiente. Tras completar todo el curso ofrece otros cursos.
 5. Abre Logros. Las insignias muestran el objetivo y el avance. Tras tres lecciones distintas aparece «Paso a paso». En Ranking puedes elegir un apodo y activar o retirar tu participación. Comprueba la clasificación al recargar.
-6. En Mascota observa el huevo de Conectín. Cada lección nueva alimenta a la mascota y aumenta su felicidad hasta 100. Alimentarla manualmente no otorga XP. Las etapas siguientes requieren 50, 150 y 300 XP.
+6. En Mascota observa a Conectín, el lobezno dormido. Cada lección nueva alimenta a la mascota y aumenta su felicidad hasta 100. Alimentarla manualmente no otorga XP. Las etapas siguientes requieren 50, 150 y 300 XP.
 
 ## Cómo se acredita el avance
 

@@ -13,12 +13,12 @@
 @endphp
 <article class="pet-card">
     <div class="pet-picture">
-        @include('gamification.fox')
+        @include('gamification.wolf')
     </div>
     <div>
         <small>{{ $pet->species->name }} · {{ $stage['name'] }}</small>
         <h2>{{ $pet->name }}</h2>
-        <p>{{ $pet->stage===1 ? 'Dentro de este huevo duerme un pequeño zorro. Gana XP para que nazca.' : 'Cada nueva lección alimenta a tu zorro y lo ayuda a crecer.' }}</p>
+        <p>{{ $pet->stage===1 ? 'Tu lobezno está dormido. Completa lecciones para despertarlo.' : 'Cada nueva lección alimenta a tu lobo y lo ayuda a crecer.' }}</p>
         <label for="joy">Felicidad · {{ $pet->happiness }} de 100</label>
         <progress id="joy" value="{{ $pet->happiness }}" max="100"></progress>
         @if($pet->happiness < 100)

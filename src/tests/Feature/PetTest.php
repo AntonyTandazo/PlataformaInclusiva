@@ -45,6 +45,27 @@ class PetTest extends TestCase
         $this->assertEquals(3, $pet->stage);
     }
 
+    public function test_wolf_wakes_at_exactly_fifty_xp(): void
+    {
+        $this->seed(PetSpeciesSeeder::class);
+        $user = User::factory()->create();
+        $stats = UserStat::create([
+            'user_id' => $user->id,
+            'total_xp' => 49,
+            'level' => 1,
+            'current_streak' => 1,
+            'best_streak' => 1,
+        ]);
+        $evolve = new EvolvePetAction;
+        $pet = (new FeedPetAction($evolve))->execute($user);
+        $this->assertEquals(1, $pet->stage);
+
+        $stats->update(['total_xp' => 50]);
+        $evolve->execute($user);
+        $this->assertEquals(2, $pet->refresh()->stage);
+        $this->actingAs($user)->get('/mascota')->assertOk()->assertSee('Lobezno curioso');
+    }
+
     public function test_pet_page_loads_successfully(): void
     {
         $this->seed(PetSpeciesSeeder::class);
@@ -52,7 +73,7 @@ class PetTest extends TestCase
 
         $response = $this->actingAs($user)->get('/mascota');
 
-        $response->assertStatus(200);
+        $response->assertStatus(200)->assertSee('Lobo Conecta')->assertSee('Lobezno dormido')->assertDontSee('Zorro');
         $response->assertViewIs('gamification.pet');
     }
 }
