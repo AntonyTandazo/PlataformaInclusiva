@@ -11,14 +11,17 @@
 @else
     <h1>{{ $lesson->title }}</h1>
 @endif
-<small>{{ $lesson->est_minutes }} minutos · {{ $lesson->xp_reward }} XP</small>
-@if(session('result'))<p class="note" role="status">{{ ['completed'=>'¡Completaste la lección! Guardamos tu progreso.','retry'=>'Revisa tus respuestas y vuelve a intentarlo.','review'=>'Repaso correcto. Ya recibiste la recompensa.'][session('result')] }} <a href="/">Mi avance</a></p>@endif
+<small>{{ $lesson->est_minutes }} minutos @unless($progress['passed']) · {{ $lesson->xp_reward }} XP @endunless</small>
+@include('learning.progress')
 @foreach($lesson->lessonContents->sortBy('position') as $block)
 @if($block->type==='video' && str_starts_with($block->mediaAsset?->path??'','private/media/'))
 <video controls playsinline preload="metadata" style="width:100%;max-height:65vh" aria-label="{{ $block->mediaAsset->alt_text }}" src="{{ route('video',$block) }}"></video>
 <p>{{ $block->mediaAsset->credit }} · {{ $block->mediaAsset->license }}</p>@endif
 @if($block->body)<article>{{ $block->body }}</article>@endif
 @endforeach
+@if($video = $lesson->supportVideo())
+    @include('learning.video')
+@endif
 @if($lesson->unit->course->slug==='braille')@include('braille')@endif
 @if(!$questions)<p class="note">Esta práctica está en preparación. La evaluación se habilitará cuando el equipo valide el material.</p>
 @else
@@ -36,6 +39,6 @@
 @if($q['hint'])<details><summary>Ver pista</summary>{{ $q['hint'] }}</details>@endif
 </fieldset>
 @endforeach
-<button>Comprobar respuestas</button>
+<button>{{ $progress['passed'] ? 'Comprobar repaso' : 'Comprobar respuestas' }}</button>
 </form>@endif
 @endsection

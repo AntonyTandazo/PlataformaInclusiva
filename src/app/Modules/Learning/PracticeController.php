@@ -12,6 +12,28 @@ use Illuminate\Validation\Rule;
 
 class PracticeController
 {
+    public function support(Request $request, Lesson $lesson)
+    {
+        $data = $request->validate([
+            'mode' => 'required|in:default,custom,off',
+            'link' => ['exclude_unless:mode,custom', 'required', 'string', 'max:300', 'regex:~^https://(?:(?:www\.|m\.)?youtube\.com/(?:watch\?v=|shorts/|embed/)|youtu\.be/)[a-zA-Z0-9_-]{11}(?:[?&][^\s]*)?$~D'],
+            'title' => 'exclude_unless:mode,custom|required|string|max:120',
+            'credit' => 'exclude_unless:mode,custom|required|string|max:100',
+            'summary' => 'exclude_unless:mode,custom|required|string|max:1500',
+        ]);
+        $lesson->youtube = match ($data['mode']) {
+            'default' => null,
+            'off' => [],
+            'custom' => [
+                'id' => substr(preg_split('/[?&]/', str_replace('watch?v=', '', $data['link']))[0], -11),
+                'title' => $data['title'], 'credit' => $data['credit'], 'summary' => $data['summary'],
+            ],
+        };
+        $lesson->save();
+
+        return redirect()->route('practice', $lesson)->with('success', 'Video de apoyo actualizado.');
+    }
+
     public function edit(Lesson $lesson)
     {
         $videos = MediaAsset::where('disk', 'local')->where('path', 'like', 'private/media/%')->whereIn('mime', ['video/mp4', 'video/webm'])->get();

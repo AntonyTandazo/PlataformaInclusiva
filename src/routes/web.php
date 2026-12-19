@@ -29,13 +29,20 @@ Route::redirect('/dashboard', '/');
 Route::get('/lecciones/{lesson}', function (Lesson $lesson, Study $study) {
     $questions = $study->questions($lesson);
 
-    return view('study', compact('lesson', 'questions'));
+    $progress = $study->progress(auth()->user(), $lesson);
+
+    return view('study', compact('lesson', 'questions', 'progress'));
 })->middleware(['auth', 'verified'])->name('study');
+Route::get('/lecciones/{lesson}/xp', function (Request $request, Lesson $lesson, Study $study) {
+    abort_unless($lesson->unit->course->is_published, 404);
+
+    return response()->json(['award' => $study->award($request->user(), $lesson)])->header('Cache-Control', 'private, no-store');
+})->middleware(['auth', 'verified', 'throttle:60,1'])->name('study.xp');
 Route::post('/lecciones/{lesson}', function (Request $request, Lesson $lesson, Study $study) {
     $data = $request->validate(['answers' => 'required|array', 'answers.*' => 'required|integer|min:0']);
     $result = $study->submit($request->user(), $lesson, $data['answers']);
 
-    return redirect()->route('study', $lesson)->with('result', $result)->withInput();
+    return redirect()->route('study', $lesson)->with('result', $result)->with('result_lesson', $lesson->id)->withInput();
 })->middleware(['auth', 'verified', 'throttle:30,1']);
 
 Route::middleware('guest')->group(function () {
@@ -105,6 +112,7 @@ Route::middleware(['auth', 'verified', 'can:manage-content'])->prefix('admin')->
 
 Route::middleware(['auth', 'verified', 'can:manage-content'])->group(function () {
     Route::get('/admin/practicas/{lesson}', [PracticeController::class, 'edit'])->name('practice');
+    Route::put('/admin/practicas/{lesson}/video', [PracticeController::class, 'support'])->name('practice.video');
     Route::post('/admin/practicas/{lesson}', [PracticeController::class, 'save']);
 });
 Route::get('/videos/{block}', [PracticeController::class, 'video'])->name('video');

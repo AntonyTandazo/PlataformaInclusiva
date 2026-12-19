@@ -9,6 +9,33 @@ use Illuminate\Support\Facades\DB;
 
 class Study
 {
+    public function progress(User $user, Lesson $lesson): array
+    {
+        $lessons = $lesson->unit->course->units()->orderBy('position')->orderBy('id')
+            ->with(['lessons' => fn ($query) => $query->orderBy('position')->orderBy('id')])
+            ->get()->flatMap->lessons->values();
+        $done = DB::table('lesson_progress')->where('user_id', $user->id)
+            ->whereIn('lesson_id', $lessons->pluck('id'))->pluck('lesson_id');
+        $index = $lessons->search(fn ($item) => $item->is($lesson));
+        $remaining = $lessons->whereNotIn('id', $done);
+        $next = $remaining->first(fn ($item, $key) => $key > $index) ?? $remaining->first();
+
+        return [
+            'total' => $lessons->count(),
+            'completed' => $done->count(),
+            'passed' => $done->contains($lesson->id),
+            'next' => $next?->is($lesson) ? null : $next,
+            'following' => $lessons->get($index + 1),
+            'award' => $this->award($user, $lesson),
+        ];
+    }
+
+    public function award(User $user, Lesson $lesson): ?int
+    {
+        return DB::table('xp_events')->where('user_id', $user->id)
+            ->where('source_type', 'lesson')->where('source_id', $lesson->id)->value('amount');
+    }
+
     public function questions(Lesson $lesson): array
     {
         abort_unless($lesson->unit->course->is_published, 404);

@@ -2,6 +2,7 @@
 @section('title','Editar práctica')
 @section('body')
 <a href="/admin/courses">← Cursos</a><h1>{{ $lesson->title }}</h1>
+@include('learning.video-editor')
 @if(isset($data['matches']))<p>Esta actividad de emparejamiento se conserva en su formato original.</p>@else
 @if($errors->any())<div role="alert">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
 <form method="post">@csrf
