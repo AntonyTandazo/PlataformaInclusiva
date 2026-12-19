@@ -10,9 +10,13 @@
 
 Se ejecutó docker compose exec -T app php artisan test --no-ansi con MySQL conecta_test. Pint corrigió estilo de los archivos PHP modificados. Se aplicó la migración de progreso en desarrollo. Se comprobaron 16 respuestas HTTP 200 en el corte de aprendizaje, incluida la portada, el catálogo, Braille, ranking, logros, acceso, registro y nueve lecciones. La portada volvió a responder 200 tras recrear los servicios. La configuración de compose.demo.yaml pasó config --quiet con valores ficticios. Falta verificar un despliegue real.
 
+## Laboratorio y acceso a las lecciones
+
+La suite pasó con 101 pruebas y 355 aserciones en 54,88 s. Se comprobó en el navegador la palabra «niñez» y el acceso desde el temario de Braille a la pantalla de ingreso. La prueba de integración verifica el retorno a la lección para cuentas verificadas. El temario y el laboratorio de portada son públicos.
+
 ## Guion para el docente
 
-1. Abrir la portada y pulsar los puntos 1 y 2. Comprobar que se lee B. Escribir abeja en la práctica A–J.
+1. Abrir la portada y pulsar los puntos 1 y 2. Comprobar que se lee B. Escribir abeja en la hoja Braille y comprobar también niñez.
 2. Registrar una cuenta y verificar el mensaje. En desarrollo usar Mailpit. Volver a mis cursos desde el perfil.
 3. Abrir Braille y responder primero 3 y luego 6 en la primera lección. Comprobar que solo avanza tras el acierto.
 4. Volver al inicio, comprobar el avance y repetir la lección. Mostrar el mensaje de repaso. Continuar al emparejamiento A–J.
@@ -23,4 +27,4 @@ Se ejecutó docker compose exec -T app php artisan test --no-ansi con MySQL cone
 
 Las tres lecciones de LSEC carecen de grabaciones validadas. Las seis de Braille y comunicación cuentan con respuestas configuradas. El editor modifica el primer bloque y el primer ejercicio de selección. El emparejamiento se mantiene protegido. Los usuarios existentes conservan su elección de ranking. Las estadísticas nuevas se crean con visibilidad desactivada.
 
-Pendientes de validación manual: NVDA, teclado y contraste en todas las vistas, subtítulos para videos con audio, pruebas pedagógicas con la comunidad, despliegue HTTPS y restauración de copia. No se certifica WCAG AA. La práctica interactiva cubre A–J y espacios. Falta ampliar el alfabeto y los signos del español. No hay inscripción formal ni informe de respuestas individuales.
+Pendientes de validación manual: NVDA, teclado y contraste en todas las vistas, subtítulos para videos con audio, pruebas pedagógicas con la comunidad, despliegue HTTPS y restauración de copia. No se certifica WCAG AA. La hoja interactiva cubre las 27 letras del alfabeto español y espacios en minúsculas. Quedan pendientes las tildes, números y signos. No hay inscripción formal ni informe de respuestas individuales.

@@ -28,7 +28,6 @@
 @if($q['hint'])<details><summary>Ver pista</summary>{{ $q['hint'] }}</details>@endif
 </fieldset>
 @endforeach
-@auth @if(auth()->user()->hasVerifiedEmail())<button>Comprobar respuestas</button>@else<a href="/verificar-correo">Verifica tu correo para guardar el avance</a>@endif
-@else<a class="btn" href="/login">Ingresa para evaluar y guardar</a>@endauth
+<button>Comprobar respuestas</button>
 </form>@endif
 @endsection

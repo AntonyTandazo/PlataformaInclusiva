@@ -33,6 +33,20 @@ class StudyTest extends TestCase
         $this->get($url)->assertNotFound();
     }
 
+    public function test_guest_can_read_outline_and_returns_to_the_selected_lesson_after_login(): void
+    {
+        $this->seed(CourseSeeder::class);
+        $course = Course::where('slug', 'braille')->firstOrFail();
+        $lesson = $course->units->first()->lessons->first();
+        $url = route('study', $lesson);
+        $this->get(route('courses.show', $course->slug))->assertOk()->assertSee($lesson->title);
+        $this->get($url)->assertRedirect(route('login'));
+        $this->get(route('login'))->assertSee('Volverás a la lección');
+        $user = User::factory()->create();
+        $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])->assertRedirect($url);
+        $this->get($url)->assertOk()->assertSee('Comprobar respuestas');
+    }
+
     public function test_student_cannot_manage_or_open_drafts(): void
     {
         $this->actingAs(User::factory()->create());

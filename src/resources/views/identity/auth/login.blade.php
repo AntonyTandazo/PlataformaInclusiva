@@ -4,6 +4,9 @@
 
 @section('content')
     <h1>{{ __('auth.login.heading') }}</h1>
+    @if(session('url.intended') && str_contains(session('url.intended'), '/lecciones/'))
+        <p role="status">Inicia sesión para practicar. Volverás a la lección que elegiste.</p>
+    @endif
     <p class="intro">{{ __('auth.login.intro') }}</p>
 
     @if (session('status'))

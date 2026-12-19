@@ -30,7 +30,7 @@ Route::get('/lecciones/{lesson}', function (Lesson $lesson, Study $study) {
     $questions = $study->questions($lesson);
 
     return view('study', compact('lesson', 'questions'));
-})->name('study');
+})->middleware(['auth', 'verified'])->name('study');
 Route::post('/lecciones/{lesson}', function (Request $request, Lesson $lesson, Study $study) {
     $data = $request->validate(['answers' => 'required|array', 'answers.*' => 'required|integer|min:0']);
     $result = $study->submit($request->user(), $lesson, $data['answers']);
