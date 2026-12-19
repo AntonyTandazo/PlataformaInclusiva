@@ -49,13 +49,23 @@ class SignPracticeSeeder extends Seeder
                 continue;
             }
 
-            $lesson->exercises()->updateOrCreate(['position' => 1], [
+            $values = [
                 'xp_reward' => 5,
                 'type' => 'choice',
                 'prompt' => $activity['prompt'],
                 'payload' => json_encode(['options' => $activity['options'], 'correct' => $activity['correct']]),
                 'hint' => $activity['hint'],
-            ]);
+            ];
+            if (! $exercise) {
+                $lesson->exercises()->firstOrCreate(['position' => 1], $values);
+
+                continue;
+            }
+
+            // Compare the stored JSON in the same MySQL statement that replaces it.
+            $lesson->exercises()->whereKey($exercise->id)->where('position', 1)
+                ->whereRaw('payload = CAST(? AS JSON)', [$exercise->payload])
+                ->update($values);
         }
     }
 }

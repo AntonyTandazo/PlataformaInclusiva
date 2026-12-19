@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Course;
+use App\Models\Exercise;
 use App\Models\MediaAsset;
 use App\Models\User;
 use Database\Seeders\CourseSeeder;
@@ -104,5 +105,29 @@ class StudyTest extends TestCase
         }
         $this->assertDatabaseCount('xp_events', 3);
         $this->assertDatabaseHas('user_stats', ['user_id' => $user->id, 'total_xp' => 28]);
+    }
+
+    public function test_seeding_preserves_an_edit_published_after_the_legacy_read(): void
+    {
+        $this->seed(CourseSeeder::class);
+        $lesson = Course::where('slug', 'sign-language')->firstOrFail()->units()
+            ->where('position', 1)->firstOrFail()->lessons()->where('position', 1)->firstOrFail();
+        $original = $lesson->exercises()->firstOrFail();
+        $original->update(['payload' => json_encode(['choices' => ['A', 'B', 'C', 'D']])]);
+        $published = ['options' => ['E', 'F', 'A', 'B'], 'correct' => 3];
+        $saved = false;
+        Exercise::retrieved(function (Exercise $snapshot) use ($original, $published, &$saved) {
+            if (! $saved && $snapshot->is($original)) {
+                $saved = true;
+                $original->update(['prompt' => 'Pregunta del editor', 'payload' => json_encode($published)]);
+            }
+        });
+
+        $this->seed(SignPracticeSeeder::class);
+
+        $this->assertTrue($saved);
+        $this->assertSame('Pregunta del editor', $original->refresh()->prompt);
+        $this->assertEquals($published, json_decode($original->payload, true));
+        $this->assertSame(1, $lesson->exercises()->count());
     }
 }
