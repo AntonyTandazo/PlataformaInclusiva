@@ -1,6 +1,9 @@
 @extends('campus')
 @section('title','Inicio')
 @section('body')
+@if(session('status'))
+    <p class="note" role="status" tabindex="-1" autofocus>{{ session('status') }}</p>
+@endif
 <section class="hero row"><div><small>Aprendizaje inclusivo</small>
 <h1>Más formas de comunicarnos</h1><p>Explora, practica y avanza a tu ritmo.</p></div>
 <svg aria-hidden="true" width="210" viewBox="0 0 210 170"><rect width="142" height="142" x="34" y="14" fill="#ffcc8d" rx="38" transform="rotate(12 105 85)"/>

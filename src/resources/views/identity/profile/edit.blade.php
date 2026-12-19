@@ -6,13 +6,13 @@
     <title>{{ __('profile.title') }} - {{ config('app.name', 'Conecta') }}</title>
     <style>
         :root {
-            --text: #1b1b18;
+            --text: #222a49;
             --muted: #4f4f49;
-            --background: #fdfdfc;
+            --background: #f3f4fb;
             --surface: #ffffff;
             --border: #6b6b64;
-            --accent: #0b5cad;
-            --accent-dark: #084a8a;
+            --accent: #4148a5;
+            --accent-dark: #30367f;
             --error: #a3001b;
             --success: #1f6b2b;
         }
@@ -163,6 +163,24 @@
             border: 1px solid var(--success);
             border-radius: 0.25rem;
         }
+        fieldset { min-width: 0; border-radius: 1rem; border-color: #b6bdd9; }
+        main { overflow-wrap: anywhere; }
+        a { color: var(--accent); font-weight: 650; }
+        .examples { display: grid; gap: .6rem; padding: 0; list-style: none; }
+        .examples li { display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:center;
+            padding:.75rem; border-radius:.7rem; border:2px solid #d8dcef; }
+        .examples strong { min-width: 7rem; }
+        .examples [aria-current=true] { background:#ecedff; border-color:var(--accent); }
+        .examples [aria-current=false] em { display:none; }
+        .examples em { margin-left:auto; font-weight:650; font-style:normal; color:var(--accent); }
+        .examples li { font-size: medium; }
+        .examples strong, .examples em { font-size:1rem; }
+        .examples span { line-height:1.5; }
+        .save-options { display:flex; gap:1rem; flex-wrap:wrap; }
+        .save-options button { flex:1 1 12rem; width:auto; border-radius:.75rem; }
+        .save-options .secondary { color:var(--accent); border:2px solid currentColor; background:white; }
+        .status a { display:inline-block; margin:.5rem 0 0; }
+        .status:focus { outline:3px solid var(--success); outline-offset:3px; }
     </style>
 @include('preferences')
 </head>
@@ -174,12 +192,16 @@
         <p class="intro">{{ __('profile.intro') }}</p>
 
         @if (session('status'))
-            <div class="status" role="status">
-                {{ session('status') }}
+            <div class="status" role="status" tabindex="-1" autofocus>
+                <strong>{{ session('status') }}</strong><br>
+                <a href="{{ route('home') }}">{{ __('profile.actions.courses') }} →</a>
             </div>
+        @else
+            <p><a href="{{ route('home') }}">{{ __('profile.actions.courses') }} →</a></p>
         @endif
 
-        <p><a href="/">Volver a mis cursos</a></p><form action="{{ route('profile.update') }}" method="POST">
+        @include('identity.partials.error-summary')
+        <form action="{{ route('profile.update') }}" method="POST">
             @csrf
             @method('PUT')
 
@@ -245,6 +267,23 @@
                         @endforeach
                     </select>
                     <p id="font_size-help" class="help">{{ __('profile.fields.font_size_help') }}</p>
+                    <ul class="examples" aria-label="{{ __('profile.sample_label') }}">
+                        @foreach (__('profile.font_size_options') as $value => $label)
+                            <li data-size="{{ $value }}" aria-current="{{ $selectedFontSize === $value ? 'true' : 'false' }}">
+                                <strong>{{ $label }}</strong>
+                                <span style="font-size:{{ ['normal'=>'medium','large'=>'1.2em','extra_large'=>'1.45em'][$value] }}">{{ __('profile.sample') }}</span>
+                                <em>{{ __('profile.selected') }} ✓</em>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <script>
+                        const sizeSelect = document.getElementById('font_size');
+                        sizeSelect.addEventListener('change', () => {
+                            document.querySelectorAll('[data-size]').forEach(item => {
+                                item.setAttribute('aria-current', String(item.dataset.size === sizeSelect.value));
+                            });
+                        });
+                    </script>
                     @error('accessibility_preferences.font_size')
                         <p id="font_size-error" class="error" role="alert">{{ $message }}</p>
                     @enderror
@@ -271,7 +310,10 @@
                 </div>
             </fieldset>
 
-            <button type="submit">{{ __('profile.actions.save') }}</button>
+            <div class="save-options">
+                <button type="submit" class="secondary">{{ __('profile.actions.save') }}</button>
+                <button type="submit" name="continue_to_courses" value="1">{{ __('profile.actions.continue') }}</button>
+            </div>
         </form>
     </main>
 </body>

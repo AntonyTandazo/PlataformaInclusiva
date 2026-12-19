@@ -33,6 +33,19 @@ class ProfileSettingsTest extends TestCase
         $response->assertSee(__('profile.fields.reduce_motion'));
     }
 
+    public function test_profile_examples_and_save_destinations(): void
+    {
+        $user = User::factory()->create();
+        $data = ['accessibility_preferences' => ['font_size' => 'extra_large']];
+        $this->actingAs($user)->put(route('profile.update'), $data)->assertRedirect(route('profile.edit'));
+        $this->get(route('profile.edit'))->assertOk()
+            ->assertSee('data-size="normal"', false)->assertSee('data-size="large"', false)
+            ->assertSee('data-size="extra_large" aria-current="true"', false)
+            ->assertSee(__('profile.messages.saved'))->assertSee(__('profile.actions.continue'));
+        $this->put(route('profile.update'), $data + ['continue_to_courses' => '1'])->assertRedirect(route('home'));
+        $this->get(route('home'))->assertOk()->assertSee(__('profile.messages.saved'))->assertSee('font-size:145%', false);
+    }
+
     public function test_profile_form_shows_saved_values(): void
     {
         $user = User::factory()->create();
