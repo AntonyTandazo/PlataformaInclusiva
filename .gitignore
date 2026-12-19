@@ -38,3 +38,5 @@ bootstrap/cache/.gitignore
 AGENTS.md
 
 /demo.env
+
+/brevo.env
