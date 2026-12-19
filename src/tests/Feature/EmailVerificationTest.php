@@ -8,6 +8,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
+use Symfony\Component\Mailer\Exception\TransportException;
 use Tests\TestCase;
 
 class EmailVerificationTest extends TestCase
@@ -19,6 +20,30 @@ class EmailVerificationTest extends TestCase
         parent::setUp();
 
         $this->withoutMiddleware(PreventRequestForgery::class);
+    }
+
+    public function test_local_inbox_is_only_offered_in_local_environment(): void
+    {
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'mailpit']);
+        $user = User::factory()->unverified()->create();
+        $this->actingAs($user)->get(route('verification.notice'))->assertDontSee('localhost:8025');
+        $this->app['env'] = 'local';
+        $this->get(route('verification.notice'))->assertSee('localhost:8025');
+        config(['mail.mailers.smtp.host' => 'other']);
+        $this->get(route('verification.notice'))->assertDontSee('localhost:8025');
+    }
+
+    public function test_smtp_failure_keeps_account_and_allows_resend(): void
+    {
+        Notification::shouldReceive('send')->twice()->andThrow(new TransportException('SMTP unavailable'));
+        $this->post(route('register.store'), [
+            'name' => 'Prueba', 'email' => 'registro@example.test',
+            'password' => 'password123', 'password_confirmation' => 'password123',
+        ])->assertRedirect(route('verification.notice'))->assertSessionHas('mail_failed', true);
+        $this->get(route('verification.notice'))->assertSee(__('auth.verification.failed'));
+        $this->post(route('verification.send'))->assertSessionHas('mail_failed', true);
+        $this->assertAuthenticated();
+        $this->assertDatabaseCount('users', 1);
     }
 
     public function test_verification_notice_can_be_rendered(): void
@@ -130,7 +155,7 @@ class EmailVerificationTest extends TestCase
             'email' => 'ana@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-        ])->assertRedirect(route('profile.edit'));
+        ])->assertRedirect(route('verification.notice'));
 
         $user = User::where('email', 'ana@example.com')->firstOrFail();
 

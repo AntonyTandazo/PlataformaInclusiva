@@ -42,7 +42,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
     Route::get('/registro', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('/registro', [RegisteredUserController::class, 'store'])->name('register.store');
+    Route::post('/registro', [RegisteredUserController::class, 'store'])->middleware('throttle:6,1')->name('register.store');
 
     Route::get('/recuperar-contrasena', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');

@@ -34,10 +34,19 @@ return [
         'success' => 'Tu cuenta se creó correctamente.',
     ],
 
+    'local_mail' => [
+        'register' => 'Estás en la versión local. Puedes usar una dirección de prueba, por ejemplo estudiante@example.test. No necesitas crear un correo real.',
+        'help' => 'En esta versión los mensajes se guardan en Mailpit, en este equipo. Abre el buzón en otra pestaña y busca el mensaje dirigido a tu cuenta.',
+        'open' => 'Abrir buzón local (nueva pestaña)',
+        'verify' => 'Pulsa «Verificar correo electrónico» en el mensaje y mantén abierta tu sesión en este navegador.',
+    ],
+    'mail_error' => 'No pudimos enviar el mensaje. Inténtalo de nuevo en unos minutos.',
     'verification' => [
+        'failed' => 'Tu cuenta está creada, pero no pudimos enviar el enlace. Usa «Reenviar correo de verificación» para volver a intentarlo.',
+        'address' => 'Correo de tu cuenta: :email',
         'title' => 'Verifica tu correo electrónico',
         'heading' => 'Verifica tu correo electrónico',
-        'intro' => 'Te enviamos un enlace de verificación a :email. Ábrelo para activar tu cuenta.',
+        'intro' => 'Busca el enlace de verificación de :email y ábrelo para activar tu cuenta.',
         'resend' => 'Reenviar correo de verificación',
         'sent' => 'Te enviamos un nuevo enlace de verificación.',
         'verified' => 'Tu correo electrónico se verificó correctamente.',

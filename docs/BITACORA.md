@@ -28,3 +28,17 @@ La suite pasó con 101 pruebas y 355 aserciones en 54,88 s. Se comprobó en el n
 Las tres lecciones de LSEC carecen de grabaciones validadas. Las seis de Braille y comunicación cuentan con respuestas configuradas. El editor modifica el primer bloque y el primer ejercicio de selección. El emparejamiento se mantiene protegido. Los usuarios existentes conservan su elección de ranking. Las estadísticas nuevas se crean con visibilidad desactivada.
 
 Pendientes de validación manual: NVDA, teclado y contraste en todas las vistas, subtítulos para videos con audio, pruebas pedagógicas con la comunidad, despliegue HTTPS y restauración de copia. No se certifica WCAG AA. La hoja interactiva cubre las 27 letras del alfabeto español y espacios en minúsculas. Quedan pendientes las tildes, números y signos. No hay inscripción formal ni informe de respuestas individuales.
+
+## Registro y correo en Docker
+
+La suite general pasó con 104 pruebas y 374 aserciones. Pint aprobó los 11 archivos PHP revisados. La prueba de integración independiente pasó con otras 10 aserciones.
+
+Para comprobar SMTP local ejecutar desde la raíz del proyecto con los servicios de Docker activos y la base de pruebas aislada.
+
+~~~sh
+docker compose exec app php artisan test tests/Integration/MailpitTest.php
+~~~
+
+El caso registra una cuenta temporal en conecta_test, recibe el mensaje en Mailpit, verifica el enlace firmado, accede al perfil y retira el mensaje de prueba. La suite general cubre fallos simulados de transporte al registrar, reenviar y recuperar la contraseña.
+
+En desarrollo, abrir http://localhost:8025 en el mismo navegador de la cuenta. Si el enlace caducó, entrar en http://localhost:8080/verificar-correo y solicitar un reenvío. El buzón local es compartido y debe seguir limitado al equipo de desarrollo. Para la publicación, configurar SMTP externo y comprobar la entrega en un destinatario autorizado.

@@ -40,7 +40,7 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'password123',
         ]);
 
-        $response->assertRedirect(route('profile.edit'));
+        $response->assertRedirect(route('verification.notice'));
         $response->assertSessionHas('status', __('auth.register.success'));
 
         $this->assertAuthenticated();

@@ -10,6 +10,8 @@
         <div class="status" role="status">{{ session('status') }}</div>
     @endif
 
+    @include('identity.partials.local-mail')
+
     @include('identity.partials.error-summary')
 
     <form action="{{ route('password.email') }}" method="POST">
