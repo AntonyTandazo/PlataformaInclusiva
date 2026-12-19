@@ -7,7 +7,7 @@
 3. Responde 3 para ver el mensaje de reintento y después 6 para completar la primera lección. Comprueba la medalla, la barra de avance y los XP. Repite la respuesta correcta y verifica que el repaso conserva el saldo.
 4. Sigue a la primera serie del alfabeto. El botón busca la siguiente lección pendiente por orden de unidad y posición. Si empezaste por el final, retoma la primera pendiente. Tras completar todo el curso ofrece otros cursos.
 5. Abre Logros. Las insignias muestran el objetivo y el avance. Tras tres lecciones distintas aparece «Paso a paso». En Ranking puedes elegir un apodo y activar o retirar tu participación. Comprueba la clasificación al recargar.
-6. En Mascota observa a Conectín, el lobezno dormido. Cada lección nueva alimenta a la mascota y aumenta su felicidad hasta 100. Alimentarla manualmente no otorga XP. Las etapas siguientes requieren 50, 150 y 300 XP.
+6. En Mascota observa a Conectín, el lobezno dormido. Cada lección nueva alimenta a la mascota y aumenta su felicidad hasta 100. Alimentarla manualmente no otorga XP. Conectín despierta a los 50 XP, llega a joven con 70 y a adulto con 91. Al entrar en Mascota se comprueba la experiencia acumulada sin reducir la etapa ni aumentar la felicidad. El catálogo aporta 35 XP de Braille, 28 de señas y 28 de comunicación. Cada 20 XP se sube un nivel, desde el nivel 1. La siguiente recompensa recalcula el nivel con el saldo completo. Los repasos conservan el saldo. Para actualizar los umbrales en instalaciones existentes, ejecuta `docker compose exec -T app php artisan db:seed --class=PetSpeciesSeeder` y reinicia el trabajador de la cola.
 
 ## Cómo se acredita el avance
 

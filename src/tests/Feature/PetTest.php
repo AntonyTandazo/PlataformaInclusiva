@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\Lesson;
 use App\Models\User;
 use App\Modules\Gamification\Actions\EvolvePetAction;
 use App\Modules\Gamification\Actions\FeedPetAction;
 use App\Modules\Gamification\Models\UserStat;
+use Database\Seeders\CourseSeeder;
 use Database\Seeders\PetSpeciesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -33,7 +35,7 @@ class PetTest extends TestCase
 
         UserStat::create([
             'user_id' => $user->id,
-            'total_xp' => 200, // Reaches stage 3 threshold (150 XP)
+            'total_xp' => 70,
             'level' => 3,
             'current_streak' => 1,
             'best_streak' => 1,
@@ -75,5 +77,23 @@ class PetTest extends TestCase
 
         $response->assertStatus(200)->assertSee('Lobo Conecta')->assertSee('Lobezno dormido')->assertDontSee('Zorro');
         $response->assertViewIs('gamification.pet');
+    }
+
+    public function test_catalog_rewards_reach_the_last_two_wolf_stages(): void
+    {
+        $this->seed([PetSpeciesSeeder::class, CourseSeeder::class]);
+        $user = User::factory()->create();
+        $this->actingAs($user);
+        $total = (int) Lesson::sum('xp_reward');
+        $this->assertSame(91, $total);
+        $stats = UserStat::create(['user_id' => $user->id, 'total_xp' => 69,
+            'level' => 1, 'current_streak' => 1, 'best_streak' => 1]);
+
+        foreach ([69 => 2, 70 => 3, 90 => 3, $total => 4] as $xp => $stage) {
+            $stats->update(['total_xp' => $xp]);
+            $this->get('/mascota')->assertOk()->assertSee($xp.' XP');
+            $this->assertDatabaseHas('user_pets', ['user_id' => $user->id, 'stage' => $stage]);
+        }
+        $this->get('/mascota')->assertSee('¡Alcanzaste la última etapa!');
     }
 }

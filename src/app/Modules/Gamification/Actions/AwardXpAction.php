@@ -57,8 +57,8 @@ class AwardXpAction
 
             $stats->total_xp += $amount;
             $stats->coins += (int) ($amount / 5); // 1 coin per 5 XP
-            // Simple level formula: every 100 XP is a level
-            $stats->level = max(1, (int) floor($stats->total_xp / 100) + 1);
+            // Four level gains fit within the nine introductory lessons.
+            $stats->level = max(1, (int) floor($stats->total_xp / 20) + 1);
             $stats->save();
 
             return $stats;

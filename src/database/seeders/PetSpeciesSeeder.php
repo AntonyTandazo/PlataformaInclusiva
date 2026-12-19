@@ -12,8 +12,8 @@ class PetSpeciesSeeder extends Seeder
         $stages = [
             ['stage' => 1, 'name' => 'Lobezno dormido', 'xp_required' => 0],
             ['stage' => 2, 'name' => 'Lobezno curioso', 'xp_required' => 50],
-            ['stage' => 3, 'name' => 'Joven', 'xp_required' => 150],
-            ['stage' => 4, 'name' => 'Adulto', 'xp_required' => 300],
+            ['stage' => 3, 'name' => 'Joven', 'xp_required' => 70],
+            ['stage' => 4, 'name' => 'Adulto', 'xp_required' => 91],
         ];
 
         PetSpecies::updateOrCreate(
