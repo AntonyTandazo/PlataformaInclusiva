@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\MediaAsset;
 use App\Models\User;
 use Database\Seeders\CourseSeeder;
+use Database\Seeders\SignPracticeSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -27,6 +28,8 @@ class StudyTest extends TestCase
         $this->post('/media', ['file' => UploadedFile::fake()->create('test.mp4', 10, 'video/mp4'), 'disk' => 'local', 'alt_text' => 'Ejemplo'])->assertRedirect();
         $id = MediaAsset::max('id');
         $this->post(route('practice', $lesson), ['video' => $id, 'credit' => 'Autor', 'license' => 'Permiso', 'validated' => 'on', 'body' => 'Descripción', 'options' => ['A', 'B', 'C', 'D'], 'correct' => 0, 'prompt' => '¿Qué letra?'])->assertSessionHasNoErrors();
+        $this->seed(SignPracticeSeeder::class);
+        $this->get(route('study', $lesson))->assertSee('¿Qué letra?');
         $url = route('video', $lesson->lessonContents->first());
         $this->get($url)->assertOk();
         $course->update(['is_published' => false]);
@@ -78,5 +81,28 @@ class StudyTest extends TestCase
         $this->assertDatabaseCount('exercise_attempts', 3);
         $this->assertDatabaseCount('xp_events', 1);
         $this->assertDatabaseHas('user_stats', ['user_id' => $user->id, 'total_xp' => $lesson->xp_reward]);
+    }
+
+    public function test_sign_lessons_allow_retry_completion_and_review_without_duplicate_xp(): void
+    {
+        $this->seed(CourseSeeder::class);
+        $user = User::factory()->create();
+        $this->actingAs($user);
+        $lessons = Course::where('slug', 'sign-language')->firstOrFail()->units()
+            ->orderBy('position')->get()->flatMap(fn ($unit) => $unit->lessons()->orderBy('position')->get());
+
+        $this->assertCount(3, $lessons);
+        $lessons[0]->exercises()->firstOrFail()->update(['payload' => json_encode(['choices' => ['A', 'B', 'C', 'D']])]);
+        $this->seed(SignPracticeSeeder::class);
+        foreach ([1, 2, 0] as $i => $answer) {
+            $url = route('study', $lessons[$i]);
+            $this->get($url)->assertOk()->assertSee('Comprobar respuestas')->assertSee('Ver pista');
+            $this->post($url, ['answers' => [($answer + 1) % 4]])->assertSessionHas('result', 'retry');
+            $this->post($url, ['answers' => [$answer]])->assertSessionHas('result', 'completed');
+            $this->get($url)->assertSee(($i + 1).' de 3 lecciones completadas');
+            $this->post($url, ['answers' => [$answer]])->assertSessionHas('result', 'review');
+        }
+        $this->assertDatabaseCount('xp_events', 3);
+        $this->assertDatabaseHas('user_stats', ['user_id' => $user->id, 'total_xp' => 28]);
     }
 }

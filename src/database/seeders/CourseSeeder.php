@@ -164,7 +164,7 @@ class CourseSeeder extends Seeder
             ['unit_id' => $signUnit->id, 'position' => 1],
             [
                 'title' => 'A - F',
-                'summary' => 'Señas dactilólicas para las letras A través de F',
+                'summary' => 'Dactilología de la A a la F',
                 'est_minutes' => 3,
                 'xp_reward' => 8,
             ]
@@ -195,24 +195,12 @@ class CourseSeeder extends Seeder
             ]
         );
 
-        // Exercise for Lesson 1
-        Exercise::updateOrCreate(
-            ['lesson_id' => $signLesson1->id, 'position' => 1],
-            [
-                'type' => 'sign_to_word',
-                'prompt' => '¿Cuál es la letra que se muestra en el video?',
-                'payload' => json_encode(['choices' => ['A', 'B', 'C', 'D']]),
-                'xp_reward' => 5,
-                'hint' => 'Presta atención al movimiento de los dedos en el video.',
-            ]
-        );
-
         // Lesson 2 for Sign Unit
         $signLesson2 = Lesson::updateOrCreate(
             ['unit_id' => $signUnit->id, 'position' => 2],
             [
                 'title' => 'G - Ñ',
-                'summary' => 'Señas dactilólicas para las letras G a Ñ',
+                'summary' => 'Dactilología de la G a la Ñ',
                 'est_minutes' => 3,
                 'xp_reward' => 8,
             ]
@@ -240,18 +228,6 @@ class CourseSeeder extends Seeder
                 'media_asset_id' => $media2->id,
                 'alt_text' => 'Video de la seña dactilológica para la letra Ñ',
                 'transcript' => 'Seña dactilológica para la letra Ñ',
-            ]
-        );
-
-        // Exercise for Lesson 2
-        Exercise::updateOrCreate(
-            ['lesson_id' => $signLesson2->id, 'position' => 1],
-            [
-                'type' => 'sign_to_word',
-                'prompt' => '¿Cuál es la letra mostrada?',
-                'payload' => json_encode(['choices' => ['E', 'F', 'G', 'Ñ']]),
-                'xp_reward' => 5,
-                'hint' => 'Observa la posición de las manos en el video.',
             ]
         );
 
@@ -297,17 +273,7 @@ class CourseSeeder extends Seeder
             ]
         );
 
-        // Exercise for Lesson 3
-        Exercise::updateOrCreate(
-            ['lesson_id' => $signLesson3->id, 'position' => 1],
-            [
-                'type' => 'choice',
-                'prompt' => '¿Qué seña corresponde al saludo?',
-                'payload' => json_encode(['options' => ['Saludo formal', 'Saludo informal', 'Despedida', 'Agradecimiento']]),
-                'xp_reward' => 5,
-                'hint' => 'Un saludo typical en señas implica mover las manos hacia adelante y atrás.',
-            ]
-        );
+        $this->callWith(SignPracticeSeeder::class, ['createMissing' => true]);
 
         // Course 3: Inclusive Communication
         $inclusiveCourse = Course::updateOrCreate(

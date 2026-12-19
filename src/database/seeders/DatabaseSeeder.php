@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             BadgeSeeder::class,
             PetSpeciesSeeder::class,
-            ...(Course::exists() ? [] : [CourseSeeder::class]),
+            Course::exists() ? SignPracticeSeeder::class : CourseSeeder::class,
         ]);
 
         if (! app()->environment('local', 'testing')) {
