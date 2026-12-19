@@ -4,7 +4,6 @@
 <a href="{{ route('courses.index') }}">← Todos los cursos</a>
 <h1>{{ $course->title }}</h1>
 <p>{{ $course->description }}</p>
-@guest <p class="note">Puedes ver todo el temario. Al elegir una lección, te pediremos que inicies sesión.</p> @endguest
 @forelse($course->units as $unit)
 <article>
     <small>Unidad {{ $loop->iteration }}</small>

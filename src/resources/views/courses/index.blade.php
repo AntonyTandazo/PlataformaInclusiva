@@ -2,7 +2,6 @@
 @section('title','Catálogo de cursos')
 @section('body')
 <h1>Explora los cursos</h1>
-<p>Consulta los temarios libremente. Para practicar y guardar tu avance, inicia sesión.</p>
 @if(session('success'))<p class="note" role="status">{{ session('success') }}</p>@endif
 <div class="grid">
 @forelse($courses as $course)

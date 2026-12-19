@@ -2,7 +2,15 @@
 @section('title',$lesson->title)
 @section('body')
 <a href="{{ route('courses.show',$lesson->unit->course->slug) }}">← {{ $lesson->unit->course->title }}</a>
-<h1>{{ $lesson->title }}</h1>
+@if($lesson->unit->course->slug === 'braille')
+    @php($firstLesson = $lesson->unit->position == 1 && $lesson->position == 1)
+    @include('braille-intro')
+@endif
+@if($firstLesson ?? false)
+    <h2>{{ $lesson->title }}</h2>
+@else
+    <h1>{{ $lesson->title }}</h1>
+@endif
 <small>{{ $lesson->est_minutes }} minutos · {{ $lesson->xp_reward }} XP</small>
 @if(session('result'))<p class="note" role="status">{{ ['completed'=>'¡Completaste la lección! Guardamos tu progreso.','retry'=>'Revisa tus respuestas y vuelve a intentarlo.','review'=>'Repaso correcto. Ya recibiste la recompensa.'][session('result')] }} <a href="/">Mi avance</a></p>@endif
 @foreach($lesson->lessonContents->sortBy('position') as $block)

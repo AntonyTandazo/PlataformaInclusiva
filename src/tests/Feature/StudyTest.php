@@ -44,7 +44,11 @@ class StudyTest extends TestCase
         $this->get(route('login'))->assertSee('Volverás a la lección');
         $user = User::factory()->create();
         $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])->assertRedirect($url);
-        $this->get($url)->assertOk()->assertSee('Comprobar respuestas');
+        $this->get($url)->assertOk()
+            ->assertSee('Te damos la bienvenida al curso de Braille')
+            ->assertSee('/materiales/Conecta-Braille-A4.pdf', false)
+            ->assertSee('Comprobar respuestas');
+        $this->assertFileExists(public_path('materiales/Conecta-Braille-A4.pdf'));
     }
 
     public function test_student_cannot_manage_or_open_drafts(): void
