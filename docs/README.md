@@ -2,6 +2,10 @@
 
 La aplicación se ejecuta desde la raíz del repositorio. La única fuente activa es src/. Para presentar la versión actual comienza por la [bitácora](BITACORA.md), el [procedimiento ante fallos](TOLERANCIA.md) y la [guía de instalación](DESPLIEGUE.md).
 
+## Entrega actual
+
+[Guion de presentación, recompensas, diagrama y fuentes de videos](APRENDIZAJE.md)
+
 ## Material del equipo
 
 - [Primer parcial](deliverable/Conecta_Documentacion_PrimerParcial.pdf) y [editable](deliverable/Conecta_Documentacion_PrimerParcial.docx)

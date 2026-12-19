@@ -42,3 +42,18 @@ docker compose exec app php artisan test tests/Integration/MailpitTest.php
 El caso registra una cuenta temporal en conecta_test, recibe el mensaje en Mailpit, verifica el enlace firmado, accede al perfil y retira el mensaje de prueba. La suite general cubre fallos simulados de transporte al registrar, reenviar y recuperar la contraseña.
 
 En desarrollo, abrir http://localhost:8025 en el mismo navegador de la cuenta. Si el enlace caducó, entrar en http://localhost:8080/verificar-correo y solicitar un reenvío. El buzón local es compartido y debe seguir limitado al equipo de desarrollo. Para la publicación, configurar SMTP externo y comprobar la entrega en un destinatario autorizado.
+
+## Entrega de aprendizaje y gamificación
+
+En la rama feature/conecta-aprendizaje se retiró la preparación de Brevo y se conservó Mailpit. La migración de videos se aplicó en MySQL local. La suite completa pasó con 109 pruebas y 452 aserciones en 43,51 s. Pint aprobó los 12 archivos PHP de esta entrega. Los seis servicios locales estaban activos al cierre.
+
+| Caso | Resultado observado |
+|---|---|
+| Completar tres lecciones, cruzar de unidad y repasar | Progreso y navegación correctos, tres eventos XP y dos insignias sin duplicación |
+| Cola simulada sin procesar | Estado pendiente, consulta de XP aislada por usuario y confirmación tras registrar el evento |
+| Edición de recursos | Se rechazó un dominio ajeno y se verificaron sustitución, ocultación y restauración del recurso |
+| Participación en ranking | XP visibles en la semana actual y exclusión al retirar el consentimiento |
+| Comprobación HTTP | Ranking y logros respondieron 200. Se corrigió un error de compilación de Blade en logros. Mascota y lecciones pidieron sesión. |
+| YouTube | Ocho respuestas oEmbed correctas para nueve lecciones. Reproducción manual y subtítulos pendientes. |
+
+Consulta el [guion actualizado](APRENDIZAJE.md) para repetir la demostración. La suite prueba respuestas del servidor. Queda pendiente comprobar en navegador la animación, la actualización automática de XP y las nuevas vistas con lectores de pantalla.

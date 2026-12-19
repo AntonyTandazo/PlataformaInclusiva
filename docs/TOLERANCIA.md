@@ -12,7 +12,7 @@ La demostración usa un solo servidor. Los reintentos ayudan ante interrupciones
 | Falla el almacenamiento remoto | Se intenta el disco local | Revisar el registro y respaldar el archivo local. Para prácticas usar carga local de MP4 o WebM. |
 | Ambos discos fallan | Se vuelve al formulario sin crear el registro | Comprobar espacio, permisos y conectividad. Repetir con el archivo original y verificar su reproducción. |
 | Video ausente | Un curso despublicado o archivo inexistente devuelve 404 | Despublicar contenido afectado, restaurar el archivo o asociar uno revisado. Probar como visitante. |
-| Ranking desactualizado | Se programa cada 15 minutos | Revisar scheduler y regenerar la clasificación. Verificar exclusión voluntaria. |
+| Ranking desactualizado | La página consulta los XP semanales al abrirse | Recargar y comprobar participación, semana y cola de XP. El scheduler actualiza las instantáneas cada 15 minutos. |
 | Correo no llega | Mailpit captura mensajes en desarrollo | Revisar el puerto 8025 local. En producción revisar SMTP, remitente, DNS y URL pública. |
 | Error 502 | El proceso PHP puede seguir arrancando | Revisar salud y logs. Si cambia la dirección interna de app, reiniciar el servidor web. |
 | Base no disponible | Sin confirmación no se acredita progreso parcial | Recuperar MySQL antes de reenviar. Nunca borrar volúmenes para corregir una conexión. |
