@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Lesson;
 use App\Models\User;
+use Database\Seeders\CourseSeeder;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -172,5 +174,44 @@ class EmailVerificationTest extends TestCase
         $this->assertSame('Verificar correo electrónico', $mail->actionText);
         $this->assertContains('Haz clic en el botón para verificar tu correo electrónico.', $mail->introLines);
         $this->assertContains('Si no creaste una cuenta, no tienes que hacer nada más.', $mail->outroLines);
+    }
+
+    public function test_registration_drops_another_accounts_pending_verification_link(): void
+    {
+        Notification::fake();
+        $other = User::factory()->unverified()->create();
+        $link = fn (User $user) => URL::temporarySignedRoute('verification.verify', now()->addHour(), [
+            'id' => $user->id, 'hash' => sha1($user->email),
+        ]);
+        $stale = $link($other);
+        $this->get($stale)->assertRedirect(route('login'))->assertSessionHas('url.intended', $stale);
+        $this->post(route('register.store'), [
+            'name' => 'Luna', 'email' => 'luna@example.test',
+            'password' => 'password123', 'password_confirmation' => 'password123',
+        ])->assertRedirect(route('verification.notice'));
+        $current = User::where('email', 'luna@example.test')->firstOrFail();
+        $this->get($link($current))->assertRedirect(route('profile.edit'))->assertSessionMissing('url.intended');
+        $this->get(route('profile.edit'))->assertOk();
+        $this->get($stale)->assertForbidden();
+        $this->assertFalse($other->fresh()->hasVerifiedEmail());
+        $this->assertTrue($current->fresh()->hasVerifiedEmail());
+    }
+
+    public function test_verifying_a_new_account_preserves_the_selected_lesson(): void
+    {
+        Notification::fake();
+        $this->seed(CourseSeeder::class);
+        $lesson = route('study', Lesson::firstOrFail());
+        $this->get($lesson)->assertRedirect(route('login'));
+        $this->post(route('register.store'), [
+            'name' => 'Luna', 'email' => 'lesson@example.test',
+            'password' => 'password123', 'password_confirmation' => 'password123',
+        ])->assertRedirect(route('verification.notice'));
+        $user = User::where('email', 'lesson@example.test')->firstOrFail();
+        $url = URL::temporarySignedRoute('verification.verify', now()->addHour(), [
+            'id' => $user->id, 'hash' => sha1($user->email),
+        ]);
+        $this->get($url)->assertRedirect($lesson);
+        $this->get($lesson)->assertOk();
     }
 }

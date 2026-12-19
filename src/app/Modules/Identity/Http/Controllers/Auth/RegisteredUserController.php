@@ -23,6 +23,12 @@ class RegisteredUserController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
+        // A link visited before this account existed belongs to another registration.
+        $destination = $request->session()->get('url.intended');
+        if (is_string($destination) && str_starts_with($destination, route('verification.notice').'/')) {
+            $request->session()->forget('url.intended');
+        }
+
         if (! $sent) {
             return redirect()->route('verification.notice')->with('mail_failed', true);
         }

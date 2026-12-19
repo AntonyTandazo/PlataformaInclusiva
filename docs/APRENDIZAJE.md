@@ -2,7 +2,7 @@
 
 ## Demostración en cinco minutos
 
-1. Abre [Conecta local](http://localhost:8080). Si creas una cuenta, activa el enlace en [Mailpit](http://localhost:8025) desde el mismo navegador. El entorno local no entrega a Gmail.
+1. Abre [Conecta local](http://localhost:8080). Si creas una cuenta, activa el enlace en [Mailpit](http://localhost:8025) desde el mismo navegador. El entorno local no entrega a Gmail. Si antes del registro abriste el enlace de otra cuenta, al confirmar tu correo llegarás a tu perfil. Si habías elegido una lección, volverás a ella. Un enlace ajeno sigue rechazándose con 403.
 2. Entra en Braille y prueba el laboratorio con «niñez». En la primera lección se ofrece la plantilla imprimible de 48 celdas. Elige «Cargar video» solo si quieres conectarte a YouTube.
 3. Responde 3 para ver el mensaje de reintento y después 6 para completar la primera lección. Comprueba la medalla, la barra de avance y los XP. Repite la respuesta correcta y verifica que el repaso conserva el saldo.
 4. Sigue a la primera serie del alfabeto. El botón busca la siguiente lección pendiente por orden de unidad y posición. Si empezaste por el final, retoma la primera pendiente. Tras completar todo el curso ofrece otros cursos.
