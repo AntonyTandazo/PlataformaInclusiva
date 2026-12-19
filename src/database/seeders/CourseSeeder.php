@@ -60,7 +60,7 @@ class CourseSeeder extends Seeder
             [
                 'type' => 'choice',
                 'prompt' => '¿Cuántos puntos tiene una celda Braille estándar?',
-                'payload' => json_encode(['options' => ['3', '6', '9', '12']]),
+                'payload' => json_encode(['correct' => 1, 'options' => ['3', '6', '9', '12']]),
                 'xp_reward' => 5,
                 'hint' => 'Recuerda que la celda Braille tiene 6 puntos dispuestos en 2 columnas de 3 cada una.',
             ]
@@ -82,7 +82,7 @@ class CourseSeeder extends Seeder
             ['lesson_id' => $brailleLesson2->id, 'position' => 1],
             [
                 'type' => 'text',
-                'body' => 'Las letras A hasta J en Braille usan combinaciones de los puntos 1 a 5. La A es punto 1 solo, la B es puntos 1 y 2, la C es puntos 1 y 4, y así sucesivamente hasta la J que es puntos 1, 2, 4 y 5.',
+                'body' => 'Las letras A hasta J en Braille usan combinaciones de los puntos 1 a 5. La A es punto 1 solo, la B es puntos 1 y 2, la C es puntos 1 y 4, y así sucesivamente hasta la J que es puntos 2, 4 y 5.',
                 'alt_text' => 'Tabla de letras A-J en Braille con sus puntos',
                 'media_asset_id' => null,
             ]
@@ -94,7 +94,7 @@ class CourseSeeder extends Seeder
             [
                 'type' => 'match',
                 'prompt' => 'Empareja la letra con su patrón de puntos',
-                'payload' => json_encode(['matches' => ['A' => '1', 'B' => '12', 'C' => '14', 'D' => '145', 'E' => '15', 'F' => '124', 'G' => '1245', 'H' => '125', 'I' => '245', 'J' => '1245']]),
+                'payload' => json_encode(['matches' => ['A' => '1', 'B' => '12', 'C' => '14', 'D' => '145', 'E' => '15', 'F' => '124', 'G' => '1245', 'H' => '125', 'I' => '24', 'J' => '245']]),
                 'xp_reward' => 5,
                 'hint' => 'Las letras A-J usan solo los puntos 1 a 5 en diferentes combinaciones.',
             ]
@@ -122,7 +122,7 @@ class CourseSeeder extends Seeder
             ['lesson_id' => $brailleLesson3->id, 'position' => 1],
             [
                 'type' => 'text',
-                'body' => 'En Braille español, los números se representan usando el signo numeral (puntos 1, 2, 3, 4, 5, 6) combinado con las letras A-J. El signo numeral indica que los caracteres siguientes son números. Por ejemplo, el número 1 es signo numeral + A, el 2 es signo numeral + B, etc.',
+                'body' => 'En Braille español, los números se representan usando el signo numeral (puntos 3, 4, 5 y 6) combinado con las letras A-J. El signo numeral indica que los caracteres siguientes son números. Por ejemplo, el número 1 es signo numeral + A, el 2 es signo numeral + B, etc.',
                 'alt_text' => 'Explicación de números en Braille con signo numeral',
                 'media_asset_id' => null,
             ]
@@ -134,7 +134,7 @@ class CourseSeeder extends Seeder
             [
                 'type' => 'choice',
                 'prompt' => '¿Cómo se representa el número 5 en Braille?',
-                'payload' => json_encode(['options' => ['signo numeral + E', 'puntos 1-5', 'puntos 1-2-3-4', 'solo punto 5']]),
+                'payload' => json_encode(['correct' => 0, 'options' => ['signo numeral + E', 'puntos 1-5', 'puntos 1-2-3-4', 'solo punto 5']]),
                 'xp_reward' => 5,
                 'hint' => 'Los números en Braille usan el signo numeral más las letras A-J.',
             ]
@@ -355,7 +355,7 @@ class CourseSeeder extends Seeder
             [
                 'type' => 'choice',
                 'prompt' => '¿Cuál es la práctica incorrecta al saludar a una persona ciega?',
-                'payload' => json_encode(['options' => ['Presentarte con tu nombre', 'Gritar al hablar', 'Ofrecer ayuda', 'Indicar cuando te vas']]),
+                'payload' => json_encode(['correct' => 1, 'options' => ['Presentarte con tu nombre', 'Gritar al hablar', 'Ofrecer ayuda', 'Indicar cuando te vas']]),
                 'xp_reward' => 5,
                 'hint' => 'Gritar no es necesario y puede resultar incómodo.',
             ]
@@ -389,7 +389,7 @@ class CourseSeeder extends Seeder
             [
                 'type' => 'choice',
                 'prompt' => '¿Cuál es la práctica incorrecta al hablar con una persona sorda?',
-                'payload' => json_encode(['options' => ['Hablar claramente', 'Tapar la boca', 'Usar gestos', 'Mantener contacto visual']]),
+                'payload' => json_encode(['correct' => 1, 'options' => ['Hablar claramente', 'Tapar la boca', 'Usar gestos', 'Mantener contacto visual']]),
                 'xp_reward' => 5,
                 'hint' => 'Tapar la boca impide leer los labios.',
             ]
@@ -429,7 +429,7 @@ class CourseSeeder extends Seeder
             [
                 'type' => 'choice',
                 'prompt' => '¿Cuál de estos es un principio de Lectura Fácil?',
-                'payload' => json_encode(['options' => ['Frases largas y complejas', 'Vocabulario técnico sin explicar', 'Oraciones cortas y claras', 'Jerga especializada']]),
+                'payload' => json_encode(['correct' => 2, 'options' => ['Frases largas y complejas', 'Vocabulario técnico sin explicar', 'Oraciones cortas y claras', 'Jerga especializada']]),
                 'xp_reward' => 5,
                 'hint' => 'La Lectura Fácil busca la máxima claridad posible.',
             ]

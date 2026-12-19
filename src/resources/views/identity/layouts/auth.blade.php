@@ -169,6 +169,7 @@
             outline-offset: 2px;
         }
     </style>
+@include('preferences')
 </head>
 <body>
     <a class="skip-link" href="#main-content">{{ __('auth.skip_to_content') }}</a>

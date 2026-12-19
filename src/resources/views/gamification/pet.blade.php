@@ -20,6 +20,7 @@
             animation: float 3s ease-in-out infinite;
         }
     </style>
+@include('preferences')
 </head>
 <body class="bg-light text-dark">
     <header class="bg-warning text-dark py-4 shadow-sm">

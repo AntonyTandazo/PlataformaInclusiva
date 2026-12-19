@@ -1,0 +1,92 @@
+name: conecta-demo
+x-runtime: &runtime
+  image: conecta:demo
+  restart: unless-stopped
+  environment: &env
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?Missing APP_KEY}
+    APP_URL: https://${DOMAIN:?Missing DOMAIN}
+    APP_LOCALE: es
+    SESSION_SECURE_COOKIE: "true"
+    SESSION_DRIVER: database
+    CACHE_STORE: database
+    QUEUE_CONNECTION: database
+    DB_CONNECTION: mysql
+    DB_HOST: db
+    DB_DATABASE: conecta
+    DB_USERNAME: conecta
+    DB_PASSWORD: ${DB_PASSWORD:?Missing DB_PASSWORD}
+    MAIL_MAILER: smtp
+    MAIL_HOST: ${MAIL_HOST:?Missing MAIL_HOST}
+    MAIL_PORT: ${MAIL_PORT:-587}
+    MAIL_USERNAME: ${MAIL_USERNAME:?Missing MAIL_USERNAME}
+    MAIL_PASSWORD: ${MAIL_PASSWORD:?Missing MAIL_PASSWORD}
+    MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?Missing sender}
+    MAIL_FROM_NAME: Conecta
+  volumes:
+    - ./src:/var/www/html
+    - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+  depends_on:
+    app:
+      condition: service_healthy
+services:
+  db:
+    image: mysql:9.7
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: conecta
+      MYSQL_USER: conecta
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Missing DB_ROOT_PASSWORD}
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","127.0.0.1"]
+      interval: 10s
+      retries: 20
+  app:
+    <<: *runtime
+    build: ./docker/php
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+        php artisan migrate --force
+        chown -R www-data:www-data storage bootstrap/cache
+        touch /tmp/ready
+        exec php-fpm
+    healthcheck:
+      test: ["CMD","test","-f","/tmp/ready"]
+      interval: 5s
+      retries: 60
+  queue:
+    <<: *runtime
+    user: www-data
+    command: php artisan queue:work --timeout=60 --tries=4
+  scheduler:
+    <<: *runtime
+    user: www-data
+    command: php artisan schedule:work
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./src/public:/var/www/html/public:ro
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    ports:
+      - "80:80"
+      - "443:443"
+volumes:
+  mysql:
+  certificates:

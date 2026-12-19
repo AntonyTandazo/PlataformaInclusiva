@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ranking Semanal - Conecta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl3j1Q4v9v4q6M3A0K2z1v7k6J8l9m5n3p2q1r0s9t8u7v6w5x4y3z2A1B0C9D" crossorigin="anonymous">
+@include('preferences')
 </head>
 <body class="bg-light text-dark">
     <header class="bg-primary text-white py-4 shadow-sm">
@@ -32,7 +33,7 @@
                             <input type="text" class="form-control" id="display_name" name="display_name" value="{{ $userStat?->display_name }}" maxlength="50">
                         </div>
                         <div class="form-check mb-3">
-                            <input class="form-check-input" type="checkbox" value="1" id="show_in_ranking" name="show_in_ranking" {{ $userStat?->show_in_ranking ?? true ? 'checked' : '' }}>
+                            <input type="hidden" name="show_in_ranking" value="0"><input class="form-check-input" type="checkbox" value="1" id="show_in_ranking" name="show_in_ranking" {{ $userStat?->show_in_ranking ?? false ? 'checked' : '' }}>
                             <label class="form-check-label" for="show_in_ranking">
                                 Mostrar mi puntaje en el ranking público
                             </label>

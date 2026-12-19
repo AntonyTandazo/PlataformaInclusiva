@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $course->title }} - Conecta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+@include('preferences')
 </head>
 <body class="bg-light text-dark">
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('courses.index') }}">Conecta</a>
+        <a class="navbar-brand" href="/">Conecta</a>
         <div class="navbar-nav ms-auto">
             <a class="nav-link text-white" href="{{ route('courses.index') }}">Catálogo</a>
             <a class="nav-link text-white" href="{{ route('leaderboard.index') }}">Ranking</a>
@@ -79,7 +80,7 @@
                                 <ol class="list-group list-group-numbered">
                                     @foreach ($unit->lessons as $lesson)
                                         <li class="list-group-item">
-                                            <h4 class="h6 mb-1">{{ $lesson->title }}</h4>
+                                            <h4 class="h6 mb-1"><a href="{{ route('study',$lesson) }}">{{ $lesson->title }}</a></h4>
                                             <p class="mb-2 text-body-secondary">{{ $lesson->summary }}</p>
                                             <p class="mb-0 small text-body-secondary">
                                                 <span class="me-3">{{ $lesson->est_minutes }} min</span>

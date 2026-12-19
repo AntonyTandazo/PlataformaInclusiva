@@ -1,0 +1,26 @@
+# Conecta · Registro de entrega
+
+## Resultados observados en Docker local
+
+| Corte | Resultado | Alcance |
+|---|---|---|
+| Permisos y aporte S6 | 97 pruebas, 325 aserciones | Control de acceso, reintentos, respaldo de medios y transacciones |
+| Aprendizaje | 99 pruebas, 340 aserciones | Intento fallido, primer acierto, repaso, progreso y recompensa única |
+| Editor y video | 100 pruebas, 346 aserciones en 43,37 s | Editor publica un archivo simulado y el curso despublicado deja de servirlo |
+
+Se ejecutó docker compose exec -T app php artisan test --no-ansi con MySQL conecta_test. Pint corrigió estilo de los archivos PHP modificados. Se aplicó la migración de progreso en desarrollo. Se comprobaron 16 respuestas HTTP 200 en el corte de aprendizaje, incluida la portada, el catálogo, Braille, ranking, logros, acceso, registro y nueve lecciones. La portada volvió a responder 200 tras recrear los servicios. La configuración de compose.demo.yaml pasó config --quiet con valores ficticios. Falta verificar un despliegue real.
+
+## Guion para el docente
+
+1. Abrir la portada y pulsar los puntos 1 y 2. Comprobar que se lee B. Escribir abeja en la práctica A–J.
+2. Registrar una cuenta y verificar el mensaje. En desarrollo usar Mailpit. Volver a mis cursos desde el perfil.
+3. Abrir Braille y responder primero 3 y luego 6 en la primera lección. Comprobar que solo avanza tras el acierto.
+4. Volver al inicio, comprobar el avance y repetir la lección. Mostrar el mensaje de repaso. Continuar al emparejamiento A–J.
+5. Activar el alto contraste y el tamaño grande. Revisar el foco con Tab, activar controles con el teclado y examinar la vista móvil.
+6. Con una cuenta editora entrar en Editar cursos, Prácticas y una lección de señas. Subir primero un video local autorizado y regresar al editor. Añadir descripción, crédito, licencia, pregunta y cuatro opciones. Confirmar revisión y guardar. El cambio será público si el curso está publicado.
+
+## Límites y siguiente entrega
+
+Las tres lecciones de LSEC carecen de grabaciones validadas. Las seis de Braille y comunicación cuentan con respuestas configuradas. El editor modifica el primer bloque y el primer ejercicio de selección. El emparejamiento se mantiene protegido. Los usuarios existentes conservan su elección de ranking. Las estadísticas nuevas se crean con visibilidad desactivada.
+
+Pendientes de validación manual: NVDA, teclado y contraste en todas las vistas, subtítulos para videos con audio, pruebas pedagógicas con la comunidad, despliegue HTTPS y restauración de copia. No se certifica WCAG AA. La práctica interactiva cubre A–J y espacios. Falta ampliar el alfabeto y los signos del español. No hay inscripción formal ni informe de respuestas individuales.

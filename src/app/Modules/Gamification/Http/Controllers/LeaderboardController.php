@@ -15,6 +15,7 @@ class LeaderboardController extends Controller
         $weekStart = Carbon::now()->startOfWeek()->toDateString();
 
         $rankings = LeaderboardSnapshot::with(['user.stats'])
+            ->whereHas('user.stats', fn ($query) => $query->where('show_in_ranking', true))
             ->where('week_start', $weekStart)
             ->orderBy('rank')
             ->get();

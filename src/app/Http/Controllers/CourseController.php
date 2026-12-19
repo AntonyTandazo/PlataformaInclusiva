@@ -34,6 +34,7 @@ class CourseController extends Controller
      */
     public function show(Course $course)
     {
+        abort_unless($course->is_published, 404);
         $course->load([
             'units' => fn ($query) => $query->orderBy('position'),
             'units.lessons' => fn ($query) => $query->orderBy('position'),

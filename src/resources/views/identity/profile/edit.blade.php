@@ -164,6 +164,7 @@
             border-radius: 0.25rem;
         }
     </style>
+@include('preferences')
 </head>
 <body>
     <a class="skip-link" href="#main-content">{{ __('auth.skip_to_content') }}</a>
@@ -178,7 +179,7 @@
             </div>
         @endif
 
-        <form action="{{ route('profile.update') }}" method="POST">
+        <p><a href="/">Volver a mis cursos</a></p><form action="{{ route('profile.update') }}" method="POST">
             @csrf
             @method('PUT')
 

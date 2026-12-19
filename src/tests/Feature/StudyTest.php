@@ -1,0 +1,64 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Course;
+use App\Models\MediaAsset;
+use App\Models\User;
+use Database\Seeders\CourseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class StudyTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_editor_can_publish_video_and_hide_it_with_course(): void
+    {
+        Storage::fake('local');
+        $this->seed(CourseSeeder::class);
+        $this->actingAs(User::factory()->create(['role' => 'editor']));
+        $course = Course::where('slug', 'sign-language')->firstOrFail();
+        $lesson = $course->units->first()->lessons->first();
+        $this->get('/admin/courses')->assertOk();
+        $this->get(route('practice', $lesson))->assertOk();
+        $this->post('/media', ['file' => UploadedFile::fake()->create('test.mp4', 10, 'video/mp4'), 'disk' => 'local', 'alt_text' => 'Ejemplo'])->assertRedirect();
+        $id = MediaAsset::max('id');
+        $this->post(route('practice', $lesson), ['video' => $id, 'credit' => 'Autor', 'license' => 'Permiso', 'validated' => 'on', 'body' => 'Descripción', 'options' => ['A', 'B', 'C', 'D'], 'correct' => 0, 'prompt' => '¿Qué letra?'])->assertSessionHasNoErrors();
+        $url = route('video', $lesson->lessonContents->first());
+        $this->get($url)->assertOk();
+        $course->update(['is_published' => false]);
+        $this->get($url)->assertNotFound();
+    }
+
+    public function test_student_cannot_manage_or_open_drafts(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $course = Course::factory()->create(['is_published' => false]);
+        $this->get('/admin/courses')->assertForbidden();
+        $this->post('/media')->assertForbidden();
+        $this->delete('/admin/courses/'.$course->id)->assertForbidden();
+        $this->get('/courses/'.$course->slug)->assertNotFound();
+    }
+
+    public function test_student_can_retry_and_only_earn_once(): void
+    {
+        $this->seed(CourseSeeder::class);
+        $user = User::factory()->create();
+        $this->actingAs($user);
+        $lesson = Course::where('slug', 'braille')->firstOrFail()->units()->orderBy('position')->first()->lessons()->orderBy('position')->first();
+        $url = route('study', $lesson);
+        $this->get('/')->assertOk();
+        $this->get($url)->assertOk()->assertSee('Practica');
+        $this->post($url, ['answers' => [0]])->assertSessionHas('result', 'retry');
+        $this->assertDatabaseCount('lesson_progress', 0);
+        $this->post($url, ['answers' => [1]])->assertSessionHas('result', 'completed');
+        $this->post($url, ['answers' => [1]])->assertSessionHas('result', 'review');
+        $this->assertDatabaseCount('lesson_progress', 1);
+        $this->assertDatabaseCount('exercise_attempts', 3);
+        $this->assertDatabaseCount('xp_events', 1);
+        $this->assertDatabaseHas('user_stats', ['user_id' => $user->id, 'total_xp' => $lesson->xp_reward]);
+    }
+}

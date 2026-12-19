@@ -8,6 +8,9 @@ x-app: &app
   image: conecta-app:dev
   volumes:
     - ./src:/var/www/html
+    - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+    - ./docker/php/entrypoint.sh:/opt/conecta.sh:ro
+  entrypoint: ["sh", "/opt/conecta.sh"]
   environment: &appenv
     APP_ENV: local
     APP_LOCALE: es
@@ -28,7 +31,7 @@ services:
   nginx:
     image: nginx:stable
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     volumes:
       - ./src:/var/www/html:ro
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
@@ -36,6 +39,7 @@ services:
       - app
 
   app:
+    command: php-fpm
     <<: *app
     environment:
       <<: *appenv
@@ -91,7 +95,7 @@ services:
   mailpit:
     image: axllent/mailpit
     ports:
-      - "8025:8025"
+      - "127.0.0.1:8025:8025"
 
 volumes:
   db_data:

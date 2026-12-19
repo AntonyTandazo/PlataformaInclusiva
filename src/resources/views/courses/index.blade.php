@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Catálogo de cursos - Conecta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+@include('preferences')
 </head>
 <body class="bg-light text-dark">
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('courses.index') }}">Conecta</a>
+        <a class="navbar-brand" href="/">Conecta</a>
         <div class="navbar-nav ms-auto">
             <a class="nav-link text-white" href="{{ route('leaderboard.index') }}">Ranking</a>
             <a class="nav-link text-white" href="{{ route('achievements.index') }}">Logros</a>

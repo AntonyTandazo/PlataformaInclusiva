@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Panel de Administración - Cursos - Conecta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+@include('preferences')
 </head>
 <body class="bg-light">
 
@@ -59,10 +60,12 @@
                 <td>
                     <a href="{{ route('courses.show', $course->slug) }}" class="btn btn-sm btn-outline-secondary">Ver</a>
                     <a href="{{ route('admin.courses.edit', $course->id) }}" class="btn btn-sm btn-outline-info">Editar</a>
-                    <form action="{{ route('admin.courses.destroy', $course->id) }}" method="POST" style="display:inline">
+                    <details><summary>Prácticas</summary><a href="{{ route('admin.lessons.create',$course) }}">Nueva lección</a>
+@foreach($course->units as $unit)@foreach($unit->lessons as $lesson)<p><a href="{{ route('practice',$lesson) }}">{{ $lesson->title }}</a></p>@endforeach @endforeach</details>
+@can('delete',$course)<form action="{{ route('admin.courses.destroy', $course->id) }}" method="POST" style="display:inline">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Estás seguro?')">Eliminar</button>
-                    </form>
+                    </form>@endcan
                 </td>
             </tr>
             @endforeach
