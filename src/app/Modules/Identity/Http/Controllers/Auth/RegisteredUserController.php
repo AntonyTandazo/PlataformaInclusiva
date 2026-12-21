@@ -18,13 +18,23 @@ class RegisteredUserController extends Controller
 
     public function store(RegisterRequest $request, RegisterUserAction $action): RedirectResponse
     {
-        $user = $action->execute($request->validated());
+        ['user' => $user, 'sent' => $sent] = $action->execute($request->validated());
 
         Auth::login($user);
         $request->session()->regenerate();
 
+        // A link visited before this account existed belongs to another registration.
+        $destination = $request->session()->get('url.intended');
+        if (is_string($destination) && str_starts_with($destination, route('verification.notice').'/')) {
+            $request->session()->forget('url.intended');
+        }
+
+        if (! $sent) {
+            return redirect()->route('verification.notice')->with('mail_failed', true);
+        }
+
         return redirect()
-            ->route('profile.edit')
+            ->route('verification.notice')
             ->with('status', __('auth.register.success'));
     }
 }

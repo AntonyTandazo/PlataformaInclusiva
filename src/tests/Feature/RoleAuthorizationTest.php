@@ -31,7 +31,7 @@ class RoleAuthorizationTest extends TestCase
             'email' => 'ana@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-        ])->assertRedirect(route('profile.edit'));
+        ])->assertRedirect(route('verification.notice'));
 
         $user = User::where('email', 'ana@example.com')->firstOrFail();
 
@@ -52,7 +52,7 @@ class RoleAuthorizationTest extends TestCase
             'password' => 'password123',
             'password_confirmation' => 'password123',
             'role' => 'admin',
-        ])->assertRedirect(route('profile.edit'));
+        ])->assertRedirect(route('verification.notice'));
 
         $user = User::where('email', 'ana@example.com')->firstOrFail();
 

@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
+use Symfony\Component\Mailer\Exception\TransportException;
 use Tests\TestCase;
 
 class PasswordResetTest extends TestCase
@@ -39,6 +40,15 @@ class PasswordResetTest extends TestCase
         $response->assertOk();
         $response->assertSee(route('password.request'), false);
         $response->assertSee(__('auth.login.forgot_password'));
+    }
+
+    public function test_mail_transport_failure_is_explained_on_password_recovery(): void
+    {
+        $user = User::factory()->create();
+        Notification::shouldReceive('send')->once()->andThrow(new TransportException('SMTP unavailable'));
+        $this->from(route('password.request'))->post(route('password.email'), [
+            'email' => $user->email,
+        ])->assertRedirect(route('password.request'))->assertSessionHasErrors(['email' => __('auth.mail_error')]);
     }
 
     public function test_reset_link_can_be_requested(): void

@@ -1,179 +1,86 @@
 # Conecta
 
-Plataforma de cursos de comunicación inclusiva (Braille, lengua de señas y comunicación inclusiva).
+Plataforma universitaria para practicar **Braille, Lengua de Señas Ecuatoriana (LSEC) y comunicación inclusiva**. El temario es público. Cada estudiante verifica su correo para resolver ejercicios, guardar su avance y obtener recompensas.
 
-> Proyecto académico — Materia: Construcción de Software · Equipo: 8 integrantes · Plazo: 4 meses (16 semanas)
+[Guía de entrega](docs/ENTREGA.md) · [Ejercicios y recompensas](docs/APRENDIZAJE.md) · [Diagramas y archivos del equipo](docs/README.md) · [Recuperación ante fallos](docs/TOLERANCIA.md)
 
----
+## Inicio rápido en Windows
 
-## 1. Requisitos previos
+Abre Docker Desktop con contenedores Linux y espera a que el motor esté activo. Usa una terminal PowerShell en la carpeta que contiene `docker-compose.yml`. Necesitas Docker Compose con soporte para `up --wait`, Windows PowerShell y `curl.exe`. PHP, Composer y MySQL se ejecutan dentro de Docker.
 
-Cada integrante debe tener instalado en su propia máquina:
+**Si ya tienes el código actualizado**, ejecuta un solo comando.
 
-- **Docker Desktop** (con Docker Compose v2) — [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)
-- **WSL 2** (recomendado en Windows) o Docker Engine nativo
-- **Git**
-
-> No hace falta instalar PHP, MySQL ni Composer en la máquina host. Todo corre dentro de los contenedores.
-
----
-
-## 2. Levantar el proyecto (3 pasos)
-
-### Paso 1 — Clonar el repositorio
-
-```bash
-git clone https://github.com/TU-USUARIO/conecta.git
-cd conecta
+```powershell
+.\iniciar.cmd
 ```
 
-### Paso 2 — Configurar las variables de entorno
+**Si aún no tienes el proyecto**, instala Git y descarga la rama de la entrega una sola vez. Usa una carpeta nueva.
 
-Copiar el archivo de ejemplo y editar las contraseñas:
-
-```bash
-cp .env.example .env
+```powershell
+git clone --branch feature/conecta-aprendizaje https://github.com/AntonyTandazo/PlataformaInclusiva.git
+cd PlataformaInclusiva
+.\iniciar.cmd
 ```
 
-Abrí `.env` con cualquier editor de texto y cambiá al menos las contraseñas:
+Cuando se integre la entrega en `develop`, también puedes clonar esa rama. Si descargaste un ZIP, extráelo antes de abrir la terminal.
 
-```env
-DB_DATABASE=DBConstLeng
-DB_USERNAME=conecta
-DB_PASSWORD=cambia_esto
-DB_ROOT_PASSWORD=cambia_esto_tambien
-```
+El primer inicio necesita conexión a Internet para obtener las imágenes y las dependencias. Puede tardar varios minutos. El comando genera dos contraseñas distintas en `.env` si falta el archivo, reutiliza la imagen local o la construye si falta, levanta seis servicios y comprueba ambas páginas antes de mostrar sus direcciones. Conserva los archivos de entorno existentes.
 
-> ⚠️ **`.env` nunca se sube a Git.** Está en `.gitignore`. Cada integrante usa su propia copia con sus contraseñas.
+| Servicio | Enlace local | Para qué sirve |
+| --- | --- | --- |
+| Conecta | [Abrir la plataforma](http://localhost:8080/) | Consultar cursos, crear la cuenta y practicar |
+| Mailpit | [Abrir el buzón de prueba](http://localhost:8025/) | Buscar el mensaje de verificación del correo que registraste |
 
-### Paso 3 — Construir y levantar los contenedores
+Cada integrante accede a su propia instalación. Los datos de una computadora no aparecen en las demás. Mailpit captura el correo localmente. Usa una dirección de prueba, por ejemplo `estudiante@example.test`, y abre su enlace de verificación en el mismo navegador.
 
-```bash
-docker compose build --pull
-docker compose up -d
-```
+Para detener los servicios y conservar el progreso, ejecuta `docker compose down`. Para volver a entrar, usa `.\iniciar.cmd`. Evita `down -v` porque elimina el volumen de datos.
 
-Esto levanta los siguientes servicios:
+## Diagnóstico rápido
 
-| Servicio | Puerto | ¿Qué hace? |
-|---|---|---|
-| `nginx` | 8080 | Servidor web, recibe las peticiones HTTP |
-| `app` | 9000 (interno) | Laravel + PHP-FPM |
-| `queue` | — | Procesa trabajos en segundo plano (insignias, correos) |
-| `scheduler` | — | Tareas programadas (ranking semanal, rachas) |
-| `db` | 3306 (solo localhost) | MySQL 9.7 |
-| `mailpit` | 8025 | Bandeja de correo falso para desarrollo |
+| Síntoma | Qué hacer |
+| --- | --- |
+| Docker no responde | Abre Docker Desktop. Comprueba que `docker info` termina correctamente. |
+| Puerto ocupado | Revisa `docker ps` y comprueba los puertos 8080, 8025 y 3306. Usa una sola copia del proyecto a la vez. |
+| El inicio se interrumpe | Consulta `docker compose ps -a` y `docker compose logs --tail 50 app db`. Revisa la conexión a Internet y vuelve a ejecutar el comando. |
+| MySQL rechaza la contraseña | Recupera el archivo `.env` con el que se creó el volumen. Cambiar el archivo no cambia la contraseña almacenada en MySQL. |
 
-Cuando termine, podés entrar a:
+No compartas archivos `.env`, contraseñas, claves, enlaces de verificación ni registros que los contengan. Para Linux, macOS, la instalación manual o un servidor público, consulta [Instalación y despliegue](docs/DESPLIEGUE.md).
 
-- **Aplicación:** http://localhost:8080
-- **Mailpit (correos de prueba):** http://localhost:8025
+## Desarrollo
 
----
+| Comando | Uso |
+| --- | --- |
+| `docker compose ps` | Consultar el estado de los seis servicios |
+| `docker compose logs -f app queue` | Seguir el inicio y las recompensas pendientes |
+| `docker compose exec -T app php artisan test` | Ejecutar pruebas sobre la base aislada `conecta_test` |
+| `docker compose exec -T app ./vendor/bin/pint --test` | Comprobar el formato de PHP |
+| `docker compose build app` | Reconstruir la imagen si cambió el Dockerfile |
 
-## 3. Comandos útiles
+En un volumen antiguo sin base de pruebas, ejecuta una vez `docker compose exec -T db sh /docker-entrypoint-initdb.d/01-test-database.sh`.
 
-Todos los comandos de PHP, Composer y Artisan se ejecutan **dentro del contenedor `app`**:
+### Estructura
 
-| Comando | Qué hace |
-|---|---|
-| `docker compose up -d` | Levanta todos los servicios en segundo plano |
-| `docker compose down` | Detiene y elimina los contenedores |
-| `docker compose logs -f` | Ve los logs en tiempo real |
-| `docker compose exec app bash` | Abre una terminal dentro del contenedor `app` |
-| `docker compose exec app php artisan migrate` | Ejecuta las migraciones de base de datos |
-| `docker compose exec app php artisan migrate:fresh --seed` | Reinicia la BD y carga datos de ejemplo |
-| `docker compose exec app php artisan test` | Ejecuta las pruebas automatizadas |
-| `docker compose exec app composer audit` | Audita vulnerabilidades en dependencias de Composer |
-| `docker compose exec -T app php -v` | Muestra la versión de PHP (debe ser >= 8.5.12) |
+| Ruta | Contenido |
+| --- | --- |
+| [src/app/Modules](src/app/Modules) | Identidad, aprendizaje y recompensas |
+| [src/resources/views](src/resources/views) | Vistas Blade del campus, perfil y ejercicios |
+| [src/tests](src/tests) | Pruebas automatizadas |
+| [docker](docker) | PHP, Nginx e inicialización de MySQL |
+| [docs](docs/README.md) | Evidencias académicas, diagramas y operación |
 
-> Si no tenés `make` instalado en Windows, usá los comandos `docker compose` directamente. El `Makefile` está incluido para entornos con `make` (Linux/WSL2).
-
-> **Base de datos de pruebas:** `php artisan test` corre contra **MySQL**, en la base `conecta_test`, separada de `DBConstLeng`. El volumen de MySQL la crea sola la primera vez. Si ya tenías el volumen creado antes de este cambio, ejecutá una vez:
->
-> ```powershell
-> docker compose exec -T db sh /docker-entrypoint-initdb.d/01-test-database.sh
-> ```
-
----
-
-## 4. Organización de carpetas
-
-```
-conecta/
-├── .github/
-│   └── workflows/
-│       └── ci.yml              # Pipeline de CI (Pint, PHPStan, composer audit, pruebas)
-├── docker/
-│   ├── nginx/
-│   │   └── default.conf        # Configuración de Nginx (puerto 80, PHP-FPM)
-│   └── php/
-│       ├── Dockerfile          # Imagen propia sobre php:8.5-fpm con extensiones necesarias
-│       └── entrypoint.sh       # Arranque del contenedor: composer install, migraciones, seeders
-├── src/                        # Aplicación Laravel 13 (se genera al hacer `docker compose up`)
-│   ├── app/
-│   │   └── Modules/            # Módulos de dominio (Identity, Learning, Braille, Sign, Gamification, Content)
-│   ├── config/
-│   ├── database/
-│   │   ├── migrations/
-│   │   ├── seeders/
-│   │   └── factories/
-│   ├── public/                 # Punto de entrada web (index.php)
-│   ├── resources/
-│   │   ├── views/              # Vistas Blade
-│   │   └── lang/               # Archivos de idioma (textos en español)
-│   ├── routes/
-│   ├── tests/
-│   └── ...
-├── docs/
-│   └── planning_plataforma_lenguaje_inclusivo.md   # Planning completo del proyecto
-├── docker-compose.yml          # Orquestación de los 6 servicios
-├── Makefile                    # Atajos (make up, down, test, audit, check-versions)
-├── .env.example                # Plantilla de variables (sin secretos reales)
-├── .env                        # Variables reales (NO se sube a Git)
-├── .gitignore                  # Archivos ignorados por Git
-├── AGENTS.md                   # Reglas para el agente de IA (OpenCode)
-└── README.md                   # Este archivo
-```
-
-### Módulos de dominio (dentro de `src/app/Modules/`)
-
-| Módulo | Contenido |
-|---|---|
-| `Identity/` | Registro, login, perfil, preferencias de accesibilidad, roles |
-| `Learning/` | Cursos, unidades, lecciones, ejercicios, progreso, matrículas |
-| `Braille/` | Celda Braille interactiva, tabla de caracteres, traductor |
-| `Sign/` | Alfabeto dactilológico, vocabulario en video, ejercicios de reconocimiento |
-| `Gamification/` | XP, niveles, rachas, ranking, insignias, mascota |
-| `Content/` | Panel de administración de cursos, lecciones, medios, reportes de errores |
-
----
-
-## 5. ¿Qué NO subir a Git?
-
-El archivo `.gitignore` ya cubre lo principal, pero recordá nunca subir:
-
-- `.env` — contiene contraseñas reales
-- `vendor/` — dependencias de Composer (se instalan con `composer install`)
-- `node_modules/` — si se usa Node en el futuro
-- `storage/` y `bootstrap/cache/` — archivos generados por Laravel
-- `.env` con claves de producción
-
----
-
-## 6. Versiones mínimas obligatorias
+## Versiones mínimas obligatorias
 
 | Tecnología | Versión mínima | ¿Dónde se verifica? |
 |---|---|---|
-| PHP | **8.5.12** (último parche 8.5.x) | Dockerfile + `php -v` |
-| MySQL | **9.7 LTS** (>= 9.7.4) | `docker-compose.yml` + `mysql --version` |
+| PHP | **8.5.12** o posterior de la serie 8.5 | Dockerfile + `php -v` |
+| MySQL | **9.7** (>= 9.7.4) | `docker-compose.yml` + `mysql --version` |
 | Laravel | **13.x** | `composer.json` |
 
 > Antes de cada sprint, el equipo ejecuta `make check-versions` (o los comandos equivalente de Docker Compose) para confirmar que las versiones cumplen el mínimo de seguridad.
 
 ---
 
-## 7. Reglas del equipo
+## Reglas del equipo
 
 1. **Nunca subir `.env` ni contraseñas a Git.**
 2. Todo cambio en `docker/` o `docker-compose.yml` pasa por revisión del equipo porque afecta a todos.
@@ -181,11 +88,3 @@ El archivo `.gitignore` ya cubre lo principal, pero recordá nunca subir:
 4. Commits pequeños con mensajes tipo *Conventional Commits* (`feat:`, `fix:`, `docs:`, etc.).
 5. No agregar dependencias de Composer ni npm sin aprobación del equipo.
 6. Cada funcionalidad crítica lleva pruebas. Ejecutar `php artisan test` antes de dar una tarea por terminada.
-
----
-
-## 8. Siguiente paso tras levantar el entorno
-
-Con el entorno funcionando, se continúa con la **Fase 1** del planning: Identidad (registro, login, verificación de correo, roles, perfil con preferencias de accesibilidad).
-
-Revisá `docs/planning_plataforma_lenguaje_inclusivo.md` para ver todas las fases (Fase 0 a Fase 5) y el reparto de responsabilidades del equipo.

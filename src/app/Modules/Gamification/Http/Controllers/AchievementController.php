@@ -5,6 +5,7 @@ namespace App\Modules\Gamification\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Modules\Gamification\Models\Badge;
 use App\Modules\Gamification\Models\UserBadge;
+use Illuminate\Support\Facades\DB;
 
 class AchievementController extends Controller
 {
@@ -15,6 +16,8 @@ class AchievementController extends Controller
             ? UserBadge::where('user_id', auth()->id())->pluck('badge_id')->toArray()
             : [];
 
-        return view('gamification.achievements', compact('badges', 'earnedBadgeIds'));
+        $completed = auth()->check() ? DB::table('lesson_progress')->where('user_id', auth()->id())->count() : 0;
+
+        return view('gamification.achievements', compact('badges', 'earnedBadgeIds', 'completed'));
     }
 }

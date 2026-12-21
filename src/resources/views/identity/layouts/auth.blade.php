@@ -6,13 +6,13 @@
     <title>@yield('title', __('auth.register.title')) - {{ config('app.name', 'Conecta') }}</title>
     <style>
         :root {
-            --text: #1b1b18;
+            --text: #222a49;
             --muted: #4f4f49;
-            --background: #fdfdfc;
+            --background: #f3f4fb;
             --surface: #ffffff;
             --border: #6b6b64;
-            --accent: #0b5cad;
-            --accent-dark: #084a8a;
+            --accent: #4148a5;
+            --accent-dark: #30367f;
             --error: #a3001b;
         }
 
@@ -52,8 +52,9 @@
         .auth-card {
             padding: 1.5rem;
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 0.5rem;
+            border: 1px solid #cbd0e6;
+            box-shadow: 0 12px 40px #30367f0d;
+            border-radius: 1.45rem;
         }
 
         h1 {
@@ -169,11 +170,13 @@
             outline-offset: 2px;
         }
     </style>
+@include('preferences')
 </head>
 <body>
     <a class="skip-link" href="#main-content">{{ __('auth.skip_to_content') }}</a>
 
     <main id="main-content">
+        <p><a href="/" style="font-weight:750;font-size:1.45rem;text-decoration:none">⠉ Conecta</a></p>
         <div class="auth-card">
             @yield('content')
         </div>

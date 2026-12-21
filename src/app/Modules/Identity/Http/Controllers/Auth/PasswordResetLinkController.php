@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class PasswordResetLinkController extends Controller
 {
@@ -19,7 +20,13 @@ class PasswordResetLinkController extends Controller
 
     public function store(PasswordResetLinkRequest $request, SendPasswordResetLinkAction $action): RedirectResponse
     {
-        $status = $action->execute((string) $request->validated('email'));
+        try {
+            $status = $action->execute((string) $request->validated('email'));
+        } catch (TransportExceptionInterface $exception) {
+            report($exception);
+
+            throw ValidationException::withMessages(['email' => __('auth.mail_error')]);
+        }
 
         if ($status === Password::RESET_LINK_SENT) {
             return back()->with('status', __($status));

@@ -15,6 +15,15 @@ class GamificationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_catalog_can_unlock_level_five(): void
+    {
+        $user = User::factory()->create();
+        $award = new AwardXpAction;
+        $this->assertEquals(1, $award->execute($user, 19, 'lesson', 1)->level);
+        $this->assertEquals(2, $award->execute($user, 1, 'lesson', 2)->level);
+        $this->assertEquals(5, $award->execute($user, 71, 'lesson', 3)->level);
+    }
+
     public function test_award_xp_action_updates_stats(): void
     {
         $user = User::factory()->create();
@@ -23,7 +32,7 @@ class GamificationTest extends TestCase
         $stats = $action->execute($user, 150, 'lesson', 1);
 
         $this->assertEquals(150, $stats->total_xp);
-        $this->assertEquals(2, $stats->level);
+        $this->assertEquals(8, $stats->level);
         $this->assertDatabaseHas('xp_events', [
             'user_id' => $user->id,
             'amount' => 150,

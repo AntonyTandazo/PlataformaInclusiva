@@ -6,6 +6,8 @@
     <h1>{{ __('auth.register.heading') }}</h1>
     <p class="intro">{{ __('auth.register.intro') }}</p>
 
+    @include('identity.partials.local-mail')
+
     @include('identity.partials.error-summary')
 
     <form action="{{ route('register.store') }}" method="POST">

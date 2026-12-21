@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Lesson extends Model
 {
+    protected $casts = ['youtube' => 'array'];
+
+    public function supportVideo(): ?array
+    {
+        $item = $this->youtube ?? (config('lesson_videos')[$this->unit->course->slug.'|'.$this->title] ?? null);
+
+        return isset($item['id']) && preg_match('/^[a-zA-Z0-9_-]{11}$/D', $item['id']) ? $item : null;
+    }
+
     protected $fillable = [
         'unit_id',
         'position',

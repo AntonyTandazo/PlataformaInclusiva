@@ -29,7 +29,7 @@ class ProfileController extends Controller
         $action->execute($request->user(), $request->validated());
 
         return redirect()
-            ->route('profile.edit')
+            ->route($request->boolean('continue_to_courses') ? 'home' : 'profile.edit')
             ->with('status', __('profile.messages.saved'));
     }
 }

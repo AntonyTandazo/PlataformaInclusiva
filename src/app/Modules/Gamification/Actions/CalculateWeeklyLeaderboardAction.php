@@ -3,29 +3,27 @@
 namespace App\Modules\Gamification\Actions;
 
 use App\Modules\Gamification\Models\LeaderboardSnapshot;
-use App\Modules\Gamification\Models\UserStat;
 use App\Modules\Gamification\Models\XpEvent;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
 class CalculateWeeklyLeaderboardAction
 {
+    public function standings(Carbon $weekStart): Collection
+    {
+        return XpEvent::query()
+            ->join('user_stats', 'user_stats.user_id', '=', 'xp_events.user_id')
+            ->where('user_stats.show_in_ranking', true)
+            ->whereBetween('xp_events.created_at', [$weekStart, $weekStart->copy()->endOfWeek()])
+            ->selectRaw('xp_events.user_id, user_stats.display_name, SUM(xp_events.amount) as weekly_xp')
+            ->groupBy('xp_events.user_id', 'user_stats.display_name')
+            ->orderByDesc('weekly_xp')->orderBy('xp_events.user_id')->get();
+    }
+
     public function execute(?Carbon $weekStart = null): Collection
     {
         $weekStart = $weekStart ? $weekStart->startOfWeek() : Carbon::now()->startOfWeek();
-        $weekEnd = $weekStart->copy()->endOfWeek();
-
-        // Get users who opted in to ranking
-        $optedInUserIds = UserStat::where('show_in_ranking', true)
-            ->pluck('user_id');
-
-        // Calculate XP gained per user during this week from xp_events
-        $xpPerUser = XpEvent::whereIn('user_id', $optedInUserIds)
-            ->whereBetween('created_at', [$weekStart, $weekEnd])
-            ->selectRaw('user_id, SUM(amount) as weekly_xp')
-            ->groupBy('user_id')
-            ->orderByDesc('weekly_xp')
-            ->get();
+        $xpPerUser = $this->standings($weekStart);
 
         // Clear existing snapshots for this week
         LeaderboardSnapshot::where('week_start', $weekStart->toDateString())->delete();

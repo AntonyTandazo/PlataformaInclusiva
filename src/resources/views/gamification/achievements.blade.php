@@ -1,49 +1,56 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Logros e Insignias - Conecta</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl3j1Q4v9v4q6M3A0K2z1v7k6J8l9m5n3p2q1r0s9t8u7v6w5x4y3z2A1B0C9D" crossorigin="anonymous">
-</head>
-<body class="bg-light text-dark">
-    <header class="bg-success text-white py-4 shadow-sm">
-        <div class="container">
-            <h1 class="h3 mb-0">Tus Insignias y Logros</h1>
-            <p class="lead mb-0">Revisa las medallas que has ganado completando lecciones y alcanzando metas.</p>
-        </div>
-    </header>
-
-    <main class="container my-5" aria-labelledby="achievements-heading">
-        <h2 id="achievements-heading" class="h4 mb-4">Catálogo de Insignias</h2>
-
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-            @foreach($badges as $badge)
-                @php
-                    $isEarned = in_array($badge->id, $earnedBadgeIds);
-                @endphp
-                <div class="col">
-                    <div class="card h-100 shadow-sm {{ $isEarned ? 'border-success bg-white' : 'border-secondary bg-light opacity-75' }}" aria-label="Insignia {{ $badge->name }}: {{ $isEarned ? 'Desbloqueada' : 'Bloqueada' }}">
-                        <div class="card-body text-center">
-                            <div class="display-4 mb-3" aria-hidden="true">
-                                @if($isEarned) 🏆 @else 🔒 @endif
-                            </div>
-                            <h3 class="h5 card-title">{{ $badge->name }}</h3>
-                            <p class="card-text text-muted">{{ $badge->description }}</p>
-                            @if($isEarned)
-                                <span class="badge bg-success">¡Desbloqueada!</span>
-                            @else
-                                <span class="badge bg-secondary">Bloqueada</span>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </main>
-
-    <footer class="text-center py-4 text-muted">
-        <p>&copy; 2026 Conecta - Comunicación Inclusiva</p>
-    </footer>
-</body>
-</html>
+@extends('campus')
+@section('title','Insignias')
+@section('body')
+@php
+    $stats = auth()->user()?->stats;
+@endphp
+<small>Logros · Tu colección</small>
+<h1>Insignias</h1>
+@auth
+<article>
+    <div class="row">
+        <strong>{{ count($earnedBadgeIds) }} de {{ $badges->count() }} obtenidas</strong>
+        <span>Nivel {{ $stats?->level ?? 1 }}</span><span>{{ $stats?->total_xp ?? 0 }} XP</span>
+        <span>Racha de {{ $stats?->current_streak ?? 0 }} días</span>
+    </div>
+    <progress aria-label="Insignias obtenidas" max="{{ max(1,$badges->count()) }}" value="{{ count($earnedBadgeIds) }}"></progress>
+</article>
+@else
+<p><a href="{{ route('login') }}">Inicia sesión</a> para consultar tu colección.</p>
+@endauth
+<div class="grid">
+@foreach($badges as $badge)
+    @php
+        $earned=in_array($badge->id,$earnedBadgeIds);
+        [$value,$goal] = match($badge->key) {
+            'three_lessons'=>[$completed,3],
+            'streak_7'=>[$stats?->current_streak ?? 0,7],
+            'level_5'=>[$stats?->level ?? 1,5],
+            default=>[(int)$earned,1],
+        };
+    @endphp
+    <article>
+        <svg viewBox="0 0 100 110" width="92" aria-hidden="true">
+            <path fill="#49488c" d="M25 52 14 107l22-10 13 12 6-55 3 54 14-12 17 9-14-51Z"/>
+            <circle cx="50" cy="43" r="40" fill="{{ $earned?'#ffcf64':'#f7f8ff' }}" stroke="#493e82" stroke-width="3"/>
+            <circle cx="50" cy="43" r="33" fill="none" stroke="#635284" stroke-width="2" stroke-dasharray="2 4"/>
+            @if($badge->icon==='fire')
+            <path fill="#ad3d22" d="M47 68Q20 60 37 34L42 43Q52 31 48 17Q79 44 65 61Q58 69 47 68Z"/>
+            <path fill="#ffdb81" d="M50 66Q38 62 51 45Q67 65 50 66"/>
+            @elseif($badge->icon==='star')
+            <path fill="#49488c" d="m50 16 8 17 19 3-14 14 3 19-16-9-17 9 4-19-14-14 19-3Z"/>
+            @else
+            <path fill="none" stroke="#49488c" stroke-width="8" stroke-linecap="round" d="m30 44 13 13 27-29"/>
+            @endif
+        </svg>
+        <h2>{{ $badge->name }}</h2>
+        <p>{{ $badge->description }}</p>
+        @auth
+            <strong style="margin-top:auto">{{ $earned ? '✓ Desbloqueada' : 'En progreso · '.min($value,$goal).' de '.$goal }}</strong>
+            <progress aria-label="{{ $badge->name }}" max="{{ $goal }}" value="{{ $earned?$goal:min($value,$goal) }}"></progress>
+        @endauth
+    </article>
+@endforeach
+</div>
+<p><a href="{{ route('home') }}">Volver a mis cursos →</a></p>
+@endsection

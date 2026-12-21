@@ -36,3 +36,5 @@ bootstrap/cache/.gitignore
 # Solicitado por el usuario
 .atl
 AGENTS.md
+
+/demo.env

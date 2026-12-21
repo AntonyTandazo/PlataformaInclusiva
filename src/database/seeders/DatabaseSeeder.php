@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -18,9 +19,12 @@ class DatabaseSeeder extends Seeder
         $this->call([
             BadgeSeeder::class,
             PetSpeciesSeeder::class,
-            CourseSeeder::class,
+            Course::exists() ? SignPracticeSeeder::class : CourseSeeder::class,
         ]);
 
+        if (! app()->environment('local', 'testing')) {
+            return;
+        }
         // Idempotent: the entrypoint runs `db:seed --force` on every container start.
         $testUser = User::firstOrCreate(
             ['email' => 'test@example.com'],

@@ -3,7 +3,9 @@
 namespace Database\Seeders;
 
 use App\Modules\Gamification\Models\Badge;
+use App\Modules\Gamification\Models\UserBadge;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class BadgeSeeder extends Seeder
 {
@@ -16,6 +18,13 @@ class BadgeSeeder extends Seeder
                 'description' => 'Completa tu primera lección en la plataforma.',
                 'icon' => 'award',
                 'criteria' => ['type' => 'lessons_completed', 'count' => 1],
+            ],
+            [
+                'key' => 'three_lessons',
+                'name' => 'Paso a paso',
+                'description' => 'Completa tres lecciones diferentes.',
+                'icon' => 'star',
+                'criteria' => ['type' => 'lessons_completed', 'count' => 3],
             ],
             [
                 'key' => 'streak_7',
@@ -37,6 +46,16 @@ class BadgeSeeder extends Seeder
             Badge::updateOrCreate(
                 ['key' => $badgeData['key']],
                 $badgeData
+            );
+        }
+
+        // Recognize learners who passed this milestone before the badge existed.
+        $badgeId = Badge::where('key', 'three_lessons')->firstOrFail()->id;
+        $students = DB::table('lesson_progress')->select('user_id')
+            ->groupBy('user_id')->havingRaw('COUNT(*) >= 3')->pluck('user_id');
+        foreach ($students as $userId) {
+            UserBadge::firstOrCreate(
+                ['badge_id' => $badgeId, 'user_id' => $userId], ['awarded_at' => now()]
             );
         }
     }

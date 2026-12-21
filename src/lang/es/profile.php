@@ -16,11 +16,14 @@ return [
         'high_contrast' => 'Alto contraste',
         'high_contrast_help' => 'Aumenta el contraste de los colores para facilitar la lectura.',
         'font_size' => 'Tamaño de letra',
-        'font_size_help' => 'Elige el tamaño del texto de la interfaz.',
+        'font_size_help' => 'Compara los ejemplos y elige el que te resulte más cómodo. Puedes cambiarlo cuando quieras en Mi perfil.',
         'reduce_motion' => 'Reducir movimiento',
         'reduce_motion_help' => 'Disminuye las animaciones y transiciones.',
     ],
 
+    'sample' => 'Hoy practico Braille.',
+    'sample_label' => 'Ejemplos de tamaño de letra',
+    'selected' => 'Elegido',
     'font_size_options' => [
         'normal' => 'Normal',
         'large' => 'Grande',
@@ -29,6 +32,8 @@ return [
 
     'actions' => [
         'save' => 'Guardar cambios',
+        'continue' => 'Guardar e ir a mis cursos',
+        'courses' => 'Ir a mis cursos',
     ],
 
     'messages' => [

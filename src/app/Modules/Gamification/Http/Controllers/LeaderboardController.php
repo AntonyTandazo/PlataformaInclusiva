@@ -3,25 +3,21 @@
 namespace App\Modules\Gamification\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Gamification\Models\LeaderboardSnapshot;
+use App\Modules\Gamification\Actions\CalculateWeeklyLeaderboardAction;
 use App\Modules\Gamification\Models\UserStat;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class LeaderboardController extends Controller
 {
-    public function index()
+    public function index(CalculateWeeklyLeaderboardAction $weekly)
     {
-        $weekStart = Carbon::now()->startOfWeek()->toDateString();
-
-        $rankings = LeaderboardSnapshot::with(['user.stats'])
-            ->where('week_start', $weekStart)
-            ->orderBy('rank')
-            ->get();
+        $weekStart = Carbon::now()->startOfWeek();
+        $rankings = $weekly->standings($weekStart);
 
         $userStat = auth()->check() ? UserStat::where('user_id', auth()->id())->first() : null;
 
-        return view('gamification.leaderboard', compact('rankings', 'userStat'));
+        return view('gamification.leaderboard', compact('rankings', 'userStat', 'weekStart'));
     }
 
     public function updatePreferences(Request $request)

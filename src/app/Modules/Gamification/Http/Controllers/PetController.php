@@ -3,6 +3,7 @@
 namespace App\Modules\Gamification\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Gamification\Actions\EvolvePetAction;
 use App\Modules\Gamification\Actions\FeedPetAction;
 use App\Modules\Gamification\Models\PetSpecies;
 use App\Modules\Gamification\Models\UserPet;
@@ -10,7 +11,7 @@ use App\Modules\Gamification\Models\UserStat;
 
 class PetController extends Controller
 {
-    public function index()
+    public function index(EvolvePetAction $evolve)
     {
         $user = auth()->user();
 
@@ -22,7 +23,7 @@ class PetController extends Controller
             ]);
         }
 
-        $pet = UserPet::with('species')->where('user_id', $user->id)->first();
+        $pet = $evolve->execute($user);
 
         if (! $pet) {
             $species = PetSpecies::first();
@@ -34,7 +35,7 @@ class PetController extends Controller
                     'stage' => 1,
                     'happiness' => 50,
                 ]);
-                $pet->load('species');
+                $pet = $evolve->execute($user);
             }
         }
 

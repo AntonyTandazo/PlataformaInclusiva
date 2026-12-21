@@ -7,6 +7,7 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class EmailVerificationController extends Controller
 {
@@ -26,7 +27,7 @@ class EmailVerificationController extends Controller
         $request->fulfill();
 
         return redirect()
-            ->route('profile.edit')
+            ->intended(route('profile.edit'))
             ->with('status', __('auth.verification.verified'));
     }
 
@@ -36,7 +37,13 @@ class EmailVerificationController extends Controller
             return redirect()->route('profile.edit');
         }
 
-        $request->user()->sendEmailVerificationNotification();
+        try {
+            $request->user()->sendEmailVerificationNotification();
+        } catch (TransportExceptionInterface $exception) {
+            report($exception);
+
+            return redirect()->route('verification.notice')->with('mail_failed', true);
+        }
 
         return back()->with('status', __('auth.verification.sent'));
     }

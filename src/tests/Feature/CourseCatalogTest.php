@@ -72,7 +72,7 @@ class CourseCatalogTest extends TestCase
 
     public function test_media_upload_page_renders_for_authenticated_user(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => 'editor']);
 
         $this->actingAs($user)
             ->get(route('media.upload'))
@@ -82,7 +82,7 @@ class CourseCatalogTest extends TestCase
 
     public function test_admin_can_create_lesson_without_summary_and_position_is_incremented(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => 'editor']);
         $course = Course::factory()->create();
         $unit = Unit::create([
             'course_id' => $course->id,
@@ -115,7 +115,7 @@ class CourseCatalogTest extends TestCase
 
     public function test_admin_can_create_a_course_with_a_generated_slug(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => 'editor']);
 
         $this->actingAs($user)
             ->post(route('admin.courses.store'), [
@@ -137,7 +137,7 @@ class CourseCatalogTest extends TestCase
 
     public function test_admin_can_update_a_course_and_unpublish_it(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => 'editor']);
         $course = Course::factory()->create(['title' => 'Título anterior']);
 
         $this->actingAs($user)
