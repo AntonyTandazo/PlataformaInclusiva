@@ -1,0 +1,55 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Relation ''units'' is not found in App\\Models\\Course model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Http/Controllers/CourseController.php
+
+		-
+			message: '#^Relation ''unit'' is not found in App\\Models\\Lesson model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Models/Course.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Modules\\Identity\\Enums\\Role will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Access to an undefined property App\\Modules\\Gamification\\Models\\XpEvent\:\:\$weekly_xp\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Modules/Gamification/Actions/CalculateWeeklyLeaderboardAction.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$stages\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Modules/Gamification/Actions/EvolvePetAction.php
+
+		-
+			message: '#^Class App\\Modules\\Gamification\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Modules/Gamification/Models/Badge.php
+
+		-
+			message: '#^Parameter \#1 \$related of method Illuminate\\Database\\Eloquent\\Model\:\:belongsToMany\(\) expects class\-string\<Illuminate\\Database\\Eloquent\\Model\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Modules/Gamification/Models/Badge.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:preferences\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Modules/Identity/Http/Controllers/ProfileController.php

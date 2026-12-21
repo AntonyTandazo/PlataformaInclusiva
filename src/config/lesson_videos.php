@@ -1,0 +1,13 @@
+<?php
+
+return [
+    'braille|Celda y numeración de puntos' => ['id' => 'ls1e0zQYWe4', 'credit' => 'Edwin Valdés Tiflologo', 'title' => 'El signo generador y las primeras letras', 'summary' => 'Identifica las dos columnas de tres puntos. Los puntos 1, 2 y 3 van a la izquierda y los demás a la derecha.'],
+    'braille|Alfabeto Braille: letras A-J' => ['id' => 'MWOrWU4U30k', 'credit' => 'Maestra Paty Ruiz', 'title' => 'Primera serie del alfabeto Braille', 'summary' => 'Compara las letras de la a a la j con la celda interactiva. Observa qué puntos cambian entre letras.'],
+    'braille|Números en Braille' => ['id' => '2-GN5Z2c4Hg', 'credit' => 'Centro Nacional de Educación Helen Keller', 'title' => 'Los números en Braille', 'summary' => 'El signo numeral ocupa los puntos 3, 4, 5 y 6. A continuación se usan las letras de la a a la j para indicar los dígitos del 1 al 0.'],
+    'sign-language|A - F' => ['id' => 'qMxNSNJF3Oc', 'credit' => 'TanNerd', 'title' => 'Abecedario en Lengua de Señas Ecuatoriana', 'summary' => 'Busca las letras A - F en la demostración del abecedario y compara la posición de los dedos y la orientación de la palma.'],
+    'sign-language|G - Ñ' => ['id' => 'qMxNSNJF3Oc', 'credit' => 'TanNerd', 'title' => 'Abecedario en Lengua de Señas Ecuatoriana', 'summary' => 'Busca las letras G - Ñ en la demostración del abecedario y compara la posición de los dedos y la orientación de la palma.'],
+    'sign-language|Saludos' => ['id' => 'hMdReGv2Zbs', 'credit' => 'GioSeñasRompiendoParadigmas', 'title' => 'Saludos en Lengua de Señas Ecuatoriana', 'summary' => 'Observa los saludos y presta atención al movimiento de las manos y a la expresión facial.'],
+    'inclusive-communication|Cómo dirigirse a una persona con discapacidad visual' => ['id' => '4szv0gcRCLg', 'credit' => 'UTalcaTV', 'title' => 'Cómo guiar a una persona ciega', 'summary' => 'Preséntate y pregunta si la persona desea ayuda antes de ofrecerle el brazo.'],
+    'inclusive-communication|Cómo dirigirse a una persona con discapacidad auditiva' => ['id' => 'mekIzOA33Hc', 'credit' => 'Hands-On LESCO', 'title' => 'Consejos para comunicarse con personas sordas', 'summary' => 'Recurso general de Costa Rica. Las señas de este video corresponden a LESCO, no a LSEC. Pregunta por el medio de comunicación preferido y deja tu rostro visible.'],
+    'inclusive-communication|Lectura Fácil' => ['id' => 'uTgqCpTNeL4', 'credit' => 'Plena Inclusión Madrid', 'title' => 'Una herramienta para comprender el mundo', 'summary' => 'Prueba a separar las ideas de un texto en oraciones cortas y con vocabulario cotidiano.'],
+];

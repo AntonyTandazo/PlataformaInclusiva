@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Conecta — UC-09 Hacer una lección: include / extend",
+    "subtitle": "Detalle del caso de uso central. Solo UC-12 está implementado; el resto pertenece a Learning y sigue planificado.",
+    "locale": "es",
+    "output": "D3-use-case-uc09.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": { "label": "Actor" },
+        "backend": { "label": "Caso de uso implementado" },
+        "frontend": { "label": "Caso de uso planificado" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "estudiante", "type": "external", "label": "Estudiante" },
+    { "id": "uc09", "type": "frontend", "label": "UC-09 Hacer lección" },
+    { "id": "uc10", "type": "frontend", "label": "UC-10 Evaluar ejercicio" },
+    { "id": "uc11", "type": "frontend", "label": "UC-11 Registrar progreso e intentos" },
+    { "id": "uc12", "type": "backend", "label": "UC-12 Recibir XP, racha, insignias y mascota" },
+    { "id": "uc17", "type": "frontend", "label": "UC-17 Practicar Braille" },
+    { "id": "uc20", "type": "frontend", "label": "UC-20 Reportar error de contenido" }
+  ],
+  "connections": [
+    { "id": "estudiante-uc09", "from": "estudiante", "to": "uc09" },
+    { "id": "uc09-include-uc10", "from": "uc09", "to": "uc10", "label": "«include»", "variant": "dashed" },
+    { "id": "uc09-include-uc11", "from": "uc09", "to": "uc11", "label": "«include»", "variant": "dashed" },
+    { "id": "uc11-include-uc12", "from": "uc11", "to": "uc12", "label": "«include»", "variant": "dashed" },
+    { "id": "uc09-extend-uc20", "from": "uc09", "to": "uc20", "label": "«extend»", "variant": "dashed" },
+    { "id": "uc17-generaliza-uc09", "from": "uc17", "to": "uc09", "label": "«generalización»", "variant": "emphasis" }
+  ]
+}

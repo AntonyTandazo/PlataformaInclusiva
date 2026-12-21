@@ -73,11 +73,30 @@ jobs:
 
       - name: Run PHPStan / Larastan
         working-directory: ./src
-        run: vendor/bin/phpstan analyse --no-interaction || true
+        run: vendor/bin/phpstan analyse --no-interaction --no-progress --memory-limit=1G
 
       - name: Run Composer audit
         working-directory: ./src
-        run: composer audit || true
+        run: composer audit
+
+      - name: Create test database
+        env:
+          TEST_DB_HOST: 127.0.0.1
+          TEST_DB_PORT: "3306"
+          TEST_DB_NAME: conecta_test
+          TEST_DB_APP_USER: conecta
+          TEST_DB_ROOT_PASSWORD: root
+        run: |
+          php -r '
+          $host = getenv("TEST_DB_HOST");
+          $port = getenv("TEST_DB_PORT");
+          $name = getenv("TEST_DB_NAME");
+          $user = getenv("TEST_DB_APP_USER");
+          $pdo = new PDO("mysql:host=$host;port=$port", "root", getenv("TEST_DB_ROOT_PASSWORD"));
+          $pdo->exec("CREATE DATABASE IF NOT EXISTS `$name` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci");
+          $pdo->exec("GRANT ALL PRIVILEGES ON `$name`.* TO \047$user\047@\047%\047");
+          echo "Test database ready: $name\n";
+          '
 
       - name: Run tests
         working-directory: ./src
@@ -85,7 +104,7 @@ jobs:
           DB_CONNECTION: mysql
           DB_HOST: 127.0.0.1
           DB_PORT: 3306
-          DB_DATABASE: conecta
+          DB_DATABASE: conecta_test
           DB_USERNAME: conecta
           DB_PASSWORD: password
         run: php artisan test

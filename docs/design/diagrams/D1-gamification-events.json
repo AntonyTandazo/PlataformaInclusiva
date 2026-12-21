@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Conecta — Gamificación por eventos",
+    "subtitle": "LessonCompleted se despacha una vez y cuatro listeners independientes escriben sus propias tablas.",
+    "locale": "es",
+    "output": "D1-gamification-events.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "messagebus": { "label": "Evento y listener" },
+        "backend": { "label": "Listener en cola" },
+        "database": { "label": "Tabla destino" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "lesson_completed", "type": "messagebus", "label": "LessonCompleted", "sublabel": "user, lessonId, xpReward" },
+    { "id": "award_listener", "type": "backend", "label": "AwardXpListener", "sublabel": "+XP y monedas, nivel" },
+    { "id": "streak_listener", "type": "backend", "label": "UpdateStreakListener", "sublabel": "racha diaria" },
+    { "id": "badges_listener", "type": "backend", "label": "EvaluateBadgesListener", "sublabel": "insignias" },
+    { "id": "pet_listener", "type": "backend", "label": "FeedPetListener", "sublabel": "felicidad y evolución" },
+    { "id": "xp_stats", "type": "database", "label": "xp_events + user_stats" },
+    { "id": "badges_table", "type": "database", "label": "user_badges" },
+    { "id": "pets_table", "type": "database", "label": "user_pets" }
+  ],
+  "connections": [
+    { "id": "lc-award", "from": "lesson_completed", "to": "award_listener" },
+    { "id": "lc-streak", "from": "lesson_completed", "to": "streak_listener" },
+    { "id": "lc-badges", "from": "lesson_completed", "to": "badges_listener" },
+    { "id": "lc-pet", "from": "lesson_completed", "to": "pet_listener" },
+    { "id": "award-xp", "from": "award_listener", "to": "xp_stats" },
+    { "id": "streak-xp", "from": "streak_listener", "to": "xp_stats" },
+    { "id": "badges-table", "from": "badges_listener", "to": "badges_table" },
+    { "id": "pet-table", "from": "pet_listener", "to": "pets_table" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Desacoplamiento",
+      "items": [
+        "Los 4 listeners implementan ShouldQueue y corren en el servicio queue.",
+        "La respuesta al estudiante no espera a la gamificación."
+      ]
+    }
+  ]
+}
