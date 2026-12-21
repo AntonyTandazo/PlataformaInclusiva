@@ -57,3 +57,11 @@ En la rama feature/conecta-aprendizaje se retiró la preparación de Brevo y se 
 | YouTube | Ocho respuestas oEmbed correctas para nueve lecciones. Reproducción manual y subtítulos pendientes. |
 
 Consulta el [guion actualizado](APRENDIZAJE.md) para repetir la demostración. La suite prueba respuestas del servidor. Queda pendiente comprobar en navegador la animación, la actualización automática de XP y las nuevas vistas con lectores de pantalla.
+
+## Entrega para el equipo · Inicio en Windows
+
+- Se ejecutó `.\iniciar.cmd` desde una exportación de Git en una carpeta con espacios y un proyecto de Compose aislado, sin archivos de entorno iniciales y con un volumen nuevo de MySQL. Se reutilizaron las imágenes y las dependencias PHP locales. La descarga inicial de imágenes y Composer quedó sin comprobar.
+- Primer y segundo arranque con salida 0. Los seis servicios se mantuvieron activos. Conecta y Mailpit respondieron HTTP 200. Los dos archivos de entorno conservaron sus valores tras el segundo arranque.
+- En esta copia se ejecutaron 116 pruebas con 524 comprobaciones en 89,73 segundos sobre la base aislada conecta_test. Todas pasaron. Se corrigieron el destino tras verificar la cuenta, las tres prácticas introductorias de LSEC, la protección de cambios del editor y los umbrales de progreso.
+
+Consulta el [guion para presentar al docente](ENTREGA.md).

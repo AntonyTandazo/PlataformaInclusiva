@@ -1,10 +1,14 @@
-# Conecta | Carpeta de entrega
+# Conecta · Documentación del equipo
 
-La aplicación se ejecuta desde la raíz del repositorio. La única fuente activa es src/. Para presentar la versión actual comienza por la [bitácora](BITACORA.md), el [procedimiento ante fallos](TOLERANCIA.md) y la [guía de instalación](DESPLIEGUE.md).
+| Para | Documento |
+| --- | --- |
+| Iniciar el entorno | [Arranque en Windows](../README.md) · [Instalación manual y servidor](DESPLIEGUE.md) |
+| Presentar al docente | [Guía de entrega y demostración](ENTREGA.md) |
+| Revisar el aprendizaje | [Prácticas, recompensas y videos](APRENDIZAJE.md) |
+| Consultar pruebas | [Bitácora](BITACORA.md) · [Recorrido inicial](RECORRIDO_ESTUDIANTE.md) |
+| Resolver incidentes | [Tolerancia a fallos](TOLERANCIA.md) |
 
-## Entrega actual
-
-[Guion de presentación, recompensas, diagrama y fuentes de videos](APRENDIZAJE.md)
+La aplicación se ejecuta desde la raíz. El código activo está en [src](../src).
 
 ## Material del equipo
 

@@ -2,10 +2,15 @@
 
 ## Desarrollo local con Docker Desktop
 
+En Windows, inicia Docker Desktop y ejecuta `.\iniciar.cmd` desde la raíz. El [inicio rápido](../README.md) incluye los enlaces y el diagnóstico de errores.
+
+### Instalación manual en Linux, macOS o Windows
+
 Sobre una copia limpia del paquete, duplicar .env.example como .env en la raíz y sustituir ambas contraseñas por valores nuevos. Mantener el nombre de base distinto de conecta_test. Si el proyecto ya está instalado, conservar sus archivos de entorno y datos.
 
 ~~~sh
-docker compose up -d --build
+docker compose build app
+docker compose up --wait --wait-timeout 600
 docker compose ps
 docker compose exec app php artisan test
 ~~~

@@ -1,5 +1,7 @@
 # Conecta · Recorrido de estudiante
 
+> **Registro histórico.** Este recorrido identifica los hallazgos anteriores a la corrección del registro, las prácticas de LSEC y el ajuste de XP. Consulta la [guía de entrega](ENTREGA.md) para la versión actual.
+
 Prueba manual en navegador local con Docker, Mailpit y la cuenta ficticia Luna QA. Se retomó la misma cuenta tras caducar la sesión. La recuperación por correo funcionó. Al finalizar se retiró la participación pública y se cerró sesión.
 
 ## Evidencia del recorrido
